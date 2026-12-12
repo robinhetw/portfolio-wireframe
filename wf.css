@@ -99,3 +99,13 @@ dl.skills dt{font-weight:700}
 .steps li::before{content:counter(s);display:block;font-weight:700;font-size:1.4rem}
 .steps b{display:block;font-size:1.05rem;margin-bottom:.3rem}
 @media (max-width:760px){.case,.case.half{grid-column:1/-1}.steps{grid-template-columns:1fr}.stat{font-size:.8rem}}
+/* mobile menu */
+@media (max-width:760px){
+  .bar{flex-wrap:wrap}
+  header.open nav{order:3;width:100%}
+  header.open nav ul{display:flex;flex-direction:column;gap:0;border-top:1px solid #222;margin-top:.5rem}
+  header.open nav li a{display:block;padding:.8rem 0;border-bottom:1px solid #ddd;text-decoration:none;font-size:1.05rem}
+  header.open .bar .btn:not(.menu-btn){display:block;order:4;width:100%;text-align:center;margin-top:.75rem}
+  header.open .lang{display:block;order:5;width:100%;text-align:center;padding:.75rem 0;font-size:1rem}
+}
+@media (max-width:760px){header.open .lang a,header.open .lang [aria-current]{display:inline-block;padding:.6rem 1.25rem;min-width:44px}}

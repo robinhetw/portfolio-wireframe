@@ -10,7 +10,7 @@
     <header>
       <div class="bar">
         <span class="logo">Logo</span>
-        <nav aria-label="主選單">
+        <nav id="main-nav" aria-label="主選單">
           <ul>
             <li><a href="#work">作品</a></li>
             <li><a href="#process">做法</a></li>
@@ -24,7 +24,7 @@
             >中</span
           ></span
         >
-        <button class="btn menu-btn" aria-label="開啟選單">☰</button>
+        <button class="btn menu-btn" aria-label="開啟選單" data-close-label="關閉選單" aria-expanded="false" aria-controls="main-nav">☰</button>
       </div>
     </header>
 
@@ -39,7 +39,7 @@
             <div class="stat"><b>~80%</b>報表時間減少</div>
           </div>
           <a class="btn primary" href="#work">看我做過的事</a>
-          <a class="btn" href="#">下載履歷</a>
+          <a class="btn" href="#">下載我的履歷</a>
         </div>
         <div class="ph photo">圖片</div>
       </section>
@@ -93,7 +93,7 @@
             <p class="kpi"><b>17</b>個團隊 AI 機器人</p>
             <div>
               <h3>團隊 AI 機器人與資安設計</h3>
-              <p class="subtitle">讓不寫程式的同事在 Slack 上使用 AI</p>
+              <p class="subtitle">讓不會寫程式的同事在 Slack 上使用 AI</p>
               <div class="tags">
                 <span class="tag">Grok</span><span class="tag">Slack</span
                 ><span class="tag">資安</span>
@@ -171,8 +171,7 @@
             <p>
               前端工程師出身，派駐台北市政府資訊局五年，建置 6
               個以上局處網站與「台北通」App
-              元件。現任金箍棒智慧物業管理顧問產品副理，負責系統導入、客服與產品規格，並用
-              Claude Code 與 Grok 把團隊的重複工作自動化。
+              元件。目前是金箍棒智慧物業管理顧問的產品副理，負責系統導入、客服與產品規格。我用 Claude Code 與 Grok 把團隊的重複工作自動化。
             </p>
             <dl class="skills">
               <dt>產品</dt>
@@ -248,7 +247,7 @@
 
       <section id="contact">
         <h2>聯絡</h2>
-        <p>歡迎聊聊合作或機會。</p>
+        <p>很樂意和你聊聊合作或機會。</p>
         <ul class="icon-links">
           <li>
             <a href="https://www.linkedin.com/in/chen-wei-he-910806b7"
@@ -264,5 +263,6 @@
       </section>
     </main>
     <footer>© 2026 何晨瑋</footer>
+    <script src="../wf.js" defer></script>
   </body>
 </html>

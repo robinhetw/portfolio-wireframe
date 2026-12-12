@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wireframe | Chen Wei He (EN)</title>
+    <link rel="stylesheet" href="wf.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <span class="logo">Logo</span>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="btn" href="#">Résumé</a>
+        <span class="lang"
+          ><span aria-current="true">EN</span>｜<a href="zh/index.html" lang="zh-Hant">中</a></span
+        >
+        <button class="btn menu-btn" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero">
+        <div>
+          <h1>Hi, I'm Chen Wei He</h1>
+          <p class="sub">A product manager with a front-end background. I automate operations with AI.</p>
+          <div class="stats">
+            <div class="stat"><b>10+</b>clients onboarded</div>
+            <div class="stat"><b>17</b>automated workflows</div>
+            <div class="stat"><b>~80%</b>less reporting time</div>
+          </div>
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn" href="#">Download résumé</a>
+        </div>
+        <div class="ph photo">Image</div>
+      </section>
+
+      <section id="work">
+        <h2>Selected work</h2>
+        <div class="cases">
+          <article class="case">
+            <p class="cat">Product</p>
+            <p class="kpi"><b>1 wk → 1–2 days</b>issue turnaround</p>
+            <div>
+              <h3>JGB platform: delivery, onboarding &amp; operations</h3>
+              <p class="subtitle">Requirements, support and onboarding for a rental management platform</p>
+              <div class="tags">
+                <span class="tag">Product specs</span><span class="tag">Onboarding</span><span class="tag">Support QA</span>
+              </div>
+              <ul>
+                <li>Point of contact between clients and engineering, turning feedback into requirements and specs.</li>
+                <li>Onboarded 10+ clients and built a support QA process covering payments, billing, smart hardware and e-contracts.</li>
+                <li>Write specs and user manuals; compile weekly requirement reviews and release reports.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="case">
+            <p class="cat">AI automation</p>
+            <p class="kpi"><b>24 / 31</b>daily tasks automated</p>
+            <div>
+              <h3>AI operations automation</h3>
+              <p class="subtitle">Handing repetitive support, reporting and CRM work to AI</p>
+              <div class="tags">
+                <span class="tag">Claude Code</span><span class="tag">Scheduling</span><span class="tag">Process design</span>
+              </div>
+              <ul>
+                <li>Split each task into AI and human steps; built 17 automated workflows.</li>
+                <li>AI writes the code; I design, test and sign off each workflow.</li>
+                <li>Daily support report from 1+ hour to ~10 minutes; reporting time down ~80%.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="case">
+            <p class="cat">AI automation</p>
+            <p class="kpi"><b>17</b>AI bots for the team</p>
+            <div>
+              <h3>Team AI bots &amp; security design</h3>
+              <p class="subtitle">AI for colleagues who don't code, right inside Slack</p>
+              <div class="tags">
+                <span class="tag">Grok</span><span class="tag">Slack</span><span class="tag">Security</span>
+              </div>
+              <ul>
+                <li>Support, ops and management groups, routed by a front-desk bot.</li>
+                <li>Unanswered-message alerts, inbox triage, content consistency checks.</li>
+                <li>Human approval before any write or send; prompt-injection guards on 9 bots; 4 daily check layers.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="case half">
+            <p class="cat">Front-end &amp; accessibility</p>
+            <p class="kpi"><b>6+</b>department sites, WCAG AA</p>
+            <div>
+              <h3>Taipei City sites &amp; TaipeiPASS components</h3>
+              <p class="subtitle">Five years on site at Taipei City Government's IT department</p>
+              <div class="tags">
+                <span class="tag">HTML/Sass/JS</span><span class="tag">WCAG AA</span><span class="tag">Components</span><span class="tag">Figma</span>
+              </div>
+              <ul>
+                <li>Responsive, accessible front-end for the Taipei Dome website.</li>
+                <li>Built the TaipeiPASS app's shared component library and responsive UI, and maintained it.</li>
+                <li>Improved the accessibility testing process; worked with designers in Zeplin, Adobe XD and Figma.</li>
+              </ul>
+              <p class="links">
+                <a href="https://id.taipei/tpcd/">TaipeiPASS</a>・<a href="https://dome.gov.taipei/">Taipei Dome</a> (Mandarin)
+              </p>
+            </div>
+          </article>
+          <article class="case half">
+            <p class="cat">Front-end &amp; accessibility</p>
+            <p class="kpi"><b>Cross-border</b>remote collaboration</p>
+            <div>
+              <h3>Shopify e-commerce site</h3>
+              <p class="subtitle">With a Toronto studio during a working holiday in Canada</p>
+              <div class="tags">
+                <span class="tag">Shopify</span><span class="tag">E-commerce</span>
+              </div>
+              <ul>
+                <li>Designed and built a small Shopify store for an e-commerce brand.</li>
+                <li>Worked with a cross-cultural, multilingual team.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="process">
+        <h2>How I bring in AI</h2>
+        <ol class="steps">
+          <li><b>Audit</b>List daily tasks and find the repetitive, rule-based parts.</li>
+          <li><b>Split</b>Divide each task into AI and human steps, with sources and outputs.</li>
+          <li><b>Build</b>Generate workflows and bots with Claude Code and Grok.</li>
+          <li><b>Test</b>Read-only AI dry runs plus human review; both must pass before launch.</li>
+          <li><b>Review</b>Check logs and feedback after launch, and keep fixing.</li>
+        </ol>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <div class="about">
+          <div>
+            <p>
+              I started as a front-end engineer and spent five years on site at Taipei City Government, building 6+ department websites and components for the TaipeiPASS app. Today I'm an associate product manager at JGB, responsible for onboarding, support and product specs, and I use Claude Code and Grok to automate the team's repetitive work.
+            </p>
+            <dl class="skills">
+              <dt>Product</dt>
+              <dd>Requirements, spec writing, onboarding, cross-team communication in Mandarin and English</dd>
+              <dt>AI</dt>
+              <dd>Claude Code, Grok, workflow automation, AI security design</dd>
+              <dt>Tools</dt>
+              <dd>Slack, Pipedrive, Monday.com, Google Workspace, Figma</dd>
+              <dt>Front-end</dt>
+              <dd>HTML, CSS/Sass, JavaScript, WordPress, Shopify, WCAG</dd>
+            </dl>
+            <p><small>B.S. Information Management, Ming Chuan University (2007–2011); graduation project won the "Best Practicality" award</small></p>
+          </div>
+          <ol class="timeline">
+            <li><b>Associate Product Manager</b> · JGB<small>Dec 2025 – Present</small></li>
+            <li><b>Freelance Web Developer</b> · Unisphere Services, Toronto<small>Oct 2024 – Dec 2024</small></li>
+            <li><b>Front-end Engineer</b> · Honghwa International Corp / Blue Planet Inc<small>Jan 2019 – Mar 2024</small></li>
+            <li>
+              <b>Website Developer</b> · Freelance / Siloah Travel Co., Ltd<small>Apr 2016 – Apr 2018</small
+              ><small>Planned, designed and built company websites with HTML, CSS, JavaScript and WordPress.</small>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="refs">
+        <h2>References</h2>
+        <div class="refs">
+          <blockquote class="ref">
+            <div class="ph">Photo</div>
+            <p>Chen Wei joined the association as an intern at university, and supported marketing projects on campus promotion. He is a good student who is willing to cooperate with others and share his experience. I believe he is a very worthy person to be recommended.</p>
+            <footer><b>Eric Mu</b><br />TBSA, Former Deputy Secretary-General</footer>
+          </blockquote>
+          <blockquote class="ref">
+            <div class="ph">Photo</div>
+            <p>I first met Chen Wei when he took my Information Architecture &amp; Web Design course at MCU. He showed great aspiration in and out of class, was eager to learn, and dared to follow his dream. Chen Wei is the kind of person I'd love to work with professionally.</p>
+            <footer><b>Max Chen</b><br />Assistant Professor in IM, Ming Chuan University</footer>
+          </blockquote>
+          <blockquote class="ref">
+            <div class="ph">Photo</div>
+            <p>Chen Wei was a respectful student and has accomplished everything he sets his mind to. As my student, he told me he wanted to learn how to design web pages, travel abroad, and work for a web design company. Check, check, check. It is encouraging to see someone begin to accomplish their dreams at such a young age.</p>
+            <footer><b>Mark Lee</b><br />Associate Professor in IM, Ming Chuan University</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Happy to talk about projects or opportunities.</p>
+        <ul class="icon-links">
+          <li>
+            <a href="https://www.linkedin.com/in/chen-wei-he-910806b7"><span class="icon" aria-hidden="true">in</span>LinkedIn</a>
+          </li>
+          <li>
+            <a href="#"><span class="icon" aria-hidden="true">PDF</span>Download résumé</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>© 2026 Chen Wei He</footer>
+  </body>
+</html>

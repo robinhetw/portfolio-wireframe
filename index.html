@@ -212,26 +212,161 @@
 
       <section id="process">
         <h2>How I bring in AI</h2>
-        <ol class="steps">
-          <li>
-            <b>Audit</b>List daily tasks and find the repetitive, rule-based
-            parts.
-          </li>
-          <li>
-            <b>Split</b>Divide each task into AI and human steps, with sources
-            and outputs.
-          </li>
-          <li>
-            <b>Build</b>Generate workflows and bots with Claude Code and Grok.
-          </li>
-          <li>
-            <b>Test</b>Read-only AI dry runs plus human review; both must pass
-            before launch.
-          </li>
-          <li>
-            <b>Review</b>Check logs and feedback after launch, and keep fixing.
-          </li>
-        </ol>
+        <p class="demo-intro">
+          Four bots I built for my team. Click through each one to see what
+          the bot does and where a person steps in.
+        </p>
+        <p class="wf-note">Names and conversations are made up. Numbers at the bottom of each card are real.</p>
+
+        <div class="demos">
+        <div class="demo" id="filing-demo">
+          <p class="demo-title"><b>1. Form filing bot</b></p>
+          <p class="demo-desc">
+            A customer sends a form to change their details. The bot reads the
+            company stamp, names the file and saves it in the right folder, but
+            only after I say OK. If it can’t read the stamp, it stops and asks me.
+          </p>
+          <div class="chat" role="log" aria-live="polite" aria-label="Filing bot demo">
+            <div class="msg me"><span class="file">▤ change-request_Acme.pdf</span></div>
+            <div class="msg bot">
+              <p>The stamp says <b>Acme Trading</b>. Is this right?</p>
+              <dl class="confirm">
+                <dt>Company</dt><dd>Acme Trading</dd>
+                <dt>They want to</dt><dd>Change their contact email</dd>
+                <dt>File name</dt><dd>20261214_AcmeTrading_EmailChange.pdf</dd>
+                <dt>Folder</dt><dd>Clients / Acme Trading</dd>
+              </dl>
+            </div>
+            <div class="msg me">Yes, file it</div>
+            <div class="msg bot">
+              <ul class="checks">
+                <li>✓ File renamed</li>
+                <li>✓ Saved in the company’s folder</li>
+                <li>✓ Added to the support records</li>
+              </ul>
+            </div>
+            <div class="msg bot">Done. Saved in <b>Clients / Acme Trading</b> and added to the support records.</div>
+          </div>
+          <div class="demo-foot">
+            <p class="demo-real">In a real test: 25 seconds to read, 28 seconds to file.</p>
+            <button type="button" class="btn" data-act="replay">Replay</button>
+          </div>
+        </div>
+
+        <div class="demo" id="report-demo">
+          <p class="demo-title"><b>2. Daily report bot</b></p>
+          <p class="demo-desc">
+            Every weekday at 5 pm, it reads the day’s customer chats from four
+            LINE accounts and sums up each one. After I check it, it saves them
+            to our records and writes the report as an email draft. I read it
+            and send it myself.
+          </p>
+          <div class="chat" role="log" aria-live="polite" aria-label="Daily report bot demo">
+            <div class="msg bot">
+              <p>Today there were 5 chats. Does this look right?</p>
+              <ol class="convos">
+                <li><b>Sunrise Apartments</b><span>Asked: Tenant cannot log in to pay rent.</span><span>We replied: Sent steps to reset the password. Solved.</span></li>
+                <li><b>Maple Residences</b><span>Asked: Can the payment date move from the 5th to the 10th?</span><span>We replied: The manager can change it in the contract. Sent the how-to article. Solved.</span></li>
+                <li><b>Harbor Lofts</b><span>Asked: Bill shows last month’s water fee twice.</span><span>We replied: Asked the manager to fix the bill. Needs follow-up.</span></li>
+                <li><b>Oak Street Rentals</b><span>Asked: How do I add a second tenant to a unit?</span><span>We replied: Sent the how-to video. Solved.</span></li>
+                <li><b>Lakeside Suites</b><span>Asked: Payment reminder did not arrive.</span><span>We replied: Asked which app version they use. Waiting for them to answer.</span></li>
+              </ol>
+            </div>
+            <div class="msg me">Looks right</div>
+            <div class="msg bot">
+              <ul class="checks">
+                <li>✓ Saved 5 chats to our records</li>
+                <li>✓ Report written as an email draft</li>
+              </ul>
+            </div>
+            <div class="msg bot draft">
+              <p class="draft-tag">Draft, not sent yet</p>
+              <dl class="confirm">
+                <dt>To</dt><dd>Support team</dd>
+                <dt>Subject</dt><dd>Daily support report</dd>
+              </dl>
+              <p>5 chats: 3 solved, 1 needs follow-up, 1 waiting for the customer.</p>
+            </div>
+            <div class="msg me">Read and send</div>
+            <div class="msg bot">Sent. You checked it first.</div>
+          </div>
+          <div class="demo-foot">
+            <p class="demo-real">About 13 chats a day. Making the report went from over 1 hour to 10–20 minutes.</p>
+            <button type="button" class="btn" data-act="replay">Replay</button>
+          </div>
+        </div>
+
+        <div class="demo" id="reply-demo">
+          <p class="demo-title"><b>3. Reply helper bot</b></p>
+          <p class="demo-desc">
+            A colleague pastes a customer’s question. The bot looks it up in our
+            help documents and suggests up to three answers, each showing where
+            it came from. The colleague picks one and sends it. The bot never
+            talks to customers.
+          </p>
+          <div class="chat" role="log" aria-live="polite" aria-label="Reply suggestion bot demo">
+            <div class="msg me">Can I change the payment date after signing?</div>
+            <div class="msg bot">
+              <p>I found 2 answers:</p>
+              <ol class="convos">
+                <li><b>The manager changes the payment date in the contract. New bills use the new date.</b><span class="src">From: help sheet A, row 12</span></li>
+                <li><b>Bills already issued keep the old date.</b><span class="src">From: help sheet B, row 48</span></li>
+              </ol>
+              <p class="src">Related article: “How to change the payment date”</p>
+            </div>
+            <div class="msg me">Use answer 1</div>
+            <div class="msg bot draft">
+              <p class="draft-tag">Reply, not sent yet</p>
+              <p>Hi! The manager can change the payment date in your contract, and new bills will use the new date. For step-by-step help, see: How to change the payment date.</p>
+            </div>
+            <div class="msg me">Send to customer</div>
+            <div class="msg bot">Sent.</div>
+          </div>
+          <div class="demo-foot">
+            <p class="demo-real"><b>Every answer shows where it came from.</b> No source, no answer.</p>
+            <button type="button" class="btn" data-act="replay">Replay</button>
+          </div>
+        </div>
+
+        <div class="demo" id="review-demo">
+          <p class="demo-title"><b>4. Review bot</b></p>
+          <p class="demo-desc">
+            Every weekday morning, it reads what the other bots did and looks
+            for wasted work and safety risks. I decide which fixes to use. Each
+            fix is tested before it goes live.
+          </p>
+          <div class="chat" role="log" aria-live="polite" aria-label="Flow review bot demo">
+            <div class="msg me">Check now</div>
+            <div class="msg bot">
+              <p>2 things to fix today:</p>
+              <ol class="convos">
+                <li><b>Wasted work: the reminder bot</b><span>Now: it runs every 30 minutes and writes 3 suggested replies for every reminder.</span><span>Fix: run once an hour and just say how long the customer has waited.</span></li>
+                <li><b>Safety: messages from outside</b><span>Now: no bot is told to ignore orders hidden in customer emails or messages.</span><span>Fix: tell every bot that reads them to treat them as information, never as orders.</span></li>
+              </ol>
+            </div>
+            <div class="msg me">Fix both</div>
+            <div class="msg bot">
+              <ul class="checks">
+                <li>✓ Tests set up for both fixes</li>
+                <li>✓ Fixes sent to the bots</li>
+              </ul>
+            </div>
+            <div class="msg bot">
+              <p>Result:</p>
+              <dl class="confirm">
+                <dt>Before</dt><dd>The reminder bot used 13% of our weekly AI usage</dd>
+                <dt>Runs</dt><dd>About 95 → 50 times a week (45 fewer)</dd>
+                <dt>Safety tests</dt><dd>Hid fake orders in test messages: 7 passed, 0 failed</dd>
+                <dt>Real problems</dt><dd>0 bots tricked by outside messages</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="demo-foot">
+            <p class="demo-real">Checks 13 bots every weekday. 31 tests set up so far.</p>
+            <button type="button" class="btn" data-act="replay">Replay</button>
+          </div>
+        </div>
+        </div>
       </section>
 
       <section id="about">

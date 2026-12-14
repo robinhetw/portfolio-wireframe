@@ -109,3 +109,66 @@ dl.skills dt{font-weight:700}
   header.open .lang{display:block;order:5;width:100%;text-align:center;padding:.75rem 0;font-size:1rem}
 }
 @media (max-width:760px){header.open .lang a,header.open .lang [aria-current]{display:inline-block;padding:.6rem 1.25rem;min-width:44px}}
+
+/* process: steps line + filing bot demo */
+.steps-line{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;counter-reset:s;margin-bottom:1.5rem;font-weight:600}
+.steps-line li{counter-increment:s}
+.steps-line li::before{content:counter(s) " ";font-weight:400;color:#666}
+.steps-line li:not(:last-child)::after{content:" →";font-weight:400;margin-left:.4rem}
+.demo{max-width:560px;border:2px solid #222}
+.demo-title{border-bottom:2px solid #222;padding:.6rem .9rem;font-size:.85rem;color:#555}
+.demo-title b{color:#222;font-size:1rem;margin-right:.5rem}
+.chat{display:flex;flex-direction:column;gap:.6rem;padding:1rem .9rem;height:380px;overflow-y:auto;overscroll-behavior:contain}
+.demo:not(.on) .chat{height:auto}
+.msg{max-width:85%;border:1.5px solid #222;padding:.5rem .75rem;font-size:.9rem}
+.msg.me{align-self:flex-end;background:#eee}
+.msg.bot{align-self:flex-start}
+.msg p{margin-bottom:.4rem}
+.file{display:inline-block;border:1px dashed #222;padding:.15rem .5rem;font-size:.85rem;background:#fff}
+.confirm{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;border-top:1px solid #222;border-bottom:1px solid #222;padding:.4rem 0;margin-bottom:.6rem;font-size:.85rem}
+.confirm dt{color:#555}
+.confirm dd{word-break:break-all}
+.choices{display:flex;gap:.5rem}
+.choices .btn,.demo-input .btn{font:inherit;font-weight:600;cursor:pointer;background:#fff;color:#222}
+.choices .btn.primary,.demo-input .btn.primary{background:#222;color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.checks{list-style:none}
+.dots{display:inline-block;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.demo-input{display:flex;align-items:center;gap:.6rem;border-top:2px solid #222;padding:.6rem .9rem}
+.demo-flow{padding:.6rem .9rem 0;font-size:.9rem}
+.demo-real{padding:.2rem .9rem .7rem;font-size:.8rem;color:#555}
+/* without JS: show the finished transcript only */
+.demo:not(.on) .demo-input{display:none}
+.choices{flex-wrap:wrap}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){.dots{animation:none}}
+.demo-input{flex-wrap:wrap}
+.pick-label{font-size:.85rem;color:#555}
+button.file{font:inherit;font-size:.85rem;cursor:pointer;color:#222}
+button.file:hover{background:#eee}
+.demo-input [data-act="replay"]{margin-left:auto}
+.chat>.msg{flex-shrink:0}
+/* process: intro + demo grid + report list */
+.demo-intro{margin-bottom:.5rem}
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:start;margin-top:1rem}
+.demos .demo{max-width:none}
+.demo-desc{padding:.6rem .9rem;font-size:.9rem;border-bottom:1px dashed #999}
+.convos{padding-left:1.2rem;margin-bottom:.6rem;font-size:.85rem}
+.convos li{margin-bottom:.5rem}
+.convos b,.convos span{display:block}
+@media (max-width:760px){.demos{grid-template-columns:1fr}}
+/* equal-height demos: rows aligned across cards with subgrid */
+.demos{grid-auto-rows:auto}
+.demos .demo{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.demo-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:2px solid #222;padding:.6rem .9rem;min-height:3.4rem}
+.demo-foot .demo-real{padding:0}
+.demo:not(.on) [data-act="replay"]{display:none}
+.choices.files{flex-direction:column;align-items:flex-start}
+.choices.files .btn{font-weight:400;font-size:.85rem;border-style:dashed}
+@media (max-width:760px){.demos .demo{grid-row:auto;grid-template-rows:auto}}
+.msg.draft{border-style:dashed}
+.draft-tag{display:inline-block;border:1px solid #222;font-size:.75rem;font-weight:700;padding:0 .4rem;text-transform:uppercase;letter-spacing:.03em}
+.draft-note{font-size:.8rem;color:#555}
+.src{display:block;font-size:.8rem;color:#555;border-left:3px solid #222;padding-left:.4rem;margin-top:.2rem}
+.convos .src{display:block}

@@ -7,25 +7,20 @@
     <link rel="stylesheet" href="wf.css" />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to main content</a>
     <header>
       <div class="bar">
         <span class="logo">Logo</span>
         <nav id="main-nav" aria-label="Main">
           <ul>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#process">Process</a></li>
+            <li><a href="#work">Selected work</a></li>
+            <li><a href="#process">AI demos</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
-        <a class="btn" href="Resume_ChenWeiHe.pdf">Résumé</a>
-        <span class="lang"
-          ><span aria-current="true">EN</span>｜<a
-            href="zh/index.html"
-            lang="zh-Hant"
-            >中</a
-          ></span
-        >
+        <a class="btn" href="Resume_ChenWeiHe.pdf">Résumé (PDF)</a>
+        <span class="lang"><span aria-current="true">EN</span><span aria-hidden="true">｜</span><a href="zh/index.html" lang="zh-Hant" hreflang="zh-Hant" aria-label="中文版">中</a></span>
         <button
           class="btn menu-btn"
           aria-label="Open menu"
@@ -38,7 +33,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section id="hero">
         <div>
           <h1>Hi, I'm Chen Wei He</h1>
@@ -47,39 +42,31 @@
             with AI.
           </p>
           <div class="stats">
-            <div class="stat"><b>10+</b>Clients onboarded</div>
-            <div class="stat"><b>17</b>Automated workflows</div>
-            <div class="stat"><b>~80%</b>Less reporting time</div>
+            <div class="stat"><b>10+</b> Clients onboarded</div>
+            <div class="stat"><b>17</b> AI bots</div>
+            <div class="stat"><b>~80%</b> Less reporting time</div>
           </div>
           <a class="btn primary" href="#work">See my work</a>
-          <a class="btn" href="Resume_ChenWeiHe.pdf">Download my résumé</a>
+          <a class="btn" href="#process">Try my AI bots</a>
         </div>
         <div class="ph photo">Image</div>
       </section>
 
       <section id="work">
         <h2>Selected work</h2>
+        <h3 class="group-title">Product &amp; AI</h3>
         <div class="cases">
           <article class="case">
-            <p class="cat">Product</p>
-            <p class="kpi"><b>1 wk → 1–2 days</b>Issue turnaround</p>
+            <p class="kpi"><b>1 wk → 1–2 days</b> Issue turnaround</p>
             <div>
-              <h3>JGB platform: delivery, onboarding &amp; operations</h3>
-              <p class="subtitle">
-                Requirements, support and onboarding for a rental management
-                platform
-              </p>
+              <h4>JGB platform: delivery, onboarding &amp; operations</h4>
               <div class="tags">
                 <span class="tag">Product specs</span
                 ><span class="tag">Onboarding</span
                 ><span class="tag">Support QA</span>
               </div>
               <ul>
-                <li>
-                  Served as the point of contact between clients and the
-                  engineering team, turning client feedback into product
-                  requirements and specifications.
-                </li>
+                <li>Served as the point of contact between clients and engineers for a rental management platform, turning feedback into product requirements and specifications.</li>
                 <li>
                   Onboarded more than 10 clients and built a support QA process
                   covering payments, billing, smart hardware and e-contracts.
@@ -92,11 +79,9 @@
             </div>
           </article>
           <article class="case">
-            <p class="cat">AI automation</p>
-            <p class="kpi"><b>24 / 31</b>Daily tasks automated</p>
+            <p class="kpi"><b>24</b> Daily tasks automated</p>
             <div>
-              <h3>AI operations automation</h3>
-              <p class="subtitle">Automating daily operations with AI</p>
+              <h4>AI operations automation</h4>
               <div class="tags">
                 <span class="tag">Claude Code</span
                 ><span class="tag">Scheduling</span
@@ -104,77 +89,65 @@
               </div>
               <ul>
                 <li>
-                  Built 17 automated workflows, defining which steps AI would
+                  Automated daily support report generation, cutting the time
+                  from over an hour to about 10 minutes.
+                </li>
+                <li>
+                  Built automated workflows, defining which steps AI would
                   handle and which required human input.
                 </li>
                 <li>
                   AI generates the code. I design, test and sign-off on each
                   form.
                 </li>
-                <li>
-                  Automated daily support report generation, cutting the time
-                  from over an hour to about 10 minutes.
-                </li>
               </ul>
             </div>
           </article>
           <article class="case">
-            <p class="cat">AI automation</p>
-            <p class="kpi"><b>17</b>AI bots for the team</p>
+            <p class="kpi"><b>17</b> AI bots for the team</p>
             <div>
-              <h3>Team AI bots &amp; security design</h3>
-              <p class="subtitle">
-                AI tools colleagues can use in Slack without writing code
-              </p>
+              <h4>Team AI bots &amp; security design</h4>
               <div class="tags">
                 <span class="tag">Grok</span><span class="tag">Slack</span
                 ><span class="tag">Security</span>
               </div>
               <ul>
-                <li>
-                  Built a front-desk bot that routes requests to the appropriate
-                  bots for support, operations, and management.
-                </li>
-                <li>
-                  Built bots to flag unanswered messages, triage incoming
-                  messages, and check content for consistency.
-                </li>
+                <li>Built a front-desk bot in Slack, so colleagues can make requests without writing code; it routes them to support, operations and management bots.</li>
                 <li>
                   Reviewed and approved bot-generated reports, added
                   prompt-injection safeguards to nine bots, and set up four
                   separate daily security checks.
                 </li>
+                <li>
+                  Built bots to flag unanswered messages, triage incoming
+                  messages, and check content for consistency.
+                </li>
               </ul>
             </div>
           </article>
-          <article class="case half">
-            <p class="cat">Front-end &amp; accessibility</p>
+        </div>
+        <h3 class="group-title">Front-end &amp; design</h3>
+        <div class="cases">
+          <article class="case">
             <p class="kpi">
-              <b>6+</b>Department websites that met WCAG Level AA
+              <b>6+</b> Department websites that met WCAG Level AA
             </p>
             <div>
-              <h3>Taipei City sites &amp; TaipeiPASS components</h3>
-              <p class="subtitle">
-                Five years on site at Taipei City Government's IT department
-              </p>
+              <h4>Taipei City sites &amp; TaipeiPASS components</h4>
               <div class="tags">
                 <span class="tag">HTML/Sass/JS</span
                 ><span class="tag">WCAG AA</span
-                ><span class="tag">Components</span
-                ><span class="tag">Figma</span>
+                ><span class="tag">Components</span>
               </div>
               <ul>
+                <li>Spent five years on site at Taipei City Government’s IT department; developed a responsive, accessible front end for the Taipei Dome website.</li>
                 <li>
-                  Developed a responsive, accessible front end for the Taipei
-                  Dome website.
+                  Improved the accessibility testing process; worked with
+                  designers in Zeplin, Adobe XD and Figma.
                 </li>
                 <li>
                   Built the TaipeiPass app’s shared component library and
                   responsive UI, and maintained them.
-                </li>
-                <li>
-                  Improved the accessibility testing process; worked with
-                  designers in Zeplin, Adobe XD and Figma.
                 </li>
               </ul>
               <p class="links">
@@ -186,24 +159,53 @@
               </p>
             </div>
           </article>
-          <article class="case half">
-            <p class="cat">Front-end &amp; accessibility</p>
-            <p class="kpi"><b>Cross-border</b>Remote collaboration</p>
+          <article class="case">
+            <p class="kpi"><b>3 months</b> Remote project with a Toronto studio</p>
             <div>
-              <h3>Shopify e-commerce site</h3>
-              <p class="subtitle">
-                With a Toronto studio during a working holiday in Canada
-              </p>
+              <h4>Shopify e-commerce site</h4>
               <div class="tags">
                 <span class="tag">Shopify</span
                 ><span class="tag">E-commerce</span>
               </div>
               <ul>
+                <li>Worked remotely with a cross-cultural, multilingual Toronto studio during a working holiday in Canada.</li>
                 <li>
                   Designed and built a small Shopify store for an e-commerce
                   brand.
                 </li>
-                <li>Worked with a cross-cultural, multilingual team.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="case">
+            <p class="kpi"><b>8</b> Side projects built and online</p>
+            <div>
+              <h4>Web design side projects</h4>
+              <div class="tags">
+                <span class="tag">Figma</span><span class="tag">Angular</span
+                ><span class="tag">Bootstrap</span
+                >
+              </div>
+              <ul>
+                <li>
+                  <a href="https://robinhetw.github.io/psychologicalTest/index.html">Adult children psychological test</a>
+                  (Mandarin): a test about emotionally immature parents and
+                  their adult children, with the results shown as charts.
+                </li>
+                <li>
+                  <a href="https://robinhetw.github.io/iiiproject/">Town Tongue Design</a>: an official
+                  website built with a team.
+                </li>
+                <li>
+                  Games and tools:
+                  <a href="https://robinhetw.github.io/quickQuestion/index.html">Quick Quiz</a>,
+                  <a href="https://robinhetw.github.io/Tip-calculator/">Tip Calculator</a>,
+                  <a href="https://robinhetw.github.io/Pig-Game-Vision-2-/">Pig Game</a>.
+                </li>
+                <li>
+                  Made-up brand sites: <a href="https://robinhetw.github.io/hiker2/">Hiker</a>,
+                  <a href="https://robinhetw.github.io/Natours/">Natours</a>,
+                  <a href="https://robinhetw.github.io/Omnifood/">Omnifood</a>.
+                </li>
               </ul>
             </div>
           </article>
@@ -211,161 +213,250 @@
       </section>
 
       <section id="process">
-        <h2>How I bring in AI</h2>
+        <h2>AI demos</h2>
         <p class="demo-intro">
-          Four bots I built for my team. Click through each one to see what
-          the bot does and where a person steps in.
+          Four bots I built for my team. Pick one and press the buttons in the
+          chat to see what it does and where a person steps in.
         </p>
-        <p class="wf-note">Names and conversations are made up. Numbers at the bottom of each card are real.</p>
 
         <div class="demos">
-        <div class="demo" id="filing-demo">
-          <p class="demo-title"><b>1. Form filing bot</b></p>
-          <p class="demo-desc">
-            A customer sends a form to change their details. The bot reads the
-            company stamp, names the file and saves it in the right folder, but
-            only after I say OK. If it can’t read the stamp, it stops and asks me.
-          </p>
-          <div class="chat" role="log" aria-live="polite" aria-label="Filing bot demo">
-            <div class="msg me"><span class="file">▤ change-request_Acme.pdf</span></div>
-            <div class="msg bot">
-              <p>The stamp says <b>Acme Trading</b>. Is this right?</p>
-              <dl class="confirm">
-                <dt>Company</dt><dd>Acme Trading</dd>
-                <dt>They want to</dt><dd>Change their contact email</dd>
-                <dt>File name</dt><dd>20261214_AcmeTrading_EmailChange.pdf</dd>
-                <dt>Folder</dt><dd>Clients / Acme Trading</dd>
-              </dl>
+          <div class="demo" id="filing-demo">
+            <p class="demo-title"><b>1. Form filing bot</b></p>
+            <p class="demo-desc">Reads the stamp on a customer’s form and files it after I say OK.</p>
+            <div
+              class="chat"
+              role="log"
+              aria-live="polite"
+              aria-label="Filing bot demo"
+            >
+              <div class="msg me">
+                <span class="file">change-request_Acme.pdf</span>
+              </div>
+              <div class="msg bot">
+                <p>The stamp says <b>Acme Trading</b>. Is this right?</p>
+                <dl class="confirm">
+                  <dt>Company</dt>
+                  <dd>Acme Trading</dd>
+                  <dt>They want to</dt>
+                  <dd>Change their contact email</dd>
+                  <dt>File name</dt>
+                  <dd>20261214_AcmeTrading_EmailChange.pdf</dd>
+                  <dt>Folder</dt>
+                  <dd>Clients / Acme Trading</dd>
+                </dl>
+              </div>
+              <div class="msg me">Yes, file it</div>
+              <div class="msg bot">
+                <ul class="checks">
+                  <li>✓ File renamed</li>
+                  <li>✓ Saved in the company’s folder</li>
+                  <li>✓ Added to the support records</li>
+                </ul>
+              </div>
+              <div class="msg bot">
+                Done. Saved in <b>Clients / Acme Trading</b> and added to the
+                support records.
+              </div>
             </div>
-            <div class="msg me">Yes, file it</div>
-            <div class="msg bot">
-              <ul class="checks">
-                <li>✓ File renamed</li>
-                <li>✓ Saved in the company’s folder</li>
-                <li>✓ Added to the support records</li>
-              </ul>
+            <div class="demo-foot">
+              <p class="demo-real">
+                In a real test: 25 seconds to read, 28 seconds to file.
+              </p>
+              <button type="button" class="btn" data-act="replay">
+                Replay
+              </button>
             </div>
-            <div class="msg bot">Done. Saved in <b>Clients / Acme Trading</b> and added to the support records.</div>
           </div>
-          <div class="demo-foot">
-            <p class="demo-real">In a real test: 25 seconds to read, 28 seconds to file.</p>
-            <button type="button" class="btn" data-act="replay">Replay</button>
-          </div>
-        </div>
 
-        <div class="demo" id="report-demo">
-          <p class="demo-title"><b>2. Daily report bot</b></p>
-          <p class="demo-desc">
-            Every weekday at 5 pm, it reads the day’s customer chats from four
-            LINE accounts and sums up each one. After I check it, it saves them
-            to our records and writes the report as an email draft. I read it
-            and send it myself.
-          </p>
-          <div class="chat" role="log" aria-live="polite" aria-label="Daily report bot demo">
-            <div class="msg bot">
-              <p>Today there were 5 chats. Does this look right?</p>
-              <ol class="convos">
-                <li><b>Sunrise Apartments</b><span>Asked: Tenant cannot log in to pay rent.</span><span>We replied: Sent steps to reset the password. Solved.</span></li>
-                <li><b>Maple Residences</b><span>Asked: Can the payment date move from the 5th to the 10th?</span><span>We replied: The manager can change it in the contract. Sent the how-to article. Solved.</span></li>
-                <li><b>Harbor Lofts</b><span>Asked: Bill shows last month’s water fee twice.</span><span>We replied: Asked the manager to fix the bill. Needs follow-up.</span></li>
-                <li><b>Oak Street Rentals</b><span>Asked: How do I add a second tenant to a unit?</span><span>We replied: Sent the how-to video. Solved.</span></li>
-                <li><b>Lakeside Suites</b><span>Asked: Payment reminder did not arrive.</span><span>We replied: Asked which app version they use. Waiting for them to answer.</span></li>
-              </ol>
+          <div class="demo" id="report-demo">
+            <p class="demo-title"><b>2. Daily report bot</b></p>
+            <p class="demo-desc">Sums up the day’s customer chats and writes a report draft for me to send.</p>
+            <div
+              class="chat"
+              role="log"
+              aria-live="polite"
+              aria-label="Daily report bot demo"
+            >
+              <div class="msg bot">
+                <p>Today there were 5 chats. Does this look right?</p>
+                <ol class="convos">
+                  <li>
+                    <b>Sunrise Apartments</b> <span>Asked: Tenant cannot log in to pay rent.</span> <span
+                      >We replied: Sent steps to reset the password.
+                      Solved.</span
+                    >
+                  </li>
+                  <li>
+                    <b>Maple Residences</b> <span
+                      >Asked: Can the payment date move from the 5th to the
+                      10th?</span> <span
+                      >We replied: The manager can change it in the contract.
+                      Sent the how-to article. Solved.</span
+                    >
+                  </li>
+                  <li>
+                    <b>Harbor Lofts</b> <span>Asked: Bill shows last month’s water fee twice.</span> <span
+                      >We replied: Asked the manager to fix the bill. Needs
+                      follow-up.</span
+                    >
+                  </li>
+                  <li>
+                    <b>Oak Street Rentals</b> <span>Asked: How do I add a second tenant to a unit?</span> <span>We replied: Sent the how-to video. Solved.</span>
+                  </li>
+                  <li>
+                    <b>Lakeside Suites</b> <span>Asked: Payment reminder did not arrive.</span> <span
+                      >We replied: Asked which app version they use. Waiting for
+                      them to answer.</span
+                    >
+                  </li>
+                </ol>
+              </div>
+              <div class="msg me">Looks right</div>
+              <div class="msg bot">
+                <ul class="checks">
+                  <li>✓ Saved 5 chats to our records</li>
+                  <li>✓ Report written as an email draft</li>
+                </ul>
+              </div>
+              <div class="msg bot draft">
+                <p class="draft-tag">Draft, not sent yet</p>
+                <dl class="confirm">
+                  <dt>To</dt>
+                  <dd>Support team</dd>
+                  <dt>Subject</dt>
+                  <dd>Daily support report</dd>
+                </dl>
+                <p>
+                  5 chats: 3 solved, 1 needs follow-up, 1 waiting for the
+                  customer.
+                </p>
+              </div>
+              <div class="msg me">Read and send</div>
+              <div class="msg bot">Sent. You checked it first.</div>
             </div>
-            <div class="msg me">Looks right</div>
-            <div class="msg bot">
-              <ul class="checks">
-                <li>✓ Saved 5 chats to our records</li>
-                <li>✓ Report written as an email draft</li>
-              </ul>
+            <div class="demo-foot">
+              <p class="demo-real">
+                About 13 chats a day. Making the report went from over 1 hour to
+                about 10 minutes.
+              </p>
+              <button type="button" class="btn" data-act="replay">
+                Replay
+              </button>
             </div>
-            <div class="msg bot draft">
-              <p class="draft-tag">Draft, not sent yet</p>
-              <dl class="confirm">
-                <dt>To</dt><dd>Support team</dd>
-                <dt>Subject</dt><dd>Daily support report</dd>
-              </dl>
-              <p>5 chats: 3 solved, 1 needs follow-up, 1 waiting for the customer.</p>
-            </div>
-            <div class="msg me">Read and send</div>
-            <div class="msg bot">Sent. You checked it first.</div>
           </div>
-          <div class="demo-foot">
-            <p class="demo-real">About 13 chats a day. Making the report went from over 1 hour to 10–20 minutes.</p>
-            <button type="button" class="btn" data-act="replay">Replay</button>
-          </div>
-        </div>
 
-        <div class="demo" id="reply-demo">
-          <p class="demo-title"><b>3. Reply helper bot</b></p>
-          <p class="demo-desc">
-            A colleague pastes a customer’s question. The bot looks it up in our
-            help documents and suggests up to three answers, each showing where
-            it came from. The colleague picks one and sends it. The bot never
-            talks to customers.
-          </p>
-          <div class="chat" role="log" aria-live="polite" aria-label="Reply suggestion bot demo">
-            <div class="msg me">Can I change the payment date after signing?</div>
-            <div class="msg bot">
-              <p>I found 2 answers:</p>
-              <ol class="convos">
-                <li><b>The manager changes the payment date in the contract. New bills use the new date.</b><span class="src">From: help sheet A, row 12</span></li>
-                <li><b>Bills already issued keep the old date.</b><span class="src">From: help sheet B, row 48</span></li>
-              </ol>
-              <p class="src">Related article: “How to change the payment date”</p>
+          <div class="demo" id="reply-demo">
+            <p class="demo-title"><b>3. Reply helper bot</b></p>
+            <p class="demo-desc">Suggests answers to customer questions, each showing where it came from.</p>
+            <div
+              class="chat"
+              role="log"
+              aria-live="polite"
+              aria-label="Reply suggestion bot demo"
+            >
+              <div class="msg me">
+                Can I change the payment date after signing?
+              </div>
+              <div class="msg bot">
+                <p>I found 2 answers:</p>
+                <ol class="convos">
+                  <li>
+                    <b
+                      >The manager changes the payment date in the contract. New
+                      bills use the new date.</b> <span class="src">From: help sheet A, row 12</span>
+                  </li>
+                  <li>
+                    <b>Bills already issued keep the old date.</b> <span class="src">From: help sheet B, row 48</span>
+                  </li>
+                </ol>
+                <p class="src">
+                  Related article: “How to change the payment date”
+                </p>
+              </div>
+              <div class="msg me">Use answer 1</div>
+              <div class="msg bot draft">
+                <p class="draft-tag">Reply, not sent yet</p>
+                <p>
+                  Hi! The manager can change the payment date in your contract,
+                  and new bills will use the new date. For step-by-step help,
+                  see: How to change the payment date.
+                </p>
+              </div>
+              <div class="msg me">Send to customer</div>
+              <div class="msg bot">Sent.</div>
             </div>
-            <div class="msg me">Use answer 1</div>
-            <div class="msg bot draft">
-              <p class="draft-tag">Reply, not sent yet</p>
-              <p>Hi! The manager can change the payment date in your contract, and new bills will use the new date. For step-by-step help, see: How to change the payment date.</p>
+            <div class="demo-foot">
+              <p class="demo-real">
+                <b>Every answer shows where it came from.</b> No source, no
+                answer.
+              </p>
+              <button type="button" class="btn" data-act="replay">
+                Replay
+              </button>
             </div>
-            <div class="msg me">Send to customer</div>
-            <div class="msg bot">Sent.</div>
           </div>
-          <div class="demo-foot">
-            <p class="demo-real"><b>Every answer shows where it came from.</b> No source, no answer.</p>
-            <button type="button" class="btn" data-act="replay">Replay</button>
-          </div>
-        </div>
 
-        <div class="demo" id="review-demo">
-          <p class="demo-title"><b>4. Review bot</b></p>
-          <p class="demo-desc">
-            Every weekday morning, it reads what the other bots did and looks
-            for wasted work and safety risks. I decide which fixes to use. Each
-            fix is tested before it goes live.
-          </p>
-          <div class="chat" role="log" aria-live="polite" aria-label="Flow review bot demo">
-            <div class="msg me">Check now</div>
-            <div class="msg bot">
-              <p>2 things to fix today:</p>
-              <ol class="convos">
-                <li><b>Wasted work: the reminder bot</b><span>Now: it runs every 30 minutes and writes 3 suggested replies for every reminder.</span><span>Fix: run once an hour and just say how long the customer has waited.</span></li>
-                <li><b>Safety: messages from outside</b><span>Now: no bot is told to ignore orders hidden in customer emails or messages.</span><span>Fix: tell every bot that reads them to treat them as information, never as orders.</span></li>
-              </ol>
+          <div class="demo" id="review-demo">
+            <p class="demo-title"><b>4. Review bot</b></p>
+            <p class="demo-desc">Checks the other bots for wasted work and safety risks.</p>
+            <div
+              class="chat"
+              role="log"
+              aria-live="polite"
+              aria-label="Flow review bot demo"
+            >
+              <div class="msg me">Check now</div>
+              <div class="msg bot">
+                <p>2 things to fix today:</p>
+                <ol class="convos">
+                  <li>
+                    <b>Wasted work: the reminder bot</b> <span
+                      >Now: it runs every 30 minutes and writes 3 suggested
+                      replies for every reminder.</span> <span
+                      >Fix: run once an hour and just say how long the customer
+                      has waited.</span
+                    >
+                  </li>
+                  <li>
+                    <b>Safety: messages from outside</b> <span
+                      >Now: no bot is told to ignore orders hidden in customer
+                      emails or messages.</span> <span
+                      >Fix: tell every bot that reads them to treat them as
+                      information, never as orders.</span
+                    >
+                  </li>
+                </ol>
+              </div>
+              <div class="msg me">Fix both</div>
+              <div class="msg bot">
+                <ul class="checks">
+                  <li>✓ Tests set up for both fixes</li>
+                  <li>✓ Fixes sent to the bots</li>
+                </ul>
+              </div>
+              <div class="msg bot">
+                <p>Result:</p>
+                <dl class="confirm">
+                  <dt>Before</dt>
+                  <dd>The reminder bot used 13% of our weekly AI usage</dd>
+                  <dt>Runs</dt>
+                  <dd>About 95 → 50 times a week (45 fewer)</dd>
+                  <dt>Safety tests</dt>
+                  <dd>Hid fake orders in test messages: 7 passed, 0 failed</dd>
+                  <dt>Real problems</dt>
+                  <dd>0 bots tricked by outside messages</dd>
+                </dl>
+              </div>
             </div>
-            <div class="msg me">Fix both</div>
-            <div class="msg bot">
-              <ul class="checks">
-                <li>✓ Tests set up for both fixes</li>
-                <li>✓ Fixes sent to the bots</li>
-              </ul>
-            </div>
-            <div class="msg bot">
-              <p>Result:</p>
-              <dl class="confirm">
-                <dt>Before</dt><dd>The reminder bot used 13% of our weekly AI usage</dd>
-                <dt>Runs</dt><dd>About 95 → 50 times a week (45 fewer)</dd>
-                <dt>Safety tests</dt><dd>Hid fake orders in test messages: 7 passed, 0 failed</dd>
-                <dt>Real problems</dt><dd>0 bots tricked by outside messages</dd>
-              </dl>
+            <div class="demo-foot">
+              <p class="demo-real">
+                Checks 13 bots every weekday. 31 tests set up so far.
+              </p>
+              <button type="button" class="btn" data-act="replay">
+                Replay
+              </button>
             </div>
           </div>
-          <div class="demo-foot">
-            <p class="demo-real">Checks 13 bots every weekday. 31 tests set up so far.</p>
-            <button type="button" class="btn" data-act="replay">Replay</button>
-          </div>
-        </div>
         </div>
       </section>
 
@@ -385,16 +476,15 @@
               <dt>Product</dt>
               <dd>
                 Requirements, spec writing, onboarding, cross-team communication
-                in Mandarin and English
+                in Mandarin and English; Slack, Pipedrive, Monday.com, Google
+                Workspace
               </dd>
               <dt>AI</dt>
               <dd>
                 Claude Code, Grok, workflow automation, AI security design
               </dd>
-              <dt>Tools</dt>
-              <dd>Slack, Pipedrive, Monday.com, Google Workspace, Figma</dd>
               <dt>Front-end</dt>
-              <dd>HTML, CSS/Sass, JavaScript, WordPress, Shopify, WCAG</dd>
+              <dd>HTML, CSS/Sass, JavaScript, WordPress, Shopify, Figma, WCAG</dd>
             </dl>
             <p>
               <small
@@ -431,26 +521,14 @@
         <div class="refs">
           <blockquote class="ref">
             <div class="ph">Photo</div>
-            <p>
-              Chen Wei joined the association as an intern at university, and
-              supported marketing projects on campus promotion. He is a good
-              student who is willing to cooperate with others and share his
-              experience. I believe he is a very worthy person to be
-              recommended.
-            </p>
+            <p>He is a good student who is willing to cooperate with others and share his experience.</p>
             <footer>
               <b>Eric Mu</b><br />TBSA, Former Deputy Secretary-General
             </footer>
           </blockquote>
           <blockquote class="ref">
             <div class="ph">Photo</div>
-            <p>
-              I first met Chen Wei when he took my Information Architecture
-              &amp; Web Design course at MCU. He showed great aspiration in and
-              out of class, was eager to learn, and dared to follow his dream.
-              Chen Wei is the kind of person I'd love to work with
-              professionally.
-            </p>
+            <p>Chen Wei is the kind of person I’d love to work with professionally.</p>
             <footer>
               <b>Max Chen</b><br />Assistant Professor in IM, Ming Chuan
               University
@@ -458,13 +536,7 @@
           </blockquote>
           <blockquote class="ref">
             <div class="ph">Photo</div>
-            <p>
-              Chen Wei was a respectful student and has accomplished everything
-              he sets his mind to. As my student, he told me he wanted to learn
-              how to design web pages, travel abroad, and work for a web design
-              company. Check, check, check. It is encouraging to see someone
-              begin to accomplish their dreams at such a young age.
-            </p>
+            <p>Chen Wei was a respectful student and has accomplished everything he sets his mind to.</p>
             <footer>
               <b>Mark Lee</b><br />Associate Professor in IM, Ming Chuan
               University
@@ -484,8 +556,7 @@
           </li>
           <li>
             <a href="Resume_ChenWeiHe.pdf"
-              ><span class="icon" aria-hidden="true">PDF</span>Download
-              résumé</a
+              ><span class="icon" aria-hidden="true">PDF</span>Download résumé (PDF)</a
             >
           </li>
         </ul>

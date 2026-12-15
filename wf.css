@@ -172,3 +172,69 @@ button.file:hover{background:#eee}
 .draft-note{font-size:.8rem;color:#555}
 .src{display:block;font-size:.8rem;color:#555;border-left:3px solid #222;padding-left:.4rem;margin-top:.2rem}
 .convos .src{display:block}
+
+/* work: three groups of two cards */
+.group-title{font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:#555;margin:2rem 0 .75rem;border-bottom:1px solid #222;padding-bottom:.3rem}
+#work h2+.group-title{margin-top:0}
+#work .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+#work .case,#work .case.half{grid-column:auto}
+.case h4{font-size:1.25rem}
+@media (max-width:760px){#work .cases{grid-template-columns:1fr}}
+
+/* process: bot demos as tabs (JS adds .tabbed; without JS all demos show stacked) */
+.demos.tabbed{display:block}
+.demos.tabbed .demo{display:flex;flex-direction:column;max-width:720px}
+.demos.tabbed .demo-title{display:none}
+.demo-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.demo-tabs [role="tab"]{font:inherit;font-weight:600;cursor:pointer;background:#fff;color:#222;border:2px solid #222;padding:.4rem .9rem}
+.demo-tabs [role="tab"][aria-selected="true"]{background:#222;color:#fff}
+.demos:not(.tabbed){grid-template-columns:1fr}
+
+/* accessibility pass */
+.skip{position:absolute;left:-9999px;top:.5rem;z-index:100;background:#fff;border:2px solid #222;padding:.5rem 1rem;font-weight:700}
+.skip:focus{left:1rem}
+main:focus{outline:none}
+.lang{display:inline-flex;align-items:center}
+.lang a,.lang [aria-current]{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:0 .4rem}
+.chat:focus-visible{outline:3px solid #000;outline-offset:-3px}
+.file::before{content:"▤ " / ""}
+.choices.docs .btn::before{content:"▤ " / ""}
+.choices .btn:disabled{opacity:.45}
+.choices .btn.chosen:disabled{opacity:1}
+.choices .btn.chosen::after{content:" ✓" / ""}
+/* minimum 14px for small text */
+.tag,.draft-tag,.src,.demo-real,.demo-title,.pick-label,.convos,.confirm,.kpi,.legend,footer,.timeline small,.draft-note,.file,.choices.files .btn{font-size:.875rem}
+.draft-tag{text-transform:none;letter-spacing:0}
+
+/* B2: real numbers stand out; B6: short highlight quotes; B8: shorter chat on phones */
+.demo-real{font-size:1rem;font-weight:700;color:#222}
+.ref p{font-size:1.1rem;font-weight:600}
+.ref p::before{content:"\201C"}
+.ref p::after{content:"\201D"}
+@media (max-width:760px){.chat{height:300px}}
+/* work: two groups of three cards */
+#work .cases{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){#work .cases{grid-template-columns:1fr}}
+.demos.tabbed .demo:focus-visible{outline:3px solid #000;outline-offset:3px}
+
+/* B10: switch to the menu button below 900px so the header never gets crowded.
+   Placed last so it also overrides the .lang display set in the accessibility pass. */
+nav li a{white-space:nowrap}
+@media (max-width:900px){
+  nav ul,.bar .btn:not(.menu-btn),.lang{display:none}
+  .menu-btn{display:inline-block}
+  .bar{flex-wrap:wrap}
+  header.open nav{order:3;width:100%}
+  header.open nav ul{display:flex;flex-direction:column;gap:0;border-top:1px solid #222;margin-top:.5rem}
+  header.open nav li a{display:block;padding:.8rem 0;border-bottom:1px solid #ddd;text-decoration:none;font-size:1.05rem}
+  header.open .bar .btn:not(.menu-btn){display:block;order:4;width:100%;text-align:center;margin-top:.75rem}
+  header.open .lang{display:block;order:5;width:100%;text-align:center;padding:.75rem 0;font-size:1rem}
+  header.open .lang a,header.open .lang [aria-current]{display:inline-block;padding:.6rem 1.25rem;min-width:44px}
+}
+
+/* B9: tablet (761–1000px): two columns, the third card spans both; keep lines readable */
+@media (max-width:1000px) and (min-width:761px){
+  #work .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #work .case:nth-child(3){grid-column:1/-1}
+  #work .case:nth-child(3)>div{max-width:65ch}
+}

@@ -114,14 +114,81 @@ function chatDemo(root) {
 var ZH = /^zh/.test(document.documentElement.lang);
 function t(en, zh) { return ZH ? zh : en; }
 
+
+/* 0. Front desk bot: colleague asks in Slack -> work out the request -> look up which bot handles it
+   -> no bot: say who to ask / bot found: pass it on -> if the action changes records, that bot asks for OK */
+(function () {
+  var root = document.getElementById("desk-demo");
+  if (!root) return;
+  var d = chatDemo(root);
+  var FILING = t("Form filing bot", "表格歸檔機器人");
+  var REPORT = t("Daily report bot", "日報機器人");
+  var REQS = [
+    [t("File this customer form", "幫我歸檔這份客戶表格"), "filing"],
+    [t("Where\u2019s today\u2019s support report?", "今天的客服日報在哪？"), "report"],
+    [t("Order lunch for the team", "幫團隊訂午餐"), "none"]
+  ];
+  var YES = t("Yes, file it", "好，歸檔");
+  var NO = t("Don\u2019t file", "先不要");
+  function from(bot, text) { return d.frag(d.node("b", "", bot + t(": ", "：")), document.createTextNode(text)); }
+  function handOff(bot) { d.msg("bot", t("That\u2019s a job for the " + bot + ". Passing it on.", "這是" + bot + "的工作，幫你轉過去。")); }
+
+  function route(req) {
+    d.msg("me", req[0]);
+    d.typing(t("Checking which bot handles this", "查看哪個機器人負責"), 1200, function () {
+      if (req[1] === "none") {
+        d.msg("bot", t("None of our bots handle this, so I won\u2019t try. Please ask the office manager.",
+                       "這件事沒有機器人負責，我不會硬做。請找行政同事。"));
+        d.finish();
+        return;
+      }
+      if (req[1] === "report") {
+        handOff(REPORT);
+        d.later(700, function () {
+          d.msg("bot", from(REPORT, t("Today\u2019s report draft is in your email drafts. Nothing changes, so no OK is needed.",
+                                      "今天的日報草稿在你的信件草稿裡。這只是查看，不用你同意。")));
+          d.finish();
+        });
+        return;
+      }
+      handOff(FILING);
+      d.later(700, function () {
+        d.msg("bot", d.frag(
+          d.boldLine("", FILING + t(": ", "："), t("Filing changes our records, so I need your OK first.",
+                                                   "歸檔會改動我們的紀錄，要先經過你同意。")),
+          d.choices([
+            [YES, true, function () {
+              d.msg("me", YES);
+              d.later(500, function () { d.msg("bot", t("Done. Filed after you said OK.", "完成，已在你同意後歸檔。")); d.finish(); });
+            }],
+            [NO, false, function () {
+              d.msg("me", NO);
+              d.later(500, function () { d.msg("bot", t("Stopped. Nothing was changed.", "已停止，沒有改動任何資料。")); d.finish(); });
+            }]
+          ])
+        ));
+        d.focusChoice();
+      });
+    });
+  }
+
+  function start() {
+    d.clear();
+    d.msg("bot", d.frag(d.node("p", "", t("Hi, I\u2019m the front desk. What do you need?", "你好，我是總機，需要什麼幫忙？")),
+      d.choices(REQS.map(function (r) { return [r[0], false, function () { route(r); }]; }), "files")));
+  }
+  d.replayBtn.addEventListener("click", function () { start(); d.focusChoice(); });
+  start();
+})();
+
 /* 1. Form filing bot: upload -> read company -> (unreadable: stop and ask)
    -> confirmation table -> confirm or edit (back to table) -> rename, save, log */
 (function () {
   var root = document.getElementById("filing-demo");
   if (!root) return;
   var d = chatDemo(root);
-  var COMPANIES = t(["Acme Trading", "Acme Logistics", "Acme Holdings"], ["示例貿易", "示例物流", "示例控股"]);
-  var FILE_OK = t("change-request_Acme.pdf", "異動申請_示例貿易.pdf");
+  var COMPANIES = t(["Acme Trading", "Acme Logistics", "Acme Holdings"], ["範例貿易", "範例物流", "範例控股"]);
+  var FILE_OK = t("change-request_Acme.pdf", "異動申請_範例貿易.pdf");
   var FILE_BLUR = t("scan_blurry-stamp.jpg", "印章模糊的掃描檔.jpg");
   var YES = t("Yes, file it", "對，歸檔");
   var NO = t("No, change company", "不對，換公司");
@@ -195,18 +262,15 @@ function t(en, zh) { return ZH ? zh : en; }
   var root = document.getElementById("report-demo");
   if (!root) return;
   var d = chatDemo(root);
+  // name, kind, question, reply
   var CONVOS = t([
-    ["Sunrise Apartments", "Tenant cannot log in to pay rent.", "Sent steps to reset the password. Solved."],
-    ["Maple Residences", "Can the payment date move from the 5th to the 10th?", "The manager can change it in the contract. Sent the how-to article. Solved."],
-    ["Harbor Lofts", "Bill shows last month\u2019s water fee twice.", "Asked the manager to fix the bill. Needs follow-up."],
-    ["Oak Street Rentals", "How do I add a second tenant to a unit?", "Sent the how-to video. Solved."],
-    ["Lakeside Suites", "Payment reminder did not arrive.", "Asked which app version they use. Waiting for them to answer."]
+    ["Gaoda Realty","Bug","Bill shows last month’s water fee twice.","Reported the bug to the engineers. Needs follow-up."],
+    ["Oak Street Rentals","How-to","How do I add a second tenant to a unit?","Sent the how-to video. Solved."],
+    ["Lakeside Leasing","Suggestion","Could rent reminders also go out by text message?","Passed the idea to the product team."]
   ], [
-    ["日昇公寓", "房客無法登入繳租金。", "傳了重設密碼的步驟。已解決。"],
-    ["楓葉住宅", "繳費日可以從 5 號改到 10 號嗎？", "管理方可以在合約裡修改，附上教學文章。已解決。"],
-    ["港灣樓", "帳單上，上個月的水費出現兩次。", "請管理方修正帳單。需追蹤。"],
-    ["橡樹街租屋", "怎麼在同一間房加入第二位房客？", "傳了教學影片。已解決。"],
-    ["湖畔套房", "沒收到繳費提醒。", "詢問使用的 App 版本，等對方回覆。"]
+    ["高達房屋","系統問題","帳單上，上個月的水費出現兩次。","已回報工程師修正，需追蹤。"],
+    ["橡樹街租屋","操作問題","怎麼在同一間房加入第二位房客？","傳了教學影片。已解決。"],
+    ["湖畔租賃","使用者建議","繳租提醒可以也用簡訊寄嗎？","已把建議轉給產品團隊。"]
   ]);
   var MAKE = t("Make today\u2019s report", "做今天的日報");
   var OK = t("Looks right", "沒問題");
@@ -216,9 +280,11 @@ function t(en, zh) { return ZH ? zh : en; }
     var ol = d.node("ol", "convos");
     CONVOS.forEach(function (c) {
       var li = d.node("li");
+      // type + company on one line
+      li.appendChild(d.node("span", "kind", c[1])); li.appendChild(document.createTextNode(" "));
       li.appendChild(d.node("b", "", c[0])); li.appendChild(document.createTextNode(" "));
-      li.appendChild(d.node("span", "", t("Asked: ", "問題：") + c[1])); li.appendChild(document.createTextNode(" "));
-      li.appendChild(d.node("span", "", t("We replied: ", "回覆：") + c[2]));
+      li.appendChild(d.node("span", "", t("Asked: ", "問題：") + c[2])); li.appendChild(document.createTextNode(" "));
+      li.appendChild(d.node("span", "", t("We replied: ", "回覆：") + c[3]));
       ol.appendChild(li);
     });
     return ol;
@@ -231,8 +297,7 @@ function t(en, zh) { return ZH ? zh : en; }
     var m = d.msg("bot draft", d.frag(
       d.node("p", "draft-tag", t("Draft, not sent yet", "草稿，尚未寄出")),
       dl,
-      d.node("p", "", t(CONVOS.length + " chats: 3 solved, 1 needs follow-up, 1 waiting for the customer.",
-                        CONVOS.length + " 段對話：3 段已解決、1 段需追蹤、1 段等客戶回覆。")),
+      d.node("p", "", t("3 chats: 1 solved, 1 needs follow-up, 1 idea passed to the product team.", "3 段對話：1 段已解決、1 段需追蹤、1 則建議已轉給產品團隊。")),
       d.node("p", "draft-note", t("I don\u2019t send emails. Please read it and send it yourself.", "我不會自己寄信，請你看過後自己寄出。")),
       d.choices([[SEND, true, function () {
         d.msg("me", SEND);
@@ -455,10 +520,11 @@ function t(en, zh) { return ZH ? zh : en; }
   list.setAttribute("aria-label", t("Bots", "機器人"));
   // B13: short tab names; the panel keeps the full bot name
   var SHORT = {
-    "filing-demo": t("1. Filing", "1. 歸檔"),
-    "report-demo": t("2. Report", "2. 日報"),
-    "reply-demo": t("3. Reply", "3. 回覆"),
-    "review-demo": t("4. Review", "4. 檢查")
+    "desk-demo": t("1. Front desk", "1. 總機"),
+    "filing-demo": t("2. Filing", "2. 歸檔"),
+    "review-demo": t("3. Review", "3. 檢查"),
+    "report-demo": t("4. Report", "4. 日報"),
+    "reply-demo": t("5. Reply", "5. 回覆")
   };
   var tabs = panels.map(function (p, i) {
     var b = document.createElement("button");

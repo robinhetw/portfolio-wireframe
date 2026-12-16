@@ -215,14 +215,37 @@
       <section id="process">
         <h2>AI demos</h2>
         <p class="demo-intro">
-          Four bots I built for my team. Pick one and press the buttons in the
+          Five bots I built for my team. Pick one and press the buttons in the
           chat to see what it does and where a person steps in.
         </p>
 
         <div class="demos">
+          <div class="demo" id="desk-demo">
+            <p class="demo-title"><b>1. Front desk bot</b></p>
+            <p class="demo-desc">Takes a request in Slack and passes it to the right bot, or tells you who to ask.</p>
+            <div
+              class="chat"
+              role="log"
+              aria-live="polite"
+              aria-label="Front desk bot demo"
+            >
+              <div class="msg bot">Hi, I’m the front desk. What do you need?</div>
+              <div class="msg me">File this customer form</div>
+              <div class="msg bot">That’s a job for the Form filing bot. Passing it on.</div>
+              <div class="msg bot"><b>Form filing bot:</b> Filing changes our records, so I need your OK first.</div>
+              <div class="msg me">Yes, file it</div>
+              <div class="msg bot">Done. Filed after you said OK.</div>
+            </div>
+            <div class="demo-foot">
+              <p class="demo-real">Sends requests to 3 groups of bots: support, operations and management.</p>
+              <button type="button" class="btn" data-act="replay">
+                Replay
+              </button>
+            </div>
+          </div>
           <div class="demo" id="filing-demo">
-            <p class="demo-title"><b>1. Form filing bot</b></p>
-            <p class="demo-desc">Reads the stamp on a customer’s form and files it after I say OK.</p>
+            <p class="demo-title"><b>2. Form filing bot</b></p>
+            <p class="demo-desc">Reads the stamp on a customer’s form and files it after you say OK.</p>
             <div
               class="chat"
               role="log"
@@ -267,137 +290,8 @@
               </button>
             </div>
           </div>
-
-          <div class="demo" id="report-demo">
-            <p class="demo-title"><b>2. Daily report bot</b></p>
-            <p class="demo-desc">Sums up the day’s customer chats and writes a report draft for me to send.</p>
-            <div
-              class="chat"
-              role="log"
-              aria-live="polite"
-              aria-label="Daily report bot demo"
-            >
-              <div class="msg bot">
-                <p>Today there were 5 chats. Does this look right?</p>
-                <ol class="convos">
-                  <li>
-                    <b>Sunrise Apartments</b> <span>Asked: Tenant cannot log in to pay rent.</span> <span
-                      >We replied: Sent steps to reset the password.
-                      Solved.</span
-                    >
-                  </li>
-                  <li>
-                    <b>Maple Residences</b> <span
-                      >Asked: Can the payment date move from the 5th to the
-                      10th?</span> <span
-                      >We replied: The manager can change it in the contract.
-                      Sent the how-to article. Solved.</span
-                    >
-                  </li>
-                  <li>
-                    <b>Harbor Lofts</b> <span>Asked: Bill shows last month’s water fee twice.</span> <span
-                      >We replied: Asked the manager to fix the bill. Needs
-                      follow-up.</span
-                    >
-                  </li>
-                  <li>
-                    <b>Oak Street Rentals</b> <span>Asked: How do I add a second tenant to a unit?</span> <span>We replied: Sent the how-to video. Solved.</span>
-                  </li>
-                  <li>
-                    <b>Lakeside Suites</b> <span>Asked: Payment reminder did not arrive.</span> <span
-                      >We replied: Asked which app version they use. Waiting for
-                      them to answer.</span
-                    >
-                  </li>
-                </ol>
-              </div>
-              <div class="msg me">Looks right</div>
-              <div class="msg bot">
-                <ul class="checks">
-                  <li>✓ Saved 5 chats to our records</li>
-                  <li>✓ Report written as an email draft</li>
-                </ul>
-              </div>
-              <div class="msg bot draft">
-                <p class="draft-tag">Draft, not sent yet</p>
-                <dl class="confirm">
-                  <dt>To</dt>
-                  <dd>Support team</dd>
-                  <dt>Subject</dt>
-                  <dd>Daily support report</dd>
-                </dl>
-                <p>
-                  5 chats: 3 solved, 1 needs follow-up, 1 waiting for the
-                  customer.
-                </p>
-              </div>
-              <div class="msg me">Read and send</div>
-              <div class="msg bot">Sent. You checked it first.</div>
-            </div>
-            <div class="demo-foot">
-              <p class="demo-real">
-                About 13 chats a day. Making the report went from over 1 hour to
-                about 10 minutes.
-              </p>
-              <button type="button" class="btn" data-act="replay">
-                Replay
-              </button>
-            </div>
-          </div>
-
-          <div class="demo" id="reply-demo">
-            <p class="demo-title"><b>3. Reply helper bot</b></p>
-            <p class="demo-desc">Suggests answers to customer questions, each showing where it came from.</p>
-            <div
-              class="chat"
-              role="log"
-              aria-live="polite"
-              aria-label="Reply suggestion bot demo"
-            >
-              <div class="msg me">
-                Can I change the payment date after signing?
-              </div>
-              <div class="msg bot">
-                <p>I found 2 answers:</p>
-                <ol class="convos">
-                  <li>
-                    <b
-                      >The manager changes the payment date in the contract. New
-                      bills use the new date.</b> <span class="src">From: help sheet A, row 12</span>
-                  </li>
-                  <li>
-                    <b>Bills already issued keep the old date.</b> <span class="src">From: help sheet B, row 48</span>
-                  </li>
-                </ol>
-                <p class="src">
-                  Related article: “How to change the payment date”
-                </p>
-              </div>
-              <div class="msg me">Use answer 1</div>
-              <div class="msg bot draft">
-                <p class="draft-tag">Reply, not sent yet</p>
-                <p>
-                  Hi! The manager can change the payment date in your contract,
-                  and new bills will use the new date. For step-by-step help,
-                  see: How to change the payment date.
-                </p>
-              </div>
-              <div class="msg me">Send to customer</div>
-              <div class="msg bot">Sent.</div>
-            </div>
-            <div class="demo-foot">
-              <p class="demo-real">
-                <b>Every answer shows where it came from.</b> No source, no
-                answer.
-              </p>
-              <button type="button" class="btn" data-act="replay">
-                Replay
-              </button>
-            </div>
-          </div>
-
           <div class="demo" id="review-demo">
-            <p class="demo-title"><b>4. Review bot</b></p>
+            <p class="demo-title"><b>3. Review bot</b></p>
             <p class="demo-desc">Checks the other bots for wasted work and safety risks.</p>
             <div
               class="chat"
@@ -457,6 +351,111 @@
               </button>
             </div>
           </div>
+          <div class="demo" id="report-demo">
+            <p class="demo-title"><b>4. Daily report bot</b></p>
+            <p class="demo-desc">Sums up the day’s customer chats and writes a report draft for you to send.</p>
+            <div
+              class="chat"
+              role="log"
+              aria-live="polite"
+              aria-label="Daily report bot demo"
+            >
+              <div class="msg bot">
+                <p>Today there were 3 chats. Does this look right?</p>
+                <ol class="convos">
+                  <li>
+                    <span class="kind">Bug</span> <b>Gaoda Realty</b> <span>Asked: Bill shows last month’s water fee twice.</span> <span>We replied: Reported the bug to the engineers. Needs follow-up.</span>
+                  </li>
+                  <li>
+                    <span class="kind">How-to</span> <b>Oak Street Rentals</b> <span>Asked: How do I add a second tenant to a unit?</span> <span>We replied: Sent the how-to video. Solved.</span>
+                  </li>
+                  <li>
+                    <span class="kind">Suggestion</span> <b>Lakeside Leasing</b> <span>Asked: Could rent reminders also go out by text message?</span> <span>We replied: Passed the idea to the product team.</span>
+                  </li>
+                </ol>
+              </div>
+              <div class="msg me">Looks right</div>
+              <div class="msg bot">
+                <ul class="checks">
+                  <li>✓ Saved 3 chats to our records</li>
+                  <li>✓ Report written as an email draft</li>
+                </ul>
+              </div>
+              <div class="msg bot draft">
+                <p class="draft-tag">Draft, not sent yet</p>
+                <dl class="confirm">
+                  <dt>To</dt>
+                  <dd>Support team</dd>
+                  <dt>Subject</dt>
+                  <dd>Daily support report</dd>
+                </dl>
+                <p>
+                  3 chats: 1 solved, 1 needs follow-up, 1 idea passed to the product team.
+                </p>
+              </div>
+              <div class="msg me">Read and send</div>
+              <div class="msg bot">Sent. You checked it first.</div>
+            </div>
+            <div class="demo-foot">
+              <p class="demo-real">
+                About 13 chats a day. Making the report went from over 1 hour to
+                about 10 minutes.
+              </p>
+              <button type="button" class="btn" data-act="replay">
+                Replay
+              </button>
+            </div>
+          </div>
+          <div class="demo" id="reply-demo">
+            <p class="demo-title"><b>5. Reply helper bot</b></p>
+            <p class="demo-desc">Suggests answers to customer questions, each showing where it came from.</p>
+            <div
+              class="chat"
+              role="log"
+              aria-live="polite"
+              aria-label="Reply suggestion bot demo"
+            >
+              <div class="msg me">
+                Can I change the payment date after signing?
+              </div>
+              <div class="msg bot">
+                <p>I found 2 answers:</p>
+                <ol class="convos">
+                  <li>
+                    <b
+                      >The manager changes the payment date in the contract. New
+                      bills use the new date.</b> <span class="src">From: help sheet A, row 12</span>
+                  </li>
+                  <li>
+                    <b>Bills already issued keep the old date.</b> <span class="src">From: help sheet B, row 48</span>
+                  </li>
+                </ol>
+                <p class="src">
+                  Related article: “How to change the payment date”
+                </p>
+              </div>
+              <div class="msg me">Use answer 1</div>
+              <div class="msg bot draft">
+                <p class="draft-tag">Reply, not sent yet</p>
+                <p>
+                  Hi! The manager can change the payment date in your contract,
+                  and new bills will use the new date. For step-by-step help,
+                  see: How to change the payment date.
+                </p>
+              </div>
+              <div class="msg me">Send to customer</div>
+              <div class="msg bot">Sent.</div>
+            </div>
+            <div class="demo-foot">
+              <p class="demo-real">
+                <b>Every answer shows where it came from.</b> No source, no
+                answer.
+              </p>
+              <button type="button" class="btn" data-act="replay">
+                Replay
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -486,12 +485,6 @@
               <dt>Front-end</dt>
               <dd>HTML, CSS/Sass, JavaScript, WordPress, Shopify, Figma, WCAG</dd>
             </dl>
-            <p>
-              <small
-                >B.S. Information Management, Ming Chuan University (2007–2011);
-                graduation project won the "Best Practicality" award</small
-              >
-            </p>
           </div>
           <ol class="timeline">
             <li>
@@ -511,6 +504,13 @@
             <li>
               <b>Website Developer</b> · Freelance / Siloah Travel Co., Ltd,
               Taipei<small>Apr 2016 – Apr 2018</small>
+            </li>
+            <li class="edu">
+              <b>B.S. Information Management</b> · Ming Chuan University<small>2007 – 2011</small>
+              <ul>
+                <li>Graduation project: “Best Practicality” award</li>
+                <li>Campus emblem design competition: first prize</li>
+              </ul>
             </li>
           </ol>
         </div>

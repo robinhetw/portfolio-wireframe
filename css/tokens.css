@@ -1,0 +1,40 @@
+/* Pixel heading font: Cubic 11 (SIL OFL 1.1, see fonts/Cubic_11-OFL.txt) */
+@font-face{font-family:"Cubic 11";src:url("../fonts/Cubic_11.woff2") format("woff2");font-display:swap}
+
+/* Design tokens. Theme "98" is the only in-page theme; the wireframe opens as its own page. */
+:root,
+.theme-98 {
+  /* surfaces */
+  --desktop: #008080;
+  --face: #c0c0c0;
+  --field: #ffffff;
+  --hilight: #ffffff;
+  --light: #dfdfdf;
+  --shadow: #808080;
+  --dark: #0a0a0a;
+  /* text */
+  --text: #000000;
+  --text-muted: #222222;        /* never lighter: gray text on gray fails contrast */
+  --text-on-select: #ffffff;
+  /* accents */
+  --title-from: #000080;
+  --title-to: #1084d0;
+  --title-text: #ffffff;
+  --select: #000080;
+  --tooltip: #ffffe1;
+  /* bevels (outer raised, pressed, sunken field) */
+  --bevel-raised: inset -1px -1px var(--dark), inset 1px 1px var(--hilight), inset -2px -2px var(--shadow), inset 2px 2px var(--light);
+  --bevel-pressed: inset -1px -1px var(--hilight), inset 1px 1px var(--dark), inset -2px -2px var(--light), inset 2px 2px var(--shadow);
+  --bevel-field: inset -1px -1px var(--hilight), inset 1px 1px var(--shadow), inset -2px -2px var(--light), inset 2px 2px var(--dark);
+  --bevel-status: inset -1px -1px var(--hilight), inset 1px 1px var(--shadow);
+  /* type: UI chrome stays small like 98, reading text stays modern-sized */
+  --font-ui: Tahoma, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-body: system-ui, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-pixel: "Cubic 11", var(--font-ui);
+  --size-ui: .875rem;
+  --size-body: 1rem;
+  /* layout */
+  --taskbar-h: 44px;
+  --page-max: 1100px;
+}
+

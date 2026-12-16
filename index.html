@@ -1,71 +1,137 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="theme-98">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Wireframe | Chen Wei He (EN)</title>
-    <link rel="stylesheet" href="wf.css" />
+    <title>Chen Wei He | Product manager · AI automation</title>
+    <meta name="description" content="Product manager with a front-end background who automates operations with AI." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chen Wei He | Product manager · AI automation" />
+    <meta property="og:description" content="Product manager with a front-end background who automates operations with AI." />
+    <meta property="og:image" content="og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="css/tokens.css?v=f3e30712" />
+    <link rel="stylesheet" href="css/win98.css?v=74613a17" />
+    <link rel="stylesheet" href="css/pixel-art.css?v=d4e832e0" />
+    <link rel="stylesheet" href="css/scene.css?v=5a7941b5" />
+    <link rel="stylesheet" href="css/desk-icons.css?v=63943eba" />
+    <link rel="stylesheet" href="css/ref-scenes.css?v=2d66c2d4" />
+    <link rel="stylesheet" href="css/site.css?v=e16eedcd" />
+    <script>(function(d){d.classList.add("js-anim");try{if(!localStorage.getItem("robin98-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("booting");setTimeout(function(){d.classList.remove("booting")},3000)}}catch(e){}})(document.documentElement)</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>
-    <header>
-      <div class="bar">
-        <span class="logo">Logo</span>
-        <nav id="main-nav" aria-label="Main">
-          <ul>
-            <li><a href="#work">Selected work</a></li>
-            <li><a href="#process">AI demos</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-        <a class="btn" href="Resume_ChenWeiHe.pdf">Résumé (PDF)</a>
+    <header class="taskbar">
+      <button type="button" class="btn start-btn" aria-expanded="false" aria-controls="start-menu"><svg class="logo-mark" viewBox="-1 -1 9 11" width="18" height="22" aria-hidden="true" focusable="false"><g fill="#000080"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/></g></svg><span>Start</span></button>
+      <nav id="start-menu" class="start-menu window" aria-label="Start menu" hidden>
+        <p class="start-side" aria-hidden="true">Robin<b>98</b></p>
+        <ul>
+          <li><a href="#work"><span class="mi mi-folder" aria-hidden="true"></span>Selected work</a></li>
+          <li><a href="#process"><span class="mi mi-bot" aria-hidden="true"></span>AI demos</a></li>
+          <li><a href="#about"><span class="mi mi-user" aria-hidden="true"></span>About</a></li>
+          <li><a href="#refs"><span class="mi mi-refs" aria-hidden="true"></span>References</a></li>
+          <li><a href="#contact"><span class="mi mi-mail" aria-hidden="true"></span>Contact</a></li>
+          <li><button type="button" class="menu-item" data-open="display"><span class="mi mi-hero" aria-hidden="true"></span>Display settings</button></li>
+          <li class="sep" aria-hidden="true"></li>
+          <li><a href="files/Resume_ChenWeiHe.pdf"><span class="mi mi-doc" aria-hidden="true"></span>Résumé (PDF)</a></li>
+        </ul>
+      </nav>
+      <nav class="task-items" aria-label="Sections">
+        <a class="task-btn" href="#work"><span class="mi mi-folder" aria-hidden="true"></span><span>Selected work</span></a>
+        <a class="task-btn" href="#process"><span class="mi mi-bot" aria-hidden="true"></span><span>AI demos</span></a>
+        <a class="task-btn" href="#about"><span class="mi mi-user" aria-hidden="true"></span><span>About</span></a>
+        <a class="task-btn" href="#refs"><span class="mi mi-refs" aria-hidden="true"></span><span>References</span></a>
+        <a class="task-btn" href="#contact"><span class="mi mi-mail" aria-hidden="true"></span><span>Contact</span></a>
+        <button type="button" class="task-btn task-nsfw" data-egg="nsfw"><span class="di" aria-hidden="true"><i class="nsfw"></i></span><span>NSFW</span></button>
+      </nav>
+      <div class="tray">
         <span class="lang"><span aria-current="true">EN</span><span aria-hidden="true">｜</span><a href="zh/index.html" lang="zh-Hant" hreflang="zh-Hant" aria-label="中文版">中</a></span>
-        <button
-          class="btn menu-btn"
-          aria-label="Open menu"
-          data-close-label="Close menu"
-          aria-expanded="false"
-          aria-controls="main-nav"
-        >
-          ☰
-        </button>
+        <span class="clock" aria-hidden="true"></span>
       </div>
     </header>
 
+    <nav class="desktop-icons" aria-label="Desktop shortcuts">
+      <a class="desk-icon" href="files/Resume_ChenWeiHe.pdf"><span aria-hidden="true" class="di di-doc"><i class="doc"></i><i class="doc-lines"></i></span><span class="desk-label">Résumé.pdf</span></a>
+      <a class="desk-icon" href="#process"><span aria-hidden="true" class="di di-pc"><i class="pc"></i><i class="pc-on"></i></span><span class="desk-label">AI demos</span></a>
+      <a class="desk-icon" href="#work"><span aria-hidden="true" class="di di-work"><i class="f-back"></i><i class="paper"></i><i class="f-front"></i></span><span class="desk-label">My work</span></a>
+      <a class="desk-icon" href="https://www.linkedin.com/in/chen-wei-he-910806b7"><span aria-hidden="true" class="di di-card"><i class="card"></i><i class="hand"></i><i class="in"></i></span><span class="desk-label">LinkedIn</span></a>
+      <button type="button" class="desk-icon" data-egg="nsfw"><span aria-hidden="true" class="di di-nsfw"><i class="nsfw"></i></span><span class="desk-label">NSFW</span></button>
+    </nav>
+
     <main id="main" tabindex="-1">
-      <section id="hero">
-        <div>
-          <h1>Hi, I'm Chen Wei He</h1>
-          <p class="sub">
-            A product manager with a front-end background. I automate operations
-            with AI.
-          </p>
-          <div class="stats">
-            <div class="stat"><b>10+</b> Clients onboarded</div>
-            <div class="stat"><b>17</b> AI bots</div>
-            <div class="stat"><b>~80%</b> Less reporting time</div>
+      <section id="hero" class="window">
+        <div class="title-bar"><p class="title-bar-text" id="hero-title"><span class="mi mi-hero" aria-hidden="true"></span>Welcome</p><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body term">
+          <div class="tbox">
+            <p class="tbox-title" aria-hidden="true">Robin 98 <span>v1.0</span></p>
+            <div class="tbox-l">
+              <h1 data-type>Hi, I'm Chen Wei He</h1>
+              <canvas class="term-sky" aria-hidden="true"></canvas>
+              <p class="sub" data-type>A product manager with a front-end background. I automate operations with AI.</p>
+              <div class="term-stats" data-type><span class="ts"><b>10+</b><span class="ts-l">clients onboarded</span></span><span class="ts"><b>17</b><span class="ts-l">AI bots</span></span><span class="ts"><b>~80%</b><span class="ts-l">less reporting time</span></span></div>
+            </div>
+            <div class="tbox-r">
+              <section class="tbox-sec tbox-main" aria-labelledby="tb-start">
+                <h2 class="tbox-h" id="tb-start">Start here</h2>
+                <ol class="tcards">
+                <li><a class="tcard" href="#work"><span class="tc-ic tc-folder" aria-hidden="true"></span><span class="tc-t">Selected work</span><span class="tc-d">6 case studies · Product &amp; AI · Front-end &amp; design</span><span class="tc-go" aria-hidden="true">→</span></a></li>
+                <li><a class="tcard" href="#process"><span class="tc-ic tc-bot" aria-hidden="true"></span><span class="tc-t">Try my AI bots</span><span class="tc-d">5 demos · Press the buttons to see each bot work</span><span class="tc-go" aria-hidden="true">→</span></a></li>
+                </ol>
+              </section>
+            </div>
           </div>
-          <a class="btn primary" href="#work">See my work</a>
-          <a class="btn" href="#process">Try my AI bots</a>
         </div>
-        <div class="ph photo">Image</div>
       </section>
 
-      <section id="work">
-        <h2>Selected work</h2>
-        <h3 class="group-title">Product &amp; AI</h3>
-        <div class="cases">
-          <article class="case">
-            <p class="kpi"><b>1 wk → 1–2 days</b> Issue turnaround</p>
-            <div>
-              <h4>JGB rental platform</h4>
-              <div class="tags">
+      <section id="work" class="window" aria-labelledby="work-title">
+        <div class="title-bar"><h2 class="title-bar-text" id="work-title"><span class="mi mi-work" aria-hidden="true"></span>Selected work</h2><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body explorer">
+        <div class="ex-addr" aria-hidden="true"><span class="ex-addr-label">Address</span><span class="ex-addr-field"><span class="mi mi-folder"></span><span class="ex-path">C:\Robin</span></span></div>
+        <div class="ex-panes">
+        <nav class="ex-tree" aria-label="Selected work index">
+          <div class="ex-head" aria-hidden="true">All folders</div>
+          <ul class="ex-list">
+          <li class="ex-root"><span class="ex-node"><span class="mi mi-pc" aria-hidden="true"></span><span>Robin</span></span>
+            <ul>
+            <li class="ex-folder"><a class="ex-node" href="#g-1"><span class="mi mi-folder" aria-hidden="true"></span><span>Product &amp; AI</span></a>
+              <ul>
+                <li><a class="ex-node" href="#case-1"><span class="mi mi-page" aria-hidden="true"></span><span>JGB rental platform</span></a></li>
+                <li><a class="ex-node" href="#case-2"><span class="mi mi-page" aria-hidden="true"></span><span>AI operations automation</span></a></li>
+                <li><a class="ex-node" href="#case-3"><span class="mi mi-page" aria-hidden="true"></span><span>Team AI bots &amp; security</span></a></li>
+              </ul>
+            </li>
+            <li class="ex-folder"><a class="ex-node" href="#g-2"><span class="mi mi-folder" aria-hidden="true"></span><span>Front-end &amp; design</span></a>
+              <ul>
+                <li><a class="ex-node" href="#case-4"><span class="mi mi-page" aria-hidden="true"></span><span>Taipei City websites</span></a></li>
+                <li><a class="ex-node" href="#case-5"><span class="mi mi-page" aria-hidden="true"></span><span>Shopify store</span></a></li>
+                <li><a class="ex-node" href="#case-6"><span class="mi mi-page" aria-hidden="true"></span><span>Web design side projects</span></a></li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </nav>
+        <div class="ex-content">
+        <div class="ex-head" aria-hidden="true">Contents of 'C:\Robin'</div>
+        <div class="ex-hero" aria-hidden="true">
+          <img class="ex-globe" src="img/ex-globe.png" width="64" height="64" alt="">
+          <div><p class="ex-word">Selected work</p><p class="ex-hero-title">Product &amp; AI · Front-end &amp; design</p></div>
+        </div>
+        <h3 class="group-title" id="g-1"><span class="mi mi-folder" aria-hidden="true"></span>Product &amp; AI</h3>
+          <article class="case" id="case-1" aria-labelledby="case-1-t">
+            <header><h4 id="case-1-t"><span class="mi mi-page" aria-hidden="true"></span>JGB rental platform</h4>
+            <div class="tags">
                 <span class="tag">Product specs</span
                 ><span class="tag">Onboarding</span
                 ><span class="tag">Support QA</span>
-              </div>
-              <ul>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>1 wk → 1–2 days</b> Issue turnaround</p>
+            <ul>
                 <li>Served as the point of contact between clients and engineers for a rental management platform, turning feedback into product requirements and specifications.</li>
                 <li>
                   Onboarded more than 10 clients and built a support QA process
@@ -78,16 +144,16 @@
               </ul>
             </div>
           </article>
-          <article class="case">
-            <p class="kpi"><b>24</b> Daily tasks automated</p>
-            <div>
-              <h4>AI operations automation</h4>
-              <div class="tags">
+          <article class="case" id="case-2" aria-labelledby="case-2-t">
+            <header><h4 id="case-2-t"><span class="mi mi-page" aria-hidden="true"></span>AI operations automation</h4>
+            <div class="tags">
                 <span class="tag">Claude Code</span
                 ><span class="tag">Scheduling</span
                 ><span class="tag">Process design</span>
-              </div>
-              <ul>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>24</b> Daily tasks automated</p>
+            <ul>
                 <li>
                   Automated daily support report generation, cutting the time
                   from over an hour to about 10 minutes.
@@ -103,15 +169,15 @@
               </ul>
             </div>
           </article>
-          <article class="case">
-            <p class="kpi"><b>17</b> AI bots for the team</p>
-            <div>
-              <h4>Team AI bots &amp; security</h4>
-              <div class="tags">
+          <article class="case" id="case-3" aria-labelledby="case-3-t">
+            <header><h4 id="case-3-t"><span class="mi mi-page" aria-hidden="true"></span>Team AI bots &amp; security</h4>
+            <div class="tags">
                 <span class="tag">Grok</span><span class="tag">Slack</span
                 ><span class="tag">Security</span>
-              </div>
-              <ul>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>17</b> AI bots for the team</p>
+            <ul>
                 <li>Built a front-desk bot in Slack, so colleagues can make requests without writing code; it routes them to support, operations and management bots.</li>
                 <li>
                   Reviewed and approved bot-generated reports, added
@@ -125,21 +191,19 @@
               </ul>
             </div>
           </article>
-        </div>
-        <h3 class="group-title">Front-end &amp; design</h3>
-        <div class="cases">
-          <article class="case">
-            <p class="kpi">
-              <b>6+</b> Department websites that met WCAG Level AA
-            </p>
-            <div>
-              <h4>Taipei City websites</h4>
-              <div class="tags">
+        <h3 class="group-title" id="g-2"><span class="mi mi-folder" aria-hidden="true"></span>Front-end &amp; design</h3>
+          <article class="case" id="case-4" aria-labelledby="case-4-t">
+            <header><h4 id="case-4-t"><span class="mi mi-page" aria-hidden="true"></span>Taipei City websites</h4>
+            <div class="tags">
                 <span class="tag">HTML/Sass/JS</span
                 ><span class="tag">WCAG AA</span
                 ><span class="tag">Components</span>
-              </div>
-              <ul>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi">
+              <b>6+</b> Department websites that met WCAG Level AA
+            </p>
+            <ul>
                 <li>Spent five years on site at Taipei City Government’s IT department; developed a responsive, accessible front end for the Taipei Dome website.</li>
                 <li>
                   Improved the accessibility testing process; worked with
@@ -150,24 +214,23 @@
                   responsive UI, and maintained them.
                 </li>
               </ul>
-              <p class="links">
-                <a href="https://id.taipei/tpcd/">TaipeiPASS</a>・<a
-                  href="https://dome.gov.taipei/"
+            </div>
+            <p class="links">
+                <a href="https://id.taipei/tpcd/">TaipeiPASS</a>・<a href="https://dome.gov.taipei/"
                   >Taipei Dome</a
                 >
                 (Mandarin)
               </p>
-            </div>
           </article>
-          <article class="case">
-            <p class="kpi"><b>3 months</b> Remote project with a Toronto studio</p>
-            <div>
-              <h4>Shopify store</h4>
-              <div class="tags">
+          <article class="case" id="case-5" aria-labelledby="case-5-t">
+            <header><h4 id="case-5-t"><span class="mi mi-page" aria-hidden="true"></span>Shopify store</h4>
+            <div class="tags">
                 <span class="tag">Shopify</span
                 ><span class="tag">E-commerce</span>
-              </div>
-              <ul>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>3 months</b> Remote project with a Toronto studio</p>
+            <ul>
                 <li>Worked remotely with a cross-cultural, multilingual Toronto studio during a working holiday in Canada.</li>
                 <li>
                   Designed and built a small Shopify store for an e-commerce
@@ -176,44 +239,32 @@
               </ul>
             </div>
           </article>
-          <article class="case">
-            <p class="kpi"><b>8</b> Side projects built and online</p>
-            <div>
-              <h4>Web design side projects</h4>
-              <div class="tags">
+          <article class="case" id="case-6" aria-labelledby="case-6-t">
+            <header><h4 id="case-6-t"><span class="mi mi-page" aria-hidden="true"></span>Web design side projects</h4>
+            <div class="tags">
                 <span class="tag">Figma</span><span class="tag">Angular</span
                 ><span class="tag">Bootstrap</span
                 >
-              </div>
-              <ul>
-                <li>
-                  <a href="https://robinhetw.github.io/psychologicalTest/index.html">Adult children psychological test</a>
-                  (Mandarin): a test about emotionally immature parents and
-                  their adult children, with the results shown as charts.
-                </li>
-                <li>
-                  <a href="https://robinhetw.github.io/iiiproject/">Town Tongue Design</a>: an official
-                  website built with a team.
-                </li>
-                <li>
-                  Games and tools:
-                  <a href="https://robinhetw.github.io/quickQuestion/index.html">Quick Quiz</a>,
-                  <a href="https://robinhetw.github.io/Tip-calculator/">Tip Calculator</a>,
-                  <a href="https://robinhetw.github.io/Pig-Game-Vision-2-/">Pig Game</a>.
-                </li>
-                <li>
-                  Made-up brand sites: <a href="https://robinhetw.github.io/hiker2/">Hiker</a>,
-                  <a href="https://robinhetw.github.io/Natours/">Natours</a>,
-                  <a href="https://robinhetw.github.io/Omnifood/">Omnifood</a>.
-                </li>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>8</b> Side projects built and online</p>
+            <ul class="work-links">
+                <li><span class="wl-names"><a href="https://robinhetw.github.io/psychologicalTest/index.html">Adult children psychological test</a></span><span class="wl-desc">In Mandarin. A test about emotionally immature parents and their adult children, with the results shown as charts.</span></li>
+                <li><span class="wl-names"><a href="https://robinhetw.github.io/iiiproject/">Town Tongue Design</a></span><span class="wl-desc">An official website built with a team.</span></li>
+                <li><span class="wl-names"><a href="https://robinhetw.github.io/quickQuestion/index.html">Quick Quiz</a><a href="https://robinhetw.github.io/Tip-calculator/">Tip Calculator</a><a href="https://robinhetw.github.io/Pig-Game-Vision-2-/">Pig Game</a></span><span class="wl-desc">Games and tools</span></li>
+                <li><span class="wl-names"><a href="https://robinhetw.github.io/hiker2/">Hiker</a><a href="https://robinhetw.github.io/Natours/">Natours</a><a href="https://robinhetw.github.io/Omnifood/">Omnifood</a></span><span class="wl-desc">Made-up brand sites</span></li>
               </ul>
             </div>
           </article>
         </div>
+        </div>
+        </div>
+        <div class="status-bar" aria-hidden="true"><span class="ex-sel">6 objects</span><span>Product &amp; AI · Front-end &amp; design</span></div>
       </section>
 
-      <section id="process">
-        <h2>AI demos</h2>
+      <section id="process" class="window" aria-labelledby="process-title">
+        <div class="title-bar"><h2 class="title-bar-text" id="process-title"><span class="mi mi-process" aria-hidden="true"></span>AI demos</h2><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body">
         <p class="demo-intro">
           Five bots I built for my team. Pick one and press the buttons in the
           chat to see what it does and where a person steps in.
@@ -457,12 +508,18 @@
             </div>
           </div>
         </div>
+        <div class="scene" aria-hidden="true"><div class="sky"><span class="sun"></span><span class="track t4"><i class="wisp"></i></span><span class="track t5"><i class="wisp"></i></span><span class="track t1"><i class="cloud"></i></span><span class="track t2"><i class="cloud"></i></span><span class="track t3"><i class="cloud"></i></span><span class="track t6"><i class="cloud"></i></span></div><div class="far"></div><div class="haze"></div><div class="mid"></div><div class="hills"></div><div class="ground"><span class="grass g1"></span><span class="grass g2"></span><span class="flowers f1"></span><span class="grass g3"></span><span class="flowers f2"></span><span class="grass g4"></span></div><div class="gloom"></div><div class="storm-bank"></div></div>
+        </div>
       </section>
 
-      <section id="about">
-        <h2>About</h2>
+      <section id="about" class="window" aria-labelledby="about-title">
+        <div class="title-bar"><h2 class="title-bar-text" id="about-title"><span class="mi mi-about" aria-hidden="true"></span>About<span class="pt-app" aria-hidden="true"> - Robin Draw</span></h2><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body">
+        <div class="paint" data-js="paint">
+        <div class="pt-paper">
         <div class="about">
           <div>
+            <h3 class="pt-h" id="about-me">About me</h3>
             <p>
               I started as a front-end engineer and spent five years on site at
               Taipei City Government, building more than six department websites
@@ -471,6 +528,7 @@
               product specs. I use Claude Code and Grok to automate the team's
               repetitive work.
             </p>
+            <h3 class="pt-h" id="about-skills">Skills</h3>
             <dl class="skills">
               <dt>Product</dt>
               <dd>
@@ -486,48 +544,76 @@
               <dd>HTML, CSS/Sass, JavaScript, WordPress, Shopify, Figma, WCAG</dd>
             </dl>
           </div>
+          <div>
+          <h3 class="pt-h" id="about-exp">Experience</h3>
           <ol class="timeline">
             <li>
-              <b>Associate Product Manager</b> · JGB, Taipei<small
+              <b>Associate Product Manager</b><span class="org">JGB, Taipei</span><small
                 >Dec 2025 – Present</small
               >
             </li>
             <li>
-              <b>Freelance Web Developer</b> · Unisphere Services, Toronto<small
+              <b>Freelance Web Developer</b><span class="org">Unisphere Services, Toronto</span><small
                 >Oct 2024 – Dec 2024</small
               >
             </li>
             <li>
-              <b>Front-end Engineer</b> · Honghwa International Corp / Blue
-              Planet Inc, Taipei<small>Jan 2019 – Mar 2024</small>
+              <b>Front-end Engineer</b><span class="org">Honghwa International Corp / Blue Planet Inc, Taipei</span><small>Jan 2019 – Mar 2024</small>
             </li>
             <li>
-              <b>Website Developer</b> · Freelance / Siloah Travel Co., Ltd,
-              Taipei<small>Apr 2016 – Apr 2018</small>
+              <b>Website Developer</b><span class="org">Freelance / Siloah Travel Co., Ltd, Taipei</span><small>Apr 2016 – Apr 2018</small>
             </li>
+          </ol>
+          <h3 class="pt-h" id="about-edu">Education</h3>
+          <ol class="timeline">
             <li class="edu">
-              <b>B.S. Information Management</b> · Ming Chuan University<small>2007 – 2011</small>
+              <b>B.S. Information Management</b><span class="org">Ming Chuan University</span><small>2007 – 2011</small>
               <ul>
                 <li>Graduation project: “Best Practicality” award</li>
                 <li>Campus emblem design competition: first prize</li>
               </ul>
             </li>
           </ol>
+          </div>
+        </div>
+        </div>
+        </div>
         </div>
       </section>
 
-      <section id="refs">
-        <h2>References</h2>
+      <section id="refs" class="window" aria-labelledby="refs-title">
+        <div class="title-bar"><h2 class="title-bar-text" id="refs-title"><span class="mi mi-refs" aria-hidden="true"></span>References</h2><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body">
+        <div class="rp" data-title="REFERENCES">
+          <div class="rp-screen" aria-hidden="true">
+            <div class="rp-stage">
+              <div class="shot s0"><i class="emblem"></i><p class="rp-card"><b>ROBIN'S<br />REFERENCES</b></p><span class="rp-menu"><span class="rp-start">START</span><span class="rp-credit">created by Chen Wei He</span></span><i class="cursor"></i></div>
+              <div class="shot s1"><i class="bg"></i><i class="beam"></i><i class="dust d1"></i><i class="dust d2"></i><i class="dust d3"></i><i class="dust d4"></i><i class="eric"></i><i class="officer"></i></div>
+              <div class="shot s2"><i class="bg"></i><i class="screen"></i><i class="screen2"></i><i class="holo"></i><i class="bot"></i><i class="fencer"></i><i class="pilot"></i><i class="elder"></i></div>
+              <div class="shot s3"><i class="bg"></i><i class="lights"></i><b class="fly f-blimp"><i class="blimp"></i></b><b class="fly f-cargo"><i class="cargo"></i></b><b class="fly f-car"><i class="car"></i></b><i class="signs"></i><i class="rain"></i><i class="hooded"></i><i class="w1"></i><i class="w2"></i><b class="fly f-walk"><i class="walker"></i></b><i class="rain2"></i></div>
+              <canvas class="rp-noise" width="192" height="72"></canvas>
+            </div>
+            <p class="rp-sub"><span class="rp-line"></span><span class="rp-who"></span></p>
+          </div>
+          <div class="rp-seek"><span class="rp-fill"></span></div>
+          <div class="rp-controls">
+            <button type="button" class="btn rp-btn" data-rp="play" aria-label="Pause"><span class="rp-ic ic-pause"></span></button>
+            <button type="button" class="btn rp-btn" data-rp="stop" aria-label="Stop"><span class="rp-ic ic-stop"></span></button>
+            <span class="rp-sep" aria-hidden="true"></span>
+            <button type="button" class="btn rp-btn" data-rp="prev" aria-label="Previous"><span class="rp-ic ic-prev"></span></button>
+            <button type="button" class="btn rp-btn" data-rp="next" aria-label="Next"><span class="rp-ic ic-next"></span></button>
+            <span class="rp-chapters" role="group" aria-label="Scenes"></span>
+          </div>
+          <p class="rp-status" aria-live="polite"></p>
+        </div>
         <div class="refs">
           <blockquote class="ref">
-            <div class="ph">Photo</div>
             <p>He is a good student who is willing to cooperate with others and share his experience.</p>
             <footer>
               <b>Eric Mu</b><br />TBSA, Former Deputy Secretary-General
             </footer>
           </blockquote>
           <blockquote class="ref">
-            <div class="ph">Photo</div>
             <p>Chen Wei is the kind of person I’d love to work with professionally.</p>
             <footer>
               <b>Max Chen</b><br />Assistant Professor in IM, Ming Chuan
@@ -535,7 +621,6 @@
             </footer>
           </blockquote>
           <blockquote class="ref">
-            <div class="ph">Photo</div>
             <p>Chen Wei was a respectful student and has accomplished everything he sets his mind to.</p>
             <footer>
               <b>Mark Lee</b><br />Associate Professor in IM, Ming Chuan
@@ -543,26 +628,34 @@
             </footer>
           </blockquote>
         </div>
+        </div>
       </section>
 
-      <section id="contact">
-        <h2>Contact</h2>
-        <p>I'd be happy to talk about projects or opportunities.</p>
+      <section id="contact" class="window" aria-labelledby="contact-title">
+        <div class="title-bar"><h2 class="title-bar-text" id="contact-title"><span class="mi mi-contact" aria-hidden="true"></span>Contact</h2><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body">
         <ul class="icon-links">
           <li>
             <a href="https://www.linkedin.com/in/chen-wei-he-910806b7"
-              ><span class="icon" aria-hidden="true">in</span>LinkedIn</a
+              ><span aria-hidden="true" class="di di-card"><i class="card"></i><i class="hand"></i><i class="in"></i></span>LinkedIn</a
             >
           </li>
           <li>
-            <a href="Resume_ChenWeiHe.pdf"
-              ><span class="icon" aria-hidden="true">PDF</span>Download résumé (PDF)</a
+            <a href="files/Resume_ChenWeiHe.pdf"
+              ><span aria-hidden="true" class="di di-doc"><i class="doc"></i><i class="doc-lines"></i></span>Download résumé (PDF)</a
             >
           </li>
         </ul>
+        </div>
       </section>
     </main>
     <footer>© 2026 Chen Wei He</footer>
-    <script src="wf.js" defer></script>
+    <script src="js/demos.js?v=cf3c51f0" defer></script>
+    <script src="js/desktop.js?v=354ed2d0" defer></script>
+    <script src="js/effects.js?v=e45d58ef" defer></script>
+    <script src="js/player.js?v=cb58fba3" defer></script>
+    <script src="js/paint.js?v=2e6ea384" defer></script>
+    <script src="js/welcome.js?v=8d2368fb" defer></script>
+    <script src="js/explorer.js?v=d2f08d81" defer></script>
   </body>
 </html>

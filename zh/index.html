@@ -1,68 +1,137 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="theme-98">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Wireframe｜何晨瑋（中文）</title>
-    <link rel="stylesheet" href="../wf.css" />
+    <title>何晨瑋｜產品經理・AI 自動化</title>
+    <meta name="description" content="有前端背景的產品經理，用 AI 把營運工作自動化。" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="何晨瑋｜產品經理・AI 自動化" />
+    <meta property="og:description" content="有前端背景的產品經理，用 AI 把營運工作自動化。" />
+    <meta property="og:image" content="../og-image-zh.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="../css/tokens.css?v=f3e30712" />
+    <link rel="stylesheet" href="../css/win98.css?v=74613a17" />
+    <link rel="stylesheet" href="../css/pixel-art.css?v=d4e832e0" />
+    <link rel="stylesheet" href="../css/scene.css?v=5a7941b5" />
+    <link rel="stylesheet" href="../css/desk-icons.css?v=63943eba" />
+    <link rel="stylesheet" href="../css/ref-scenes.css?v=2d66c2d4" />
+    <link rel="stylesheet" href="../css/site.css?v=e16eedcd" />
+    <script>(function(d){d.classList.add("js-anim");try{if(!localStorage.getItem("robin98-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("booting");setTimeout(function(){d.classList.remove("booting")},3000)}}catch(e){}})(document.documentElement)</script>
   </head>
   <body>
     <a class="skip" href="#main">跳到主要內容</a>
-    <header>
-      <div class="bar">
-        <span class="logo">Logo</span>
-        <nav id="main-nav" aria-label="主選單">
-          <ul>
-            <li><a href="#work">精選案例</a></li>
-            <li><a href="#process">AI 示範</a></li>
-            <li><a href="#about">關於我</a></li>
-            <li><a href="#contact">聯絡</a></li>
-          </ul>
-        </nav>
-        <a class="btn" href="履歷_何晨瑋_v6_withoutContact.pdf">下載履歷（PDF）</a>
+    <header class="taskbar">
+      <button type="button" class="btn start-btn" aria-expanded="false" aria-controls="start-menu"><svg class="logo-mark" viewBox="-1 -1 9 11" width="18" height="22" aria-hidden="true" focusable="false"><g fill="#000080"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/></g></svg><span>開始</span></button>
+      <nav id="start-menu" class="start-menu window" aria-label="開始選單" hidden>
+        <p class="start-side" aria-hidden="true">Robin<b>98</b></p>
+        <ul>
+          <li><a href="#work"><span class="mi mi-folder" aria-hidden="true"></span>精選案例</a></li>
+          <li><a href="#process"><span class="mi mi-bot" aria-hidden="true"></span>AI 示範</a></li>
+          <li><a href="#about"><span class="mi mi-user" aria-hidden="true"></span>關於我</a></li>
+          <li><a href="#refs"><span class="mi mi-refs" aria-hidden="true"></span>推薦</a></li>
+          <li><a href="#contact"><span class="mi mi-mail" aria-hidden="true"></span>聯絡</a></li>
+          <li><button type="button" class="menu-item" data-open="display"><span class="mi mi-hero" aria-hidden="true"></span>顯示設定</button></li>
+          <li class="sep" aria-hidden="true"></li>
+          <li><a href="../files/履歷_何晨瑋_v6_withoutContact.pdf"><span class="mi mi-doc" aria-hidden="true"></span>下載履歷（PDF）</a></li>
+        </ul>
+      </nav>
+      <nav class="task-items" aria-label="區塊">
+        <a class="task-btn" href="#work"><span class="mi mi-folder" aria-hidden="true"></span><span>精選案例</span></a>
+        <a class="task-btn" href="#process"><span class="mi mi-bot" aria-hidden="true"></span><span>AI 示範</span></a>
+        <a class="task-btn" href="#about"><span class="mi mi-user" aria-hidden="true"></span><span>關於我</span></a>
+        <a class="task-btn" href="#refs"><span class="mi mi-refs" aria-hidden="true"></span><span>推薦</span></a>
+        <a class="task-btn" href="#contact"><span class="mi mi-mail" aria-hidden="true"></span><span>聯絡</span></a>
+        <button type="button" class="task-btn task-nsfw" data-egg="nsfw"><span class="di" aria-hidden="true"><i class="nsfw"></i></span><span>NSFW</span></button>
+      </nav>
+      <div class="tray">
         <span class="lang"><a href="../index.html" lang="en" hreflang="en" aria-label="EN, English version">EN</a><span aria-hidden="true">｜</span><span aria-current="true">中</span></span>
-        <button
-          class="btn menu-btn"
-          aria-label="開啟選單"
-          data-close-label="關閉選單"
-          aria-expanded="false"
-          aria-controls="main-nav"
-        >
-          ☰
-        </button>
+        <span class="clock" aria-hidden="true"></span>
       </div>
     </header>
 
+    <nav class="desktop-icons" aria-label="桌面捷徑">
+      <a class="desk-icon" href="../files/履歷_何晨瑋_v6_withoutContact.pdf"><span aria-hidden="true" class="di di-doc"><i class="doc"></i><i class="doc-lines"></i></span><span class="desk-label">履歷.pdf</span></a>
+      <a class="desk-icon" href="#process"><span aria-hidden="true" class="di di-pc"><i class="pc"></i><i class="pc-on"></i></span><span class="desk-label">AI 示範</span></a>
+      <a class="desk-icon" href="#work"><span aria-hidden="true" class="di di-work"><i class="f-back"></i><i class="paper"></i><i class="f-front"></i></span><span class="desk-label">我的作品</span></a>
+      <a class="desk-icon" href="https://www.linkedin.com/in/chen-wei-he-910806b7"><span aria-hidden="true" class="di di-card"><i class="card"></i><i class="hand"></i><i class="in"></i></span><span class="desk-label">LinkedIn</span></a>
+      <button type="button" class="desk-icon" data-egg="nsfw"><span aria-hidden="true" class="di di-nsfw"><i class="nsfw"></i></span><span class="desk-label">NSFW</span></button>
+    </nav>
+
     <main id="main" tabindex="-1">
-      <section id="hero">
-        <div>
-          <h1>嗨，我是何晨瑋</h1>
-          <p class="sub">前端工程師出身的產品經理，用 AI 把營運流程自動化。</p>
-          <div class="stats">
-            <div class="stat"><b>10+</b> 家客戶導入</div>
-            <div class="stat"><b>17</b> 個 AI 機器人</div>
-            <div class="stat"><b>~80%</b> 報表時間減少</div>
+      <section id="hero" class="window">
+        <div class="title-bar"><p class="title-bar-text" id="hero-title"><span class="mi mi-hero" aria-hidden="true"></span>歡迎</p><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body term">
+          <div class="tbox">
+            <p class="tbox-title" aria-hidden="true">Robin 98 <span>v1.0</span></p>
+            <div class="tbox-l">
+              <h1 data-type>嗨，我是何晨瑋</h1>
+              <canvas class="term-sky" aria-hidden="true"></canvas>
+              <p class="sub" data-type>前端工程師出身的產品經理，用 AI 把營運流程自動化。</p>
+              <div class="term-stats" data-type><span class="ts"><b>10+</b><span class="ts-l">家客戶導入</span></span><span class="ts"><b>17</b><span class="ts-l">個 AI 機器人</span></span><span class="ts"><b>~80%</b><span class="ts-l">報表時間減少</span></span></div>
+            </div>
+            <div class="tbox-r">
+              <section class="tbox-sec tbox-main" aria-labelledby="tb-start">
+                <h2 class="tbox-h" id="tb-start">從這裡開始</h2>
+                <ol class="tcards">
+                <li><a class="tcard" href="#work"><span class="tc-ic tc-folder" aria-hidden="true"></span><span class="tc-t">精選案例</span><span class="tc-d">6 個案例・產品與 AI・前端與設計</span><span class="tc-go" aria-hidden="true">→</span></a></li>
+                <li><a class="tcard" href="#process"><span class="tc-ic tc-bot" aria-hidden="true"></span><span class="tc-t">試試我的 AI 機器人</span><span class="tc-d">5 個示範・按對話框的按鈕看機器人怎麼做</span><span class="tc-go" aria-hidden="true">→</span></a></li>
+                </ol>
+              </section>
+            </div>
           </div>
-          <a class="btn primary" href="#work">看我做過的事</a>
-          <a class="btn" href="#process">試試我的 AI 機器人</a>
         </div>
-        <div class="ph photo">圖片</div>
       </section>
 
-      <section id="work">
-        <h2>精選案例</h2>
-        <h3 class="group-title">產品與 AI</h3>
-        <div class="cases">
-          <article class="case">
-            <p class="kpi"><b>1 週 → 1–2 日</b> 問題處理時間</p>
-            <div>
-              <h4>JGB 租賃管理平台</h4>
-              <div class="tags">
+      <section id="work" class="window" aria-labelledby="work-title">
+        <div class="title-bar"><h2 class="title-bar-text" id="work-title"><span class="mi mi-work" aria-hidden="true"></span>精選案例</h2><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body explorer">
+        <div class="ex-addr" aria-hidden="true"><span class="ex-addr-label">網址</span><span class="ex-addr-field"><span class="mi mi-folder"></span><span class="ex-path">C:\Robin</span></span></div>
+        <div class="ex-panes">
+        <nav class="ex-tree" aria-label="精選案例目錄">
+          <div class="ex-head" aria-hidden="true">所有資料夾</div>
+          <ul class="ex-list">
+          <li class="ex-root"><span class="ex-node"><span class="mi mi-pc" aria-hidden="true"></span><span>Robin</span></span>
+            <ul>
+            <li class="ex-folder"><a class="ex-node" href="#g-1"><span class="mi mi-folder" aria-hidden="true"></span><span>產品與 AI</span></a>
+              <ul>
+                <li><a class="ex-node" href="#case-1"><span class="mi mi-page" aria-hidden="true"></span><span>JGB 租賃管理平台</span></a></li>
+                <li><a class="ex-node" href="#case-2"><span class="mi mi-page" aria-hidden="true"></span><span>AI 營運自動化</span></a></li>
+                <li><a class="ex-node" href="#case-3"><span class="mi mi-page" aria-hidden="true"></span><span>團隊 AI 機器人與資安</span></a></li>
+              </ul>
+            </li>
+            <li class="ex-folder"><a class="ex-node" href="#g-2"><span class="mi mi-folder" aria-hidden="true"></span><span>前端與設計</span></a>
+              <ul>
+                <li><a class="ex-node" href="#case-4"><span class="mi mi-page" aria-hidden="true"></span><span>台北市政府網站</span></a></li>
+                <li><a class="ex-node" href="#case-5"><span class="mi mi-page" aria-hidden="true"></span><span>Shopify 電商網站</span></a></li>
+                <li><a class="ex-node" href="#case-6"><span class="mi mi-page" aria-hidden="true"></span><span>網頁設計個人作品</span></a></li>
+              </ul>
+            </li>
+            </ul>
+          </li>
+          </ul>
+        </nav>
+        <div class="ex-content">
+        <div class="ex-head" aria-hidden="true">內容 - 'C:\Robin'</div>
+        <div class="ex-hero" aria-hidden="true">
+          <img class="ex-globe" src="../img/ex-globe.png" width="64" height="64" alt="">
+          <div><p class="ex-word">Selected work</p><p class="ex-hero-title">產品與 AI・前端與設計</p></div>
+        </div>
+        <h3 class="group-title" id="g-1"><span class="mi mi-folder" aria-hidden="true"></span>產品與 AI</h3>
+          <article class="case" id="case-1" aria-labelledby="case-1-t">
+            <header><h4 id="case-1-t"><span class="mi mi-page" aria-hidden="true"></span>JGB 租賃管理平台</h4>
+            <div class="tags">
                 <span class="tag">產品規格</span
                 ><span class="tag">系統導入</span
                 ><span class="tag">客服 QA</span>
-              </div>
-              <ul>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>1 週 → 1–2 日</b> 問題處理時間</p>
+            <ul>
                 <li>擔任租賃管理平台客戶與研發團隊的窗口，把客戶回饋整理成產品需求與規格。</li>
                 <li>
                   協助 10 家以上客戶完成導入，建立客服 QA
@@ -72,15 +141,15 @@
               </ul>
             </div>
           </article>
-          <article class="case">
-            <p class="kpi"><b>24</b> 項日常工作自動化</p>
-            <div>
-              <h4>AI 營運自動化</h4>
-              <div class="tags">
+          <article class="case" id="case-2" aria-labelledby="case-2-t">
+            <header><h4 id="case-2-t"><span class="mi mi-page" aria-hidden="true"></span>AI 營運自動化</h4>
+            <div class="tags">
                 <span class="tag">Claude Code</span><span class="tag">排程</span
                 ><span class="tag">流程設計</span>
-              </div>
-              <ul>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>24</b> 項日常工作自動化</p>
+            <ul>
                 <li>
                   客服日報改為自動產出，製作時間由 1 小時以上縮短至約 10 分鐘。
                 </li>
@@ -92,15 +161,15 @@
               </ul>
             </div>
           </article>
-          <article class="case">
-            <p class="kpi"><b>17</b> 個團隊 AI 機器人</p>
-            <div>
-              <h4>團隊 AI 機器人與資安</h4>
-              <div class="tags">
+          <article class="case" id="case-3" aria-labelledby="case-3-t">
+            <header><h4 id="case-3-t"><span class="mi mi-page" aria-hidden="true"></span>團隊 AI 機器人與資安</h4>
+            <div class="tags">
                 <span class="tag">Grok</span><span class="tag">Slack</span
                 ><span class="tag">資安</span>
-              </div>
-              <ul>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>17</b> 個團隊 AI 機器人</p>
+            <ul>
                 <li>在 Slack 建立總機機器人，同事不用寫程式就能提出需求，由它分派給客服、營運、管理的機器人。</li>
                 <li>
                   審核並核准機器人產出的報告，為 9
@@ -112,18 +181,16 @@
               </ul>
             </div>
           </article>
-        </div>
-        <h3 class="group-title">前端與設計</h3>
-        <div class="cases">
-          <article class="case">
-            <p class="kpi"><b>6+</b> 個局處網站通過無障礙 AA 等級</p>
-            <div>
-              <h4>台北市政府網站</h4>
-              <div class="tags">
+        <h3 class="group-title" id="g-2"><span class="mi mi-folder" aria-hidden="true"></span>前端與設計</h3>
+          <article class="case" id="case-4" aria-labelledby="case-4-t">
+            <header><h4 id="case-4-t"><span class="mi mi-page" aria-hidden="true"></span>台北市政府網站</h4>
+            <div class="tags">
                 <span class="tag">HTML/Sass/JS</span
                 ><span class="tag">WCAG AA</span><span class="tag">元件庫</span>
-              </div>
-              <ul>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>6+</b> 個局處網站通過無障礙 AA 等級</p>
+            <ul>
                 <li>派駐台北市政府資訊局五年，開發臺北大巨蛋網站的響應式、無障礙前端。</li>
                 <li>
                   優化無障礙檢測流程；以 Zeplin、Adobe XD、Figma 與設計師協作。
@@ -132,49 +199,52 @@
                   建立「台北通」App 共用元件庫與響應式介面，並負責後續維護。
                 </li>
               </ul>
-              <p class="links">
-                <a href="https://id.taipei/tpcd/">台北通網站</a>・<a
-                  href="https://dome.gov.taipei/"
+            </div>
+            <p class="links">
+                <a href="https://id.taipei/tpcd/">台北通網站</a>・<a href="https://dome.gov.taipei/"
                   >臺北大巨蛋網站</a
                 >
               </p>
-            </div>
           </article>
-          <article class="case">
-            <p class="kpi"><b>3 個月</b> 與多倫多工作室遠端合作</p>
-            <div>
-              <h4>Shopify 電商網站</h4>
-              <div class="tags">
+          <article class="case" id="case-5" aria-labelledby="case-5-t">
+            <header><h4 id="case-5-t"><span class="mi mi-page" aria-hidden="true"></span>Shopify 電商網站</h4>
+            <div class="tags">
                 <span class="tag">Shopify</span><span class="tag">電商</span>
-              </div>
-              <ul>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>3 個月</b> 與多倫多工作室遠端合作</p>
+            <ul>
                 <li>加拿大度假打工期間，與多倫多跨文化、多語言的工作室遠端合作。</li>
                 <li>為電商品牌設計並開發小型 Shopify 網站。</li>
               </ul>
             </div>
           </article>
-          <article class="case">
-            <p class="kpi"><b>8</b> 個個人作品已上線</p>
-            <div>
-              <h4>網頁設計個人作品</h4>
-              <div class="tags">
+          <article class="case" id="case-6" aria-labelledby="case-6-t">
+            <header><h4 id="case-6-t"><span class="mi mi-page" aria-hidden="true"></span>網頁設計個人作品</h4>
+            <div class="tags">
                 <span class="tag">Figma</span><span class="tag">Angular</span
                 ><span class="tag">Bootstrap</span
                 >
-              </div>
-              <ul>
-                <li><a href="https://robinhetw.github.io/psychologicalTest/index.html">成年子女心理測驗</a>：關於情緒不成熟的父母與成年子女的心理測驗，結果以圖表呈現。</li>
-                <li><a href="https://robinhetw.github.io/iiiproject/">Town Tongue Design</a>：與團隊共同開發的官方網站。</li>
-                <li>小遊戲與工具：<a href="https://robinhetw.github.io/quickQuestion/index.html">Quick Quiz</a>、<a href="https://robinhetw.github.io/Tip-calculator/">Tip Calculator</a>、<a href="https://robinhetw.github.io/Pig-Game-Vision-2-/">Pig Game</a>。</li>
-                <li>虛構品牌網站：<a href="https://robinhetw.github.io/hiker2/">Hiker</a>、<a href="https://robinhetw.github.io/Natours/">Natours</a>、<a href="https://robinhetw.github.io/Omnifood/">Omnifood</a>。</li>
+              </div></header>
+            <div class="case-body">
+            <p class="kpi"><b>8</b> 個個人作品已上線</p>
+            <ul class="work-links">
+                <li><span class="wl-names"><a href="https://robinhetw.github.io/psychologicalTest/index.html">成年子女心理測驗</a></span><span class="wl-desc">關於情緒不成熟的父母與成年子女的心理測驗，結果以圖表呈現。</span></li>
+                <li><span class="wl-names"><a href="https://robinhetw.github.io/iiiproject/">Town Tongue Design</a></span><span class="wl-desc">與團隊共同開發的官方網站。</span></li>
+                <li><span class="wl-names"><a href="https://robinhetw.github.io/quickQuestion/index.html">Quick Quiz</a><a href="https://robinhetw.github.io/Tip-calculator/">Tip Calculator</a><a href="https://robinhetw.github.io/Pig-Game-Vision-2-/">Pig Game</a></span><span class="wl-desc">小遊戲與工具</span></li>
+                <li><span class="wl-names"><a href="https://robinhetw.github.io/hiker2/">Hiker</a><a href="https://robinhetw.github.io/Natours/">Natours</a><a href="https://robinhetw.github.io/Omnifood/">Omnifood</a></span><span class="wl-desc">虛構品牌網站</span></li>
               </ul>
             </div>
           </article>
         </div>
+        </div>
+        </div>
+        <div class="status-bar" aria-hidden="true"><span class="ex-sel">6 個物件</span><span>產品與 AI・前端與設計</span></div>
       </section>
 
-      <section id="process">
-        <h2>AI 示範</h2>
+      <section id="process" class="window" aria-labelledby="process-title">
+        <div class="title-bar"><h2 class="title-bar-text" id="process-title"><span class="mi mi-process" aria-hidden="true"></span>AI 示範</h2><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body">
         <p class="demo-intro">
           我替團隊做的 5 個機器人。選一個，按對話框裡的按鈕試試看，了解機器人做什麼、哪裡由人把關。
         </p>
@@ -327,18 +397,25 @@
             </div>
           </div>
         </div>
+        <div class="scene" aria-hidden="true"><div class="sky"><span class="sun"></span><span class="track t4"><i class="wisp"></i></span><span class="track t5"><i class="wisp"></i></span><span class="track t1"><i class="cloud"></i></span><span class="track t2"><i class="cloud"></i></span><span class="track t3"><i class="cloud"></i></span><span class="track t6"><i class="cloud"></i></span></div><div class="far"></div><div class="haze"></div><div class="mid"></div><div class="hills"></div><div class="ground"><span class="grass g1"></span><span class="grass g2"></span><span class="flowers f1"></span><span class="grass g3"></span><span class="flowers f2"></span><span class="grass g4"></span></div><div class="gloom"></div><div class="storm-bank"></div></div>
+        </div>
       </section>
 
-      <section id="about">
-        <h2>關於我</h2>
+      <section id="about" class="window" aria-labelledby="about-title">
+        <div class="title-bar"><h2 class="title-bar-text" id="about-title"><span class="mi mi-about" aria-hidden="true"></span>關於我<span class="pt-app" aria-hidden="true"> - Robin 畫板</span></h2><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body">
+        <div class="paint" data-js="paint">
+        <div class="pt-paper">
         <div class="about">
           <div>
+            <h3 class="pt-h" id="about-me">關於我</h3>
             <p>
               前端工程師出身，派駐台北市政府資訊局五年，建置 6
               個以上局處網站與「台北通」App
               元件。目前是金箍棒智慧物業管理顧問的產品副理，負責系統導入、客服與產品規格。我用
               Claude Code 與 Grok 把團隊的重複工作自動化。
             </p>
+            <h3 class="pt-h" id="about-skills">技能</h3>
             <dl class="skills">
               <dt>產品</dt>
               <dd>需求整理、規格撰寫、系統導入、跨部門與英文溝通；Slack、Pipedrive、Monday.com、Google Workspace</dd>
@@ -348,77 +425,114 @@
               <dd>HTML、CSS／Sass、JavaScript、WordPress、Shopify、Figma、WCAG</dd>
             </dl>
           </div>
+          <div>
+          <h3 class="pt-h" id="about-exp">經歷</h3>
           <ol class="timeline">
             <li>
-              <b>產品副理</b>・金箍棒智慧物業管理顧問，台北<small
+              <b>產品副理</b><span class="org">金箍棒智慧物業管理顧問，台北</span><small
                 >2025.12 – 現在</small
               >
             </li>
             <li>
-              <b>網頁開發（接案）</b>・Unisphere Services，多倫多<small
+              <b>網頁開發（接案）</b><span class="org">Unisphere Services，多倫多</span><small
                 >2024.10 – 2024.12</small
               >
             </li>
             <li>
-              <b>前端工程師</b>・宏華國際／藍星球國際，台北<small
+              <b>前端工程師</b><span class="org">宏華國際／藍星球國際，台北</span><small
                 >2019.01 – 2024.03</small
               >
             </li>
             <li>
-              <b>網站開發者</b>・早期網頁開發（接案／希羅亞旅行社），台北<small
+              <b>網站開發者</b><span class="org">早期網頁開發（接案／希羅亞旅行社），台北</span><small
                 >2016.04 – 2018.04</small
               >
             </li>
+          </ol>
+          <h3 class="pt-h" id="about-edu">學歷</h3>
+          <ol class="timeline">
             <li class="edu">
-              <b>資訊管理學系學士</b>・銘傳大學<small>2007 – 2011</small>
+              <b>資訊管理學系學士</b><span class="org">銘傳大學</span><small>2007 – 2011</small>
               <ul>
                 <li>畢業專題：「最佳實用性」獎</li>
                 <li>校園圖騰設計比賽：第一名</li>
               </ul>
             </li>
           </ol>
+          </div>
+        </div>
+        </div>
+        </div>
         </div>
       </section>
 
-      <section id="refs">
-        <h2>推薦</h2>
+      <section id="refs" class="window" aria-labelledby="refs-title">
+        <div class="title-bar"><h2 class="title-bar-text" id="refs-title"><span class="mi mi-refs" aria-hidden="true"></span>推薦</h2><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body">
+        <div class="rp" data-title="推薦人">
+          <div class="rp-screen" aria-hidden="true">
+            <div class="rp-stage">
+              <div class="shot s0"><i class="emblem"></i><p class="rp-card"><b>Robin 的<br />推薦人</b></p><span class="rp-menu"><span class="rp-start">開始播放</span><span class="rp-credit">製作：何晨瑋</span></span><i class="cursor"></i></div>
+              <div class="shot s1"><i class="bg"></i><i class="beam"></i><i class="dust d1"></i><i class="dust d2"></i><i class="dust d3"></i><i class="dust d4"></i><i class="eric"></i><i class="officer"></i></div>
+              <div class="shot s2"><i class="bg"></i><i class="screen"></i><i class="screen2"></i><i class="holo"></i><i class="bot"></i><i class="fencer"></i><i class="pilot"></i><i class="elder"></i></div>
+              <div class="shot s3"><i class="bg"></i><i class="lights"></i><b class="fly f-blimp"><i class="blimp"></i></b><b class="fly f-cargo"><i class="cargo"></i></b><b class="fly f-car"><i class="car"></i></b><i class="signs"></i><i class="rain"></i><i class="hooded"></i><i class="w1"></i><i class="w2"></i><b class="fly f-walk"><i class="walker"></i></b><i class="rain2"></i></div>
+              <canvas class="rp-noise" width="192" height="72"></canvas>
+            </div>
+            <p class="rp-sub"><span class="rp-line"></span><span class="rp-who"></span></p>
+          </div>
+          <div class="rp-seek"><span class="rp-fill"></span></div>
+          <div class="rp-controls">
+            <button type="button" class="btn rp-btn" data-rp="play" aria-label="暫停"><span class="rp-ic ic-pause"></span></button>
+            <button type="button" class="btn rp-btn" data-rp="stop" aria-label="停止"><span class="rp-ic ic-stop"></span></button>
+            <span class="rp-sep" aria-hidden="true"></span>
+            <button type="button" class="btn rp-btn" data-rp="prev" aria-label="上一段"><span class="rp-ic ic-prev"></span></button>
+            <button type="button" class="btn rp-btn" data-rp="next" aria-label="下一段"><span class="rp-ic ic-next"></span></button>
+            <span class="rp-chapters" role="group" aria-label="片段"></span>
+          </div>
+          <p class="rp-status" aria-live="polite"></p>
+        </div>
         <div class="refs">
           <blockquote class="ref">
-            <div class="ph">照片</div>
             <p>他樂於與人合作、分享經驗，是很值得推薦的人。</p>
             <footer><b>Eric Mu</b><br />TBSA 前副秘書長</footer>
           </blockquote>
           <blockquote class="ref">
-            <div class="ph">照片</div>
             <p>晨瑋是我很希望在工作上合作的人。</p>
             <footer><b>Max Chen</b><br />銘傳大學資管系助理教授</footer>
           </blockquote>
           <blockquote class="ref">
-            <div class="ph">照片</div>
             <p>晨瑋是個有禮貌的學生，想做的事都會做到。</p>
             <footer><b>Mark Lee</b><br />銘傳大學資管系副教授</footer>
           </blockquote>
         </div>
+        </div>
       </section>
 
-      <section id="contact">
-        <h2>聯絡</h2>
-        <p>很樂意和你聊聊合作或機會。</p>
+      <section id="contact" class="window" aria-labelledby="contact-title">
+        <div class="title-bar"><h2 class="title-bar-text" id="contact-title"><span class="mi mi-contact" aria-hidden="true"></span>聯絡</h2><div class="title-bar-controls" aria-hidden="true"><span class="ctl ctl-min"></span><span class="ctl ctl-max"></span><span class="ctl ctl-close"></span></div></div>
+        <div class="window-body">
         <ul class="icon-links">
           <li>
             <a href="https://www.linkedin.com/in/chen-wei-he-910806b7"
-              ><span class="icon" aria-hidden="true">in</span>LinkedIn</a
+              ><span aria-hidden="true" class="di di-card"><i class="card"></i><i class="hand"></i><i class="in"></i></span>LinkedIn</a
             >
           </li>
           <li>
-            <a href="履歷_何晨瑋_v6_withoutContact.pdf"
-              ><span class="icon" aria-hidden="true">PDF</span>下載履歷（PDF）</a
+            <a href="../files/履歷_何晨瑋_v6_withoutContact.pdf"
+              ><span aria-hidden="true" class="di di-doc"><i class="doc"></i><i class="doc-lines"></i></span>下載履歷（PDF）</a
             >
           </li>
         </ul>
+        </div>
       </section>
     </main>
     <footer>© 2026 何晨瑋</footer>
-    <script src="../wf.js" defer></script>
+    <script src="../js/demos.js?v=cf3c51f0" defer></script>
+    <script src="../js/desktop.js?v=354ed2d0" defer></script>
+    <script src="../js/effects.js?v=e45d58ef" defer></script>
+    <script src="../js/player.js?v=cb58fba3" defer></script>
+    <script src="../js/paint.js?v=2e6ea384" defer></script>
+    <script src="../js/welcome.js?v=8d2368fb" defer></script>
+    <script src="../js/explorer.js?v=d2f08d81" defer></script>
   </body>
 </html>

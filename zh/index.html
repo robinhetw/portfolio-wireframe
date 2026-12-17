@@ -18,9 +18,9 @@
     <link rel="stylesheet" href="../css/win98.css?v=74613a17" />
     <link rel="stylesheet" href="../css/pixel-art.css?v=d4e832e0" />
     <link rel="stylesheet" href="../css/scene.css?v=5a7941b5" />
-    <link rel="stylesheet" href="../css/desk-icons.css?v=63943eba" />
+    <link rel="stylesheet" href="../css/desk-icons.css?v=33816d65" />
     <link rel="stylesheet" href="../css/ref-scenes.css?v=2d66c2d4" />
-    <link rel="stylesheet" href="../css/site.css?v=e16eedcd" />
+    <link rel="stylesheet" href="../css/site.css?v=d4cff6c9" />
     <script>(function(d){d.classList.add("js-anim");try{if(!localStorage.getItem("robin98-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("booting");setTimeout(function(){d.classList.remove("booting")},3000)}}catch(e){}})(document.documentElement)</script>
   </head>
   <body>
@@ -35,9 +35,16 @@
           <li><a href="#about"><span class="mi mi-user" aria-hidden="true"></span>關於我</a></li>
           <li><a href="#refs"><span class="mi mi-refs" aria-hidden="true"></span>推薦</a></li>
           <li><a href="#contact"><span class="mi mi-mail" aria-hidden="true"></span>聯絡</a></li>
+          <li><a href="https://www.linkedin.com/in/chen-wei-he-910806b7"><span class="di di-card" aria-hidden="true"><i class="card"></i><i class="hand"></i><i class="in"></i></span>LinkedIn</a></li>
+          <li class="sm-nsfw"><button type="button" class="menu-item" data-egg="nsfw"><span class="di" aria-hidden="true"><i class="nsfw"></i></span>NSFW</button></li>
           <li><button type="button" class="menu-item" data-open="display"><span class="mi mi-hero" aria-hidden="true"></span>顯示設定</button></li>
+          <li><button type="button" class="menu-item" data-open="spec"><span class="di di-spec" aria-hidden="true"><i class="spec"></i><i class="spec-lines"></i><i class="spec-pen"></i></span>規格書.txt</button></li>
+          <li><button type="button" class="menu-item" data-open="cmd"><span class="di di-cmd" aria-hidden="true"><i class="cmd"></i><i class="cmd-type"></i><i class="cmd-cur"></i></span>命令提示字元</button></li>
+          <li><button type="button" class="menu-item" data-open="tm"><span class="di di-tm" aria-hidden="true"><i class="tm"></i><i class="tm-graph"></i></span>工作管理員</button></li>
+          <li><button type="button" class="menu-item" data-open="bin"><span class="di di-bin" aria-hidden="true"><i class="bin"></i><i class="bin-paper"></i></span>資源回收筒</button></li>
+          <li><button type="button" class="menu-item" data-open="about"><span class="di" aria-hidden="true"><i class="about"></i></span>關於 Robin 98</button></li>
           <li class="sep" aria-hidden="true"></li>
-          <li><a href="../files/履歷_何晨瑋_v6_withoutContact.pdf"><span class="mi mi-doc" aria-hidden="true"></span>下載履歷（PDF）</a></li>
+          <li><a href="../files/履歷_何晨瑋.pdf"><span class="mi mi-doc" aria-hidden="true"></span>下載履歷（PDF）</a></li>
         </ul>
       </nav>
       <nav class="task-items" aria-label="區塊">
@@ -46,7 +53,6 @@
         <a class="task-btn" href="#about"><span class="mi mi-user" aria-hidden="true"></span><span>關於我</span></a>
         <a class="task-btn" href="#refs"><span class="mi mi-refs" aria-hidden="true"></span><span>推薦</span></a>
         <a class="task-btn" href="#contact"><span class="mi mi-mail" aria-hidden="true"></span><span>聯絡</span></a>
-        <button type="button" class="task-btn task-nsfw" data-egg="nsfw"><span class="di" aria-hidden="true"><i class="nsfw"></i></span><span>NSFW</span></button>
       </nav>
       <div class="tray">
         <span class="lang"><a href="../index.html" lang="en" hreflang="en" aria-label="EN, English version">EN</a><span aria-hidden="true">｜</span><span aria-current="true">中</span></span>
@@ -55,11 +61,15 @@
     </header>
 
     <nav class="desktop-icons" aria-label="桌面捷徑">
-      <a class="desk-icon" href="../files/履歷_何晨瑋_v6_withoutContact.pdf"><span aria-hidden="true" class="di di-doc"><i class="doc"></i><i class="doc-lines"></i></span><span class="desk-label">履歷.pdf</span></a>
+      <a class="desk-icon" href="../files/履歷_何晨瑋.pdf"><span aria-hidden="true" class="di di-doc"><i class="doc"></i><i class="doc-lines"></i></span><span class="desk-label">履歷.pdf</span></a>
       <a class="desk-icon" href="#process"><span aria-hidden="true" class="di di-pc"><i class="pc"></i><i class="pc-on"></i></span><span class="desk-label">AI 示範</span></a>
       <a class="desk-icon" href="#work"><span aria-hidden="true" class="di di-work"><i class="f-back"></i><i class="paper"></i><i class="f-front"></i></span><span class="desk-label">我的作品</span></a>
       <a class="desk-icon" href="https://www.linkedin.com/in/chen-wei-he-910806b7"><span aria-hidden="true" class="di di-card"><i class="card"></i><i class="hand"></i><i class="in"></i></span><span class="desk-label">LinkedIn</span></a>
       <button type="button" class="desk-icon" data-egg="nsfw"><span aria-hidden="true" class="di di-nsfw"><i class="nsfw"></i></span><span class="desk-label">NSFW</span></button>
+      <button type="button" class="desk-icon" data-open="spec"><span aria-hidden="true" class="di di-spec"><i class="spec"></i><i class="spec-lines"></i><i class="spec-pen"></i></span><span class="desk-label">規格書.txt</span></button>
+      <button type="button" class="desk-icon" data-open="cmd"><span aria-hidden="true" class="di di-cmd"><i class="cmd"></i><i class="cmd-type"></i><i class="cmd-cur"></i></span><span class="desk-label">命令提示字元</span></button>
+      <button type="button" class="desk-icon" data-open="tm"><span aria-hidden="true" class="di di-tm"><i class="tm"></i><i class="tm-graph"></i></span><span class="desk-label">工作管理員</span></button>
+      <button type="button" class="desk-icon" data-open="bin"><span aria-hidden="true" class="di di-bin"><i class="bin"></i><i class="bin-paper"></i></span><span class="desk-label">資源回收筒</span></button>
     </nav>
 
     <main id="main" tabindex="-1">
@@ -71,7 +81,7 @@
             <div class="tbox-l">
               <h1 data-type>嗨，我是何晨瑋</h1>
               <canvas class="term-sky" aria-hidden="true"></canvas>
-              <p class="sub" data-type>前端工程師出身的產品經理，用 AI 把營運流程自動化。</p>
+              <p class="sub" data-type>你可以叫我 Robin。前端工程師出身的產品經理，用 AI 把營運流程自動化。</p>
               <div class="term-stats" data-type><span class="ts"><b>10+</b><span class="ts-l">家客戶導入</span></span><span class="ts"><b>17</b><span class="ts-l">個 AI 機器人</span></span><span class="ts"><b>~80%</b><span class="ts-l">報表時間減少</span></span></div>
             </div>
             <div class="tbox-r">
@@ -488,10 +498,11 @@
             <button type="button" class="btn rp-btn" data-rp="prev" aria-label="上一段"><span class="rp-ic ic-prev"></span></button>
             <button type="button" class="btn rp-btn" data-rp="next" aria-label="下一段"><span class="rp-ic ic-next"></span></button>
             <span class="rp-chapters" role="group" aria-label="片段"></span>
+            <button type="button" class="btn rp-tx" aria-expanded="false" aria-controls="refs-text">文字版</button>
           </div>
           <p class="rp-status" aria-live="polite"></p>
         </div>
-        <div class="refs">
+        <div class="refs" id="refs-text">
           <blockquote class="ref">
             <p>他樂於與人合作、分享經驗，是很值得推薦的人。</p>
             <footer><b>Eric Mu</b><br />TBSA 前副秘書長</footer>
@@ -518,7 +529,7 @@
             >
           </li>
           <li>
-            <a href="../files/履歷_何晨瑋_v6_withoutContact.pdf"
+            <a href="../files/履歷_何晨瑋.pdf"
               ><span aria-hidden="true" class="di di-doc"><i class="doc"></i><i class="doc-lines"></i></span>下載履歷（PDF）</a
             >
           </li>
@@ -528,11 +539,13 @@
     </main>
     <footer>© 2026 何晨瑋</footer>
     <script src="../js/demos.js?v=cf3c51f0" defer></script>
-    <script src="../js/desktop.js?v=354ed2d0" defer></script>
-    <script src="../js/effects.js?v=e45d58ef" defer></script>
-    <script src="../js/player.js?v=cb58fba3" defer></script>
-    <script src="../js/paint.js?v=2e6ea384" defer></script>
-    <script src="../js/welcome.js?v=8d2368fb" defer></script>
+    <script src="../js/desktop.js?v=aa7f6ee0" defer></script>
+    <script src="../js/effects.js?v=6cec9314" defer></script>
+    <script src="../js/player.js?v=27070c5b" defer></script>
+    <script src="../js/paint.js?v=82be46c9" defer></script>
+    <script src="../js/welcome.js?v=e841c99f" defer></script>
+    <script src="../js/pet.js?v=ee09b0e7" defer></script>
+  <script src="../js/extras.js?v=8ad91f75" defer></script>
     <script src="../js/explorer.js?v=d2f08d81" defer></script>
   </body>
 </html>

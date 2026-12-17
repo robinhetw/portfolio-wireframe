@@ -6,14 +6,14 @@
   var btn = document.querySelector(".start-btn");
   var menu = document.getElementById("start-menu");
   if (btn && menu) {
-    var links = function () { return Array.prototype.slice.call(menu.querySelectorAll("a, button")); };
+    var links = function () { return Array.prototype.slice.call(menu.querySelectorAll("a, button")).filter(function (x) { return x.offsetParent !== null; }); };
     var setOpen = function (open, focusFirst) {
       menu.hidden = !open;
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       if (open && focusFirst) links()[0].focus();
     };
     btn.addEventListener("click", function () { setOpen(menu.hidden, true); });
-    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a, [data-egg]")) setOpen(false); });
     document.addEventListener("click", function (e) {
       if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
     });

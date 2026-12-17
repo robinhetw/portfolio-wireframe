@@ -184,8 +184,8 @@ h1,h4,.stat b,.kpi b{font-weight:400;-webkit-font-smoothing:none}
 /* ---------- desktop icons (wide screens only) ---------- */
 .desktop-icons{display:none}
 @media (min-width:1360px){
-  .desktop-icons{position:fixed;top:1.5rem;left:.75rem;z-index:5;display:flex;flex-direction:column;gap:1.25rem;width:96px}
-  .desk-icon{display:flex;flex-direction:column;align-items:center;gap:.35rem;color:var(--hilight);text-decoration:none;text-align:center;font:var(--size-ui)/1.25 var(--font-ui)}
+  .desktop-icons{position:fixed;top:1rem;left:.75rem;z-index:5;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:.3rem 0;max-height:calc(100vh - var(--taskbar-h) - 1rem);width:96px}
+  .desk-icon{display:flex;flex-direction:column;align-items:center;gap:.2rem;color:var(--hilight);text-decoration:none;text-align:center;font:var(--size-ui)/1.25 var(--font-ui)}
   .desk-icon .mi{width:40px;height:40px}
   .desk-label{padding:1px 3px;text-shadow:1px 1px 0 #000}
   .desk-icon:hover .desk-label,.desk-icon:focus-visible .desk-label{background:var(--select);text-shadow:none;outline:1px dotted var(--hilight)}
@@ -202,9 +202,10 @@ h1,h4,.stat b,.kpi b{font-weight:400;-webkit-font-smoothing:none}
 .window.can-drag>.title-bar{user-select:none}
 .window.dragging{position:relative;z-index:20;box-shadow:var(--bevel-raised),6px 6px 0 rgba(0,0,0,.35)}
 .window.minimized>.window-body,.window.minimized>.status-bar{display:none !important}
+.window.minimized{align-self:start}  /* refs sits next to contact in one grid row: do not stretch to its height */
 .window.closed{display:none}
-.window.maximized{width:calc(100vw - 2rem);max-width:none;align-self:center}
-main>#refs.maximized{grid-column:1 / -1}
+.window.maximized{width:calc(100vw - 2rem);max-width:none;align-self:start;justify-self:start;margin-left:calc((100% - 100vw) / 2 + 1rem);position:relative;z-index:10}  /* above the desktop icons; grows to both sides around the page centre */
+main>#refs.maximized,main>#contact.maximized{grid-column:1 / -1}
 .ctl-btn:active{box-shadow:var(--bevel-pressed)}
 .js-anim .window.pre-open{opacity:0;transform:scale(.94)}
 .js-anim .window.opened{opacity:1;transform:none;transition:opacity .24s steps(4),transform .24s steps(4)}
@@ -397,6 +398,25 @@ button.desk-icon{background:none;border:0;padding:0}
 .desk-icon[data-egg="nsfw"]{position:relative;z-index:6;transition:transform .16s steps(3)}
 .desk-icon[data-egg="nsfw"].tired .di{animation:di-pant .5s steps(1) 3}
 @keyframes di-pant{0%{transform:translateY(0)}50%{transform:translateY(2px)}}
+/* recycle bin: a crumpled page is tossed in, the basket rocks when it lands */
+.di-bin .bin-paper{transform-origin:22px 8px}
+.di-bin .bin{transform-origin:50% 100%}
+.desk-icon:hover .di-bin .bin-paper,.desk-icon.act .di-bin .bin-paper,.desk-icon:focus-visible .di-bin .bin-paper{animation:di-toss 1.2s steps(1) infinite}
+.desk-icon:hover .di-bin .bin,.desk-icon.act .di-bin .bin,.desk-icon:focus-visible .di-bin .bin{animation:di-rock 1.2s steps(1) infinite}
+@keyframes di-toss{0%{transform:translate(-12px,-14px) rotate(-90deg)}12%{transform:translate(-8px,-18px) rotate(-45deg)}24%{transform:translate(-3px,-12px)}36%{transform:none}48%{transform:translateY(-3px)}58%,100%{transform:none}}
+@keyframes di-rock{0%,34%{transform:none}36%{transform:rotate(-5deg)}46%{transform:rotate(4deg)}56%,100%{transform:none}}
+/* task manager: the CPU graph draws itself; command prompt: the cursor blinks and a line types out; spec: the pencil writes lines */
+.desk-icon:hover .di-tm .tm-graph,.desk-icon.act .di-tm .tm-graph,.desk-icon:focus-visible .di-tm .tm-graph{animation:di-graph 1.6s steps(9) infinite}
+@keyframes di-graph{0%{clip-path:inset(0 100% 0 0)}80%,100%{clip-path:inset(0 0 0 0)}}
+.desk-icon:hover .di-cmd .cmd-cur,.desk-icon.act .di-cmd .cmd-cur,.desk-icon:focus-visible .di-cmd .cmd-cur{animation:di-blink .5s steps(1) infinite}
+.desk-icon:hover .di-cmd .cmd-type,.desk-icon.act .di-cmd .cmd-type,.desk-icon:focus-visible .di-cmd .cmd-type{animation:di-type 1.4s steps(7) infinite}
+.di-cmd .cmd-type{clip-path:inset(0 100% 0 0)}
+@keyframes di-blink{50%{opacity:0}}
+.di-spec .spec-lines{clip-path:inset(0 0 0 0)}
+.desk-icon:hover .di-spec .spec-lines,.desk-icon.act .di-spec .spec-lines,.desk-icon:focus-visible .di-spec .spec-lines{animation:di-lines 2s steps(1) infinite}
+.desk-icon:hover .di-spec .spec-pen,.desk-icon.act .di-spec .spec-pen,.desk-icon:focus-visible .di-spec .spec-pen{animation:di-write 2s steps(1) infinite}
+@keyframes di-lines{0%{clip-path:inset(0 0 74% 0)}17%{clip-path:inset(0 0 66% 0)}33%{clip-path:inset(0 0 58% 0)}50%{clip-path:inset(0 0 50% 0)}67%{clip-path:inset(0 0 41% 0)}83%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes di-write{0%{transform:translate(-6px,-26px)}8%{transform:translate(0,-26px)}17%{transform:translate(-6px,-22px)}25%{transform:translate(-2px,-22px)}33%{transform:translate(-6px,-18px)}42%{transform:translate(0,-18px)}50%{transform:translate(-6px,-14px)}58%{transform:translate(-4px,-14px)}67%{transform:translate(-6px,-10px)}75%{transform:translate(-2px,-10px)}83%,100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.desk-icon .di>i{animation:none!important}.di-pc .pc-on{transform:none}}
 
 /* tabs with icons: icons drop on narrow screens so five tabs still fit */
@@ -924,7 +944,7 @@ a.ex-node[aria-current]>span:last-child{background:var(--select);color:#fff}
 .term-stats{display:flex;flex-wrap:wrap;gap:12px 44px;margin:22px 0 26px}
 .term-stats .ts{display:flex;flex-direction:column;gap:2px}
 .term-stats b{font:33px/1 var(--font-pixel);color:#e0a040;-webkit-font-smoothing:none}
-.term-stats .ts-l{font-size:13px;color:#8e8a9c}
+.term-stats .ts-l{font-size:13px;color:#a19dae}
 .term-menu a{width:fit-content;padding-right:1.5ch}
 .term-menu li:first-child a{background:rgba(95,215,255,.12);box-shadow:inset 2px 0 0 #5fd7ff}
 @media (max-width:759px){
@@ -941,7 +961,7 @@ a.ex-node[aria-current]>span:last-child{background:var(--select);color:#fff}
 #hero .window-body.term{padding:22px 18px 18px}
 .tbox{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px dashed #d77757;border-radius:8px}
 .tbox-title{position:absolute;top:-.8em;left:16px;margin:0;padding:0 .6ch;background:#23212c;color:#d77757;font-size:14px;line-height:1.6}
-.tbox-title span{color:#8e8a9c}
+.tbox-title span{color:#a19dae}
 .tbox-l{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 22px 26px}
 #hero .tbox-l h1{font-size:44px;margin:0 0 6px}
 .tbox-l .term-sky{margin:6px auto 10px}
@@ -954,11 +974,11 @@ a.ex-node[aria-current]>span:last-child{background:var(--select);color:#fff}
 #hero .tbox-h{margin:0 0 8px;font-family:inherit;font-size:15px;font-weight:700;line-height:1.5;color:#d77757;-webkit-font-smoothing:auto}
 .tlist{list-style:none;margin:0;padding:0}
 .tlist a{position:relative;display:flex;gap:2ch;align-items:baseline;min-height:30px;padding:3px 0 3px 2.5ch;color:#ecebf2;text-decoration:none}
-.tlist .tl-n{flex:none;min-width:2ch;color:#8e8a9c}
+.tlist .tl-n{flex:none;min-width:2ch;color:#a19dae}
 .tlist .tl-t{min-width:0}
 .tlist [data-demo] .tl-n{min-width:9ch;color:#ecebf2}
-.tlist [data-demo] .tl-t{color:#8e8a9c}
-.tlist .tl-more a .tl-t{color:#8e8a9c}
+.tlist [data-demo] .tl-t{color:#a19dae}
+.tlist .tl-more a .tl-t{color:#a19dae}
 .tlist .on a .tl-t,.tlist .on a .tl-n{color:#fff}
 .tlist .on a{background:rgba(215,119,87,.12)}
 .tlist .on a::before{content:"❯";position:absolute;left:.5ch;color:#d77757}
@@ -983,9 +1003,9 @@ a.ex-node[aria-current]>span:last-child{background:var(--select);color:#fff}
 /* Welcome v4: monster scene centred; right column = "Start here" (two big rows) + "Featured" (desktop only) */
 .tlist-main a{min-height:48px;align-items:center;font-size:16px;padding-right:1.5ch}
 .tlist-main .tl-n{flex:1;min-width:0;color:#ecebf2;font-weight:700}
-.tlist-main .tl-t{flex:none;color:#8e8a9c;font-size:14px}
+.tlist-main .tl-t{flex:none;color:#a19dae;font-size:14px}
 .tlist-main li+li{margin-top:4px}
-.tbox-feat [data-demo] .tl-n{min-width:2ch;color:#8e8a9c}
+.tbox-feat [data-demo] .tl-n{min-width:2ch;color:#a19dae}
 .tbox-feat [data-demo] .tl-t{color:#ecebf2}
 .tbox-main{flex:none}
 @media (max-width:759px){
@@ -1005,10 +1025,10 @@ a.ex-node[aria-current]>span:last-child{background:var(--select);color:#fff}
   padding:18px 18px;border:1px dashed #5a5668;border-radius:6px;color:#ecebf2;text-decoration:none;transition:background .15s}
 .tc-ic{grid-row:1/3;align-self:center;width:48px;height:48px;background-size:48px 48px;image-rendering:pixelated}
 .tc-t{font-size:18px;font-weight:700;color:#fff;align-self:end}
-.tc-d{grid-column:2;color:#8e8a9c;font-size:14px;line-height:1.5}
-.tc-go{grid-column:3;grid-row:1/3;align-self:center;color:#8e8a9c;font-size:18px}
+.tc-d{grid-column:2;color:#a19dae;font-size:14px;line-height:1.5}
+.tc-go{grid-column:3;grid-row:1/3;align-self:center;color:#a19dae;font-size:18px}
 .tcards .on .tcard{border-color:#d77757;background:rgba(215,119,87,.12)}
-.tcards .on .tc-go{color:#d77757}
+.tcards .on .tc-go{color:#e4906f}
 .tcard:focus-visible{outline:1px dotted #d77757;outline-offset:3px}
 @media (max-width:759px){
   .tcards{gap:10px}
@@ -1040,12 +1060,169 @@ dialog.egg-ask{max-width:min(380px,calc(100vw - 1rem));overflow:visible}
   border:1px solid var(--dark);box-shadow:2px 2px 0 rgba(0,0,0,.3);font:var(--size-ui)/1.4 var(--font-ui);animation:egg-in .12s steps(2)}
 @media (prefers-reduced-motion:reduce){.egg-ask-2{animation:none}.egg-yes{transition:none}}
 /* phones: the NSFW folder lives on the taskbar (same three questions, no running away) */
-.task-nsfw{display:none}
-.task-btn .di{width:24px;height:24px;filter:none}
-.task-btn .di>i{background-size:24px 24px}
-@media (max-width:759px){ .task-nsfw{display:flex} }
-@media (max-width:429px){ .task-btn .di{width:22px;height:22px}.task-btn .di>i{background-size:22px 22px} }
-.task-btn>span.di{position:relative;width:24px;height:24px;overflow:visible;clip:auto;clip-path:none;white-space:normal}
-@media (max-width:429px){.task-btn>span.di{width:22px;height:22px}}
 .tbox-l,.tbox-r{min-width:0}
 #hero .tbox-l h1{text-wrap:balance}
+/* phones: fewer paint controls so every one fits and is at least 24px (no colour picker, two sizes, 24 colours) */
+@media (max-width:759px){
+  .pt-t-picker,.pt-s3,.pt-c-extra,.pt-current{display:none}
+  .pt-side{overflow:visible;flex-wrap:wrap;gap:4px}
+  .pt-tools{grid-template-columns:repeat(9,30px)}
+  .pt-palette{max-width:none;gap:1px;grid-template-columns:repeat(12,minmax(24px,1fr))}
+  .pt-color{min-width:24px;min-height:24px}
+}
+/* references: a Transcript button under the player shows the three quotes as text (they are always in the page for screen readers) */
+.rp-tx{margin-left:auto;min-width:0;height:26px;padding:0 10px}
+.js-anim #refs .refs.open{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin-top:1rem}
+@media (max-width:359px){.pt-palette{gap:0}}
+@media (max-width:359px){.pt-palette{gap:1px;grid-template-columns:repeat(6,minmax(24px,40px))}}
+@media (max-width:359px){.pt-tools{grid-template-columns:repeat(9,27px)}.pt-tool{width:27px;height:30px}.pt-palette{grid-template-columns:repeat(6,32px)}}
+@media (max-width:759px){.pt-sizes{display:none}}
+.rp-tx[aria-expanded="true"]{box-shadow:var(--bevel-pressed)}
+/* the NSFW folder is also in the Start menu, at every width */
+.start-menu a>span.di,.start-menu .menu-item>span.di{position:relative;flex:none;width:24px;height:24px;overflow:visible;clip:auto;clip-path:none;filter:none}
+.start-menu a .di>i,.start-menu .menu-item .di>i{background-size:24px 24px}
+/* desktop pet (js/pet.js): the Welcome monster walking on top of the taskbar */
+.pet{position:fixed;left:0;top:0;z-index:100;width:52px;height:44px;display:none;transform-origin:0 0;cursor:pointer;will-change:transform}
+.pet.on{display:block}
+.pet canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.pet-heart{position:fixed;z-index:100;width:12px;height:10px;pointer-events:none;image-rendering:pixelated;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 5' shape-rendering='crispEdges'%3E%3Cpath fill='%23e4606a' d='M1 0h1v1H1zM4 0h1v1H4zM0 1h6v2H0zM1 3h4v1H1zM2 4h2v1H2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:pet-up .9s ease-out forwards}
+.pet-z{position:fixed;z-index:100;pointer-events:none;font:11px/1 var(--font-pixel);color:#fff;text-shadow:1px 1px 0 #23212c;animation:pet-up 1.6s ease-out forwards}
+@keyframes pet-up{from{opacity:1;transform:none}to{opacity:0;transform:translate(6px,-26px)}}
+.check{display:flex;align-items:center;gap:.5rem;min-height:32px;font-size:.9375rem}
+
+/* pet extras: speech balloon, right-click menu, cookie and bug */
+.pet-say{position:fixed;left:0;top:0;z-index:100;display:none;max-width:260px;padding:4px 8px;background:#ffffe1;color:#000;border:1px solid #000;
+  font:13px/1.45 var(--font-ui);box-shadow:2px 2px 0 rgba(0,0,0,.25);cursor:pointer}
+.pet-say.on{display:block}
+.pet-menu{position:fixed;z-index:102;min-width:170px;padding:2px;background:var(--face);box-shadow:var(--bevel-raised),2px 2px 0 rgba(0,0,0,.25)}
+.pet-menu[hidden]{display:none}
+.pet-menu-item{display:block;width:100%;border:0;background:none;padding:5px 18px 5px 22px;text-align:left;font:var(--size-ui)/1.4 var(--font-ui);color:var(--text);cursor:pointer}
+.pet-menu-item:hover,.pet-menu-item:focus-visible{background:var(--select);color:var(--text-on-select);outline:none}
+.pet-menu-sep{margin:3px 2px;border-top:1px solid var(--shadow);border-bottom:1px solid var(--hilight)}
+.pet-cookie{position:fixed;left:0;top:0;z-index:100;width:24px;height:24px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 8 8%27 shape-rendering=%27crispEdges%27%3E%3Crect x=%272%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%273%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%274%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%275%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%271%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%272%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%273%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%274%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%275%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%276%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%270%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%271%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%272%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%235a3418%27/%3E%3Crect x=%273%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%274%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%275%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%276%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%277%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%270%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%271%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%272%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%273%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%274%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%275%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%235a3418%27/%3E%3Crect x=%276%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%277%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%270%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%271%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%235a3418%27/%3E%3Crect x=%272%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%273%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%274%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%275%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%276%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%277%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%270%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%271%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%272%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%273%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%274%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%235a3418%27/%3E%3Crect x=%275%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%276%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%277%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%271%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%272%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%273%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%274%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%275%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%276%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%272%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%273%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%274%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3Crect x=%275%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23d9a05b%27/%3E%3C/svg%3E") center/contain no-repeat}
+.pet-bug{position:fixed;left:0;top:0;z-index:100;width:21px;height:15px;pointer-events:none}
+.pet-bug::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 7 5%27 shape-rendering=%27crispEdges%27%3E%3Crect x=%271%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%275%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%272%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%273%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%274%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%270%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%231f4a22%27/%3E%3Crect x=%271%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%272%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%273%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%274%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%275%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%276%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%231f4a22%27/%3E%3Crect x=%271%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%272%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%273%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%274%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%275%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%233f9a46%27/%3E%3Crect x=%270%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%231f4a22%27/%3E%3Crect x=%272%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%231f4a22%27/%3E%3Crect x=%274%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%231f4a22%27/%3E%3Crect x=%276%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%231f4a22%27/%3E%3C/svg%3E") center/contain no-repeat;animation:pet-bug .18s steps(1) infinite}
+.pet-bug.flip::before{transform:scaleX(-1)}
+@keyframes pet-bug{50%{translate:0 -1px}}
+
+/* pet reactions: shooting star, check mark, sparkle, lying down on the crash screen */
+.pet-star{position:fixed;left:0;top:0;z-index:100;width:22px;height:22px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 11 11%27 shape-rendering=%27crispEdges%27%3E%3Crect x=%270%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%233a4a7a%27/%3E%3Crect x=%271%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%235a6aa0%27/%3E%3Crect x=%272%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%237f8fc4%27/%3E%3Crect x=%273%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23a9b7e6%27/%3E%3Crect x=%274%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23cfd8f6%27/%3E%3Crect x=%275%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23a9b7e6%27/%3E%3Crect x=%278%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23fff7c2%27/%3E%3Crect x=%276%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%237f8fc4%27/%3E%3Crect x=%277%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23fff7c2%27/%3E%3Crect x=%278%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23fff7c2%27/%3E%3Crect x=%279%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23fff7c2%27/%3E%3Crect x=%277%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23fff7c2%27/%3E%3Crect x=%278%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23fff7c2%27/%3E%3Crect x=%279%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23fff7c2%27/%3E%3Crect x=%2710%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23fff7c2%27/%3E%3Crect x=%278%27 y=%278%27 width=%271%27 height=%271%27 fill=%27%23fff7c2%27/%3E%3Crect x=%279%27 y=%278%27 width=%271%27 height=%271%27 fill=%27%23fff7c2%27/%3E%3C/svg%3E") center/contain no-repeat}
+.pet-star.flip{scale:-1 1}
+.pet-ok,.pet-spark{position:fixed;z-index:100;pointer-events:none;font:700 16px/1 var(--font-ui);animation:pet-up .9s ease-out forwards}
+.pet-ok{color:#3f9a46;text-shadow:1px 1px 0 #fff}
+.pet-spark{color:#ffe27a;text-shadow:1px 1px 0 #23212c}
+.pet.lying{z-index:501}
+.pet.lying canvas{transform:translateY(8px) rotate(90deg)}
+/* pet: can be picked up and thrown */
+.pet{touch-action:none}
+.pet.held{cursor:grabbing}
+.pet-bang{position:fixed;z-index:100;pointer-events:none;font:700 18px/1 var(--font-ui);color:#e0503a;text-shadow:1px 1px 0 #fff;animation:pet-up .9s ease-out forwards}
+
+/* pet moods after a throw: music notes, an anger mark, dizzy stars */
+.pet-note{position:fixed;z-index:100;width:10px;height:12px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 5 6%27 shape-rendering=%27crispEdges%27%3E%3Crect x=%272%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%273%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%274%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%272%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%274%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%272%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%270%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%271%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%272%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%270%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%271%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%272%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3Crect x=%271%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23fff3a8%27/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(1px 1px 0 #23212c);animation:pet-up 1s ease-out forwards}
+.pet-vein{position:fixed;z-index:100;width:15px;height:15px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 5 5%27 shape-rendering=%27crispEdges%27%3E%3Crect x=%270%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%271%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%273%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%274%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%270%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%274%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%270%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%274%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%270%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%271%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%273%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3Crect x=%274%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23e0503a%27/%3E%3C/svg%3E") center/contain no-repeat;animation:pet-vein 1.3s steps(2) forwards}
+@keyframes pet-vein{0%,60%{opacity:1;transform:scale(1)}30%{transform:scale(1.25)}100%{opacity:0}}
+.pet-dizzy{position:fixed;z-index:100;width:32px;height:10px;pointer-events:none}
+.pet-dizzy::before,.pet-dizzy::after{content:"";position:absolute;top:0;left:0;width:9px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 3 3%27 shape-rendering=%27crispEdges%27%3E%3Crect x=%271%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23ffe27a%27/%3E%3Crect x=%270%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23ffe27a%27/%3E%3Crect x=%271%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23ffe27a%27/%3E%3Crect x=%272%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23ffe27a%27/%3E%3Crect x=%271%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%23ffe27a%27/%3E%3C/svg%3E") center/contain no-repeat;animation:pet-orbit .8s linear infinite}
+.pet-dizzy::after{animation-delay:-.4s}
+@keyframes pet-orbit{0%{transform:translate(0,4px) scale(.8)}25%{transform:translate(12px,0) scale(1)}50%{transform:translate(23px,4px) scale(.8)}75%{transform:translate(12px,8px) scale(.6)}100%{transform:translate(0,4px) scale(.8)}}
+
+/* NSFW warnings: no dark veil, so the scared monster stays visible; its cold sweat */
+dialog.egg-ask::backdrop{background:transparent}
+.pet-sweat{position:fixed;z-index:100;width:10px;height:12px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 5 6%27 shape-rendering=%27crispEdges%27%3E%3Crect x=%272%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%271%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%272%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%271%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%272%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%273%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%270%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%271%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%272%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%273%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23ffffff%27/%3E%3Crect x=%274%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%270%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%271%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%272%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%273%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%274%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%271%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%272%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3Crect x=%273%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%237fc8ff%27/%3E%3C/svg%3E") center/contain no-repeat;animation:pet-sweat .8s ease-in forwards}
+@keyframes pet-sweat{from{opacity:1;transform:none}to{opacity:0;transform:translateY(14px)}}
+
+/* Recycle Bin and About Robin 98 (js/extras.js) */
+.title-bar-text .di{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.title-bar-text .di>i{background-size:16px 16px}
+dialog.bin-dlg{max-width:min(720px,calc(100vw - 1rem))}
+.bin-body{display:grid;grid-template-columns:180px minmax(0,1fr);gap:.75rem;padding:.75rem .75rem 0}
+.bin-list{list-style:none;margin:0;padding:4px;background:#fff;box-shadow:var(--bevel-field,inset 1px 1px #808080,inset -1px -1px #fff);display:flex;flex-direction:column;gap:2px;align-content:start}
+.bin-item{display:flex;align-items:center;gap:6px;width:100%;padding:3px 4px;border:1px dotted transparent;background:none;font:var(--size-ui)/1.3 var(--font-ui);text-align:left;color:#000;cursor:pointer}
+.bin-item[aria-pressed="true"]{background:#000080;color:#fff}
+.bin-item:focus-visible{border-color:#000;outline:none}
+.bin-thumb{flex:none;width:32px;height:20px;background:#c0c0c0 center/cover no-repeat;box-shadow:0 0 0 1px #808080}
+.bin-view{margin:0;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.bin-view img{display:block;width:100%;height:auto;aspect-ratio:16/10;box-shadow:0 0 0 1px #808080;background:#808080}
+.bin-view figcaption{display:flex;flex-direction:column;gap:2px;font:var(--size-ui)/1.5 var(--font-ui)}
+.bin-vd{color:#444}
+.bin-status{margin:.6rem .75rem .6rem;padding:2px 6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;font:var(--size-ui)/1.5 var(--font-ui);min-height:1.5em}
+@media (max-width:599px){.bin-body{grid-template-columns:minmax(0,1fr)}.bin-list{flex-direction:row;overflow-x:auto}.bin-item{flex-direction:column;width:auto;min-width:96px;text-align:center}.bin-thumb{width:64px;height:40px}}
+dialog.about-dlg{max-width:min(460px,calc(100vw - 1rem))}
+.about-body{display:flex;gap:1rem;align-items:flex-start;font:var(--size-ui)/1.5 var(--font-ui)}
+.about-art{flex:none;padding:14px 12px;background:#23212c;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff}
+.about-art img{display:block;image-rendering:pixelated}
+.about-name{margin:0;font:700 1.25rem/1.2 var(--font-ui)}
+.about-ver{margin:0 0 .5rem}
+.about-body dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px .75rem}
+.about-body dt{color:#444}
+.about-body dd{margin:0}
+@media (max-width:399px){.about-body{flex-direction:column}}
+
+/* party (secret code), Bug Hunt, clock calendar, desktop menu (js/extras.js, js/pet.js) */
+.pet-hat{position:fixed;left:0;top:0;z-index:101;width:18px;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 9 10%27 shape-rendering=%27crispEdges%27%3E%3Crect x=%274%27 y=%270%27 width=%271%27 height=%271%27 fill=%27%23ffd23f%27/%3E%3Crect x=%273%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23ffd23f%27/%3E%3Crect x=%274%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23ffd23f%27/%3E%3Crect x=%275%27 y=%271%27 width=%271%27 height=%271%27 fill=%27%23ffd23f%27/%3E%3Crect x=%274%27 y=%272%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%273%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%274%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%275%27 y=%273%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%273%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%274%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%275%27 y=%274%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%272%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%273%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%274%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%275%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%276%27 y=%275%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%272%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%273%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%274%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%275%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%276%27 y=%276%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%271%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%272%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%273%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%274%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%275%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%276%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%277%27 y=%277%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%271%27 y=%278%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%272%27 y=%278%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%273%27 y=%278%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%274%27 y=%278%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%275%27 y=%278%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%276%27 y=%278%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%277%27 y=%278%27 width=%271%27 height=%271%27 fill=%27%233a6ee8%27/%3E%3Crect x=%270%27 y=%279%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%271%27 y=%279%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%272%27 y=%279%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%273%27 y=%279%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%274%27 y=%279%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%275%27 y=%279%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%276%27 y=%279%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%277%27 y=%279%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3Crect x=%278%27 y=%279%27 width=%271%27 height=%271%27 fill=%27%23e45fa0%27/%3E%3C/svg%3E") center/contain no-repeat}
+.pet-plus{position:fixed;z-index:101;font:700 14px/1 var(--font-pixel);color:#ffd23f;text-shadow:1px 1px 0 #000;pointer-events:none;animation:pet-up .7s steps(6) forwards}
+.pet-bug.drop::before{animation:none;transform:rotate(90deg)}
+.bug-hud{position:fixed;left:50%;top:12px;z-index:140;transform:translateX(-50%);min-width:300px;box-shadow:var(--bevel-raised),3px 3px 0 rgba(0,0,0,.3);pointer-events:none}
+.bug-hud .title-bar-text{display:flex;align-items:center;gap:6px}
+.bug-hud .bh-ic{position:relative;left:auto;top:auto;display:inline-block;width:21px;height:15px}
+.bh-body{display:flex;gap:.75rem;padding:.6rem .75rem .75rem}
+.bh-cell{flex:1;margin:0;display:flex;align-items:baseline;justify-content:center;gap:.4rem;padding:.35rem .75rem;background:#000;box-shadow:var(--bevel-field);color:#7cff6b;font:var(--size-ui)/1 var(--font-ui)}
+.bh-label{color:#c0c0c0}
+.bh-num{font:400 2.25rem/1 var(--font-pixel);min-width:2ch;text-align:center}
+.bh-num.pop{animation:bh-pop .3s steps(3)}
+.bh-time.low{color:#ff5a4e;animation:bh-blink 1s steps(1) infinite}
+@keyframes bh-pop{0%{transform:scale(1.5)}100%{transform:none}}
+@keyframes bh-blink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.bh-num.pop,.bh-time.low{animation:none}}
+.confetti{position:fixed;inset:0;z-index:160;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-16px;animation:confetti linear forwards}
+@keyframes confetti{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--dx),25vh) rotate(90deg)}50%{transform:translate(0,50vh) rotate(180deg)}75%{transform:translate(var(--dx),75vh) rotate(270deg)}100%{transform:translate(0,105vh) rotate(360deg)}}
+.confetti i:nth-child(3n){animation-timing-function:steps(24)}
+.clock[role=button]{cursor:pointer;padding:0 2px}
+.clock[role=button]:focus-visible{outline:1px dotted #000;outline-offset:1px}
+.cal{position:fixed;right:4px;bottom:calc(var(--taskbar-h) + 4px);z-index:140;width:248px}
+.cal[hidden]{display:none}
+.cal-body{padding:.5rem .6rem .6rem;font:var(--size-ui)/1.4 var(--font-ui)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.4rem}
+.cal-month{margin:0;font-weight:700}
+.cal-nav{min-width:28px;min-height:24px;padding:0}
+.cal-grid{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--bevel-field);text-align:center}
+.cal-grid th{padding:3px 0;background:#808080;color:#fff;font-weight:400}
+.cal-grid td{height:30px;padding:0;vertical-align:middle}
+.cal-today{background:#000080;color:#fff}
+.cal-today img{display:block;margin:1px auto 0;image-rendering:pixelated;width:13px;height:11px}
+.cal-today span{display:block;font-size:.75rem;line-height:1.1}
+.cal-now{margin:.5rem 0 0}
+body.refreshing .desktop-icons,body.refreshing main{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.pet-plus{animation:none}}
+.cal-nav svg{display:block;margin:auto;fill:currentColor}
+.pet-burp{position:fixed;z-index:101;padding:1px 6px;background:#fff;color:#000;border:1px solid #000;border-radius:10px;font:var(--size-ui)/1.3 var(--font-ui);pointer-events:none;animation:pet-up 1.4s steps(8) forwards}
+
+/* Task Manager, Command Prompt, Spec (js/extras.js) */
+dialog.tm-dlg{max-width:min(500px,calc(100vw - 1rem))}
+.tm-body{padding:.75rem .75rem 0;font:var(--size-ui)/1.4 var(--font-ui)}
+.tm-perf canvas{display:block;width:100%;height:64px;box-shadow:var(--bevel-field);image-rendering:pixelated}
+.tm-cpu{margin:.35rem 0 .6rem}
+.tm-head,.tm-row{display:grid;grid-template-columns:1fr 7.5em 3em;gap:.5rem;text-align:left}
+.tm-head{padding:3px 6px;background:var(--face);box-shadow:var(--bevel-raised)}
+.tm-head span:last-child,.tm-c{text-align:right}
+.tm-list{list-style:none;margin:0;padding:2px;background:#fff;box-shadow:var(--bevel-field);max-height:min(260px,40vh);overflow:auto}
+.tm-row{width:100%;padding:2px 4px;border:1px dotted transparent;background:none;font:inherit;color:#000;cursor:pointer}
+.tm-row[aria-pressed="true"]{background:#000080;color:#fff}
+.tm-row:focus-visible{border-color:#000;outline:none}
+.tm-status{margin:.5rem 0 0;min-height:1.4em}
+.tm-dlg.hung .tm-body{filter:grayscale(1) contrast(.85);cursor:wait}
+dialog.cmd-dlg{max-width:min(640px,calc(100vw - 1rem))}
+.cmd-body{margin:4px;background:#000;color:#c0c0c0;font:14px/1.45 Consolas,"Courier New","Microsoft JhengHei",monospace;padding:.5rem .6rem;height:min(360px,60vh);display:flex;flex-direction:column;cursor:text}
+.cmd-out{flex:1;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.cmd-out p{margin:0;min-height:1.45em}
+.cmd-out a{color:#7fc8ff}
+.cmd-line{display:flex;align-items:center}
+.cmd-line label{flex:none;white-space:pre}
+.cmd-line input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font:inherit;padding:0;outline:none;caret-color:#fff}
+dialog.spec-dlg{max-width:min(620px,calc(100vw - 1rem))}
+.spec-text{margin:4px;padding:.6rem .75rem;background:#fff;color:#000;box-shadow:var(--bevel-field);font:14px/1.55 Consolas,"Courier New","Microsoft JhengHei",monospace;white-space:pre-wrap;max-height:min(420px,60vh);overflow:auto}
+.spec-text:focus-visible{outline:1px dotted #000;outline-offset:-3px}

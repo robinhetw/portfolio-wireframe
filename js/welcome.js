@@ -96,6 +96,7 @@
       }
     }
     // monster: steps up and down every 0.5 s, antennae swap every 0.35 s, blinks now and then
+    if (petOut) return; // the monster is out on the desktop (pet.js)
     var up = !reduce && Math.floor(now / 500) % 2 === 1;
     var ant = reduce ? 0 : Math.floor(now / 350) % 2;
     var my = base + (up ? -K : 0);
@@ -104,6 +105,17 @@
     if (!reduce && now > nextBlink) { blinkUntil = now + 160; nextBlink = now + rnd(2500, 5500); }
     if (now < blinkUntil) { g.fillStyle = INK; EYES.forEach(function (e) { g.fillRect(mx + e[0] * K, my + (e[1] + 2) * K, K, K); }); }
   }
+
+  /* hooks for the desktop pet (pet.js): where the monster is on screen, and hide it while it is out */
+  var petOut = false;
+  window.R98Monster = {
+    BODY: BODY, ANT: ANT, EYES: EYES, INK: INK,
+    rect: function () {
+      var b = cv.getBoundingClientRect(), mw = 13 * K, mh = 11 * K;
+      return { x: b.left + Math.round((W - mw) / 2) * S, y: b.top + (H - mh - 2) * S, w: mw * S, h: mh * S };
+    },
+    hide: function (h) { petOut = h; draw(performance.now()); }
+  };
 
   var running = false, visible = true;
   function loop(now) { if (!running) return; draw(now); requestAnimationFrame(loop); }

@@ -18,9 +18,9 @@
     <link rel="stylesheet" href="css/win98.css?v=74613a17" />
     <link rel="stylesheet" href="css/pixel-art.css?v=d4e832e0" />
     <link rel="stylesheet" href="css/scene.css?v=5a7941b5" />
-    <link rel="stylesheet" href="css/desk-icons.css?v=63943eba" />
+    <link rel="stylesheet" href="css/desk-icons.css?v=33816d65" />
     <link rel="stylesheet" href="css/ref-scenes.css?v=2d66c2d4" />
-    <link rel="stylesheet" href="css/site.css?v=e16eedcd" />
+    <link rel="stylesheet" href="css/site.css?v=d4cff6c9" />
     <script>(function(d){d.classList.add("js-anim");try{if(!localStorage.getItem("robin98-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("booting");setTimeout(function(){d.classList.remove("booting")},3000)}}catch(e){}})(document.documentElement)</script>
   </head>
   <body>
@@ -35,7 +35,14 @@
           <li><a href="#about"><span class="mi mi-user" aria-hidden="true"></span>About</a></li>
           <li><a href="#refs"><span class="mi mi-refs" aria-hidden="true"></span>References</a></li>
           <li><a href="#contact"><span class="mi mi-mail" aria-hidden="true"></span>Contact</a></li>
+          <li><a href="https://www.linkedin.com/in/chen-wei-he-910806b7"><span class="di di-card" aria-hidden="true"><i class="card"></i><i class="hand"></i><i class="in"></i></span>LinkedIn</a></li>
+          <li class="sm-nsfw"><button type="button" class="menu-item" data-egg="nsfw"><span class="di" aria-hidden="true"><i class="nsfw"></i></span>NSFW</button></li>
           <li><button type="button" class="menu-item" data-open="display"><span class="mi mi-hero" aria-hidden="true"></span>Display settings</button></li>
+          <li><button type="button" class="menu-item" data-open="spec"><span class="di di-spec" aria-hidden="true"><i class="spec"></i><i class="spec-lines"></i><i class="spec-pen"></i></span>Spec.txt</button></li>
+          <li><button type="button" class="menu-item" data-open="cmd"><span class="di di-cmd" aria-hidden="true"><i class="cmd"></i><i class="cmd-type"></i><i class="cmd-cur"></i></span>Command Prompt</button></li>
+          <li><button type="button" class="menu-item" data-open="tm"><span class="di di-tm" aria-hidden="true"><i class="tm"></i><i class="tm-graph"></i></span>Task Manager</button></li>
+          <li><button type="button" class="menu-item" data-open="bin"><span class="di di-bin" aria-hidden="true"><i class="bin"></i><i class="bin-paper"></i></span>Recycle Bin</button></li>
+          <li><button type="button" class="menu-item" data-open="about"><span class="di" aria-hidden="true"><i class="about"></i></span>About Robin 98</button></li>
           <li class="sep" aria-hidden="true"></li>
           <li><a href="files/Resume_ChenWeiHe.pdf"><span class="mi mi-doc" aria-hidden="true"></span>Résumé (PDF)</a></li>
         </ul>
@@ -46,7 +53,6 @@
         <a class="task-btn" href="#about"><span class="mi mi-user" aria-hidden="true"></span><span>About</span></a>
         <a class="task-btn" href="#refs"><span class="mi mi-refs" aria-hidden="true"></span><span>References</span></a>
         <a class="task-btn" href="#contact"><span class="mi mi-mail" aria-hidden="true"></span><span>Contact</span></a>
-        <button type="button" class="task-btn task-nsfw" data-egg="nsfw"><span class="di" aria-hidden="true"><i class="nsfw"></i></span><span>NSFW</span></button>
       </nav>
       <div class="tray">
         <span class="lang"><span aria-current="true">EN</span><span aria-hidden="true">｜</span><a href="zh/index.html" lang="zh-Hant" hreflang="zh-Hant" aria-label="中文版">中</a></span>
@@ -60,6 +66,10 @@
       <a class="desk-icon" href="#work"><span aria-hidden="true" class="di di-work"><i class="f-back"></i><i class="paper"></i><i class="f-front"></i></span><span class="desk-label">My work</span></a>
       <a class="desk-icon" href="https://www.linkedin.com/in/chen-wei-he-910806b7"><span aria-hidden="true" class="di di-card"><i class="card"></i><i class="hand"></i><i class="in"></i></span><span class="desk-label">LinkedIn</span></a>
       <button type="button" class="desk-icon" data-egg="nsfw"><span aria-hidden="true" class="di di-nsfw"><i class="nsfw"></i></span><span class="desk-label">NSFW</span></button>
+      <button type="button" class="desk-icon" data-open="spec"><span aria-hidden="true" class="di di-spec"><i class="spec"></i><i class="spec-lines"></i><i class="spec-pen"></i></span><span class="desk-label">Spec.txt</span></button>
+      <button type="button" class="desk-icon" data-open="cmd"><span aria-hidden="true" class="di di-cmd"><i class="cmd"></i><i class="cmd-type"></i><i class="cmd-cur"></i></span><span class="desk-label">Command Prompt</span></button>
+      <button type="button" class="desk-icon" data-open="tm"><span aria-hidden="true" class="di di-tm"><i class="tm"></i><i class="tm-graph"></i></span><span class="desk-label">Task Manager</span></button>
+      <button type="button" class="desk-icon" data-open="bin"><span aria-hidden="true" class="di di-bin"><i class="bin"></i><i class="bin-paper"></i></span><span class="desk-label">Recycle Bin</span></button>
     </nav>
 
     <main id="main" tabindex="-1">
@@ -71,7 +81,7 @@
             <div class="tbox-l">
               <h1 data-type>Hi, I'm Chen Wei He</h1>
               <canvas class="term-sky" aria-hidden="true"></canvas>
-              <p class="sub" data-type>A product manager with a front-end background. I automate operations with AI.</p>
+              <p class="sub" data-type>You can call me Robin. A product manager with a front-end background. I automate operations with AI.</p>
               <div class="term-stats" data-type><span class="ts"><b>10+</b><span class="ts-l">clients onboarded</span></span><span class="ts"><b>17</b><span class="ts-l">AI bots</span></span><span class="ts"><b>~80%</b><span class="ts-l">less reporting time</span></span></div>
             </div>
             <div class="tbox-r">
@@ -603,10 +613,11 @@
             <button type="button" class="btn rp-btn" data-rp="prev" aria-label="Previous"><span class="rp-ic ic-prev"></span></button>
             <button type="button" class="btn rp-btn" data-rp="next" aria-label="Next"><span class="rp-ic ic-next"></span></button>
             <span class="rp-chapters" role="group" aria-label="Scenes"></span>
+            <button type="button" class="btn rp-tx" aria-expanded="false" aria-controls="refs-text">Transcript</button>
           </div>
           <p class="rp-status" aria-live="polite"></p>
         </div>
-        <div class="refs">
+        <div class="refs" id="refs-text">
           <blockquote class="ref">
             <p>He is a good student who is willing to cooperate with others and share his experience.</p>
             <footer>
@@ -651,11 +662,13 @@
     </main>
     <footer>© 2026 Chen Wei He</footer>
     <script src="js/demos.js?v=cf3c51f0" defer></script>
-    <script src="js/desktop.js?v=354ed2d0" defer></script>
-    <script src="js/effects.js?v=e45d58ef" defer></script>
-    <script src="js/player.js?v=cb58fba3" defer></script>
-    <script src="js/paint.js?v=2e6ea384" defer></script>
-    <script src="js/welcome.js?v=8d2368fb" defer></script>
+    <script src="js/desktop.js?v=aa7f6ee0" defer></script>
+    <script src="js/effects.js?v=6cec9314" defer></script>
+    <script src="js/player.js?v=27070c5b" defer></script>
+    <script src="js/paint.js?v=82be46c9" defer></script>
+    <script src="js/welcome.js?v=e841c99f" defer></script>
+    <script src="js/pet.js?v=ee09b0e7" defer></script>
+  <script src="js/extras.js?v=8ad91f75" defer></script>
     <script src="js/explorer.js?v=d2f08d81" defer></script>
   </body>
 </html>

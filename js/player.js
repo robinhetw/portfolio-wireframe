@@ -164,6 +164,14 @@
     else if (a === "next") go(cur + 1, true);
   });
 
+  // transcript: shows the quotes as text, for people who would rather read than watch
+  var tx = rp.querySelector(".rp-tx"), txt = document.getElementById("refs-text");
+  if (tx && txt) tx.addEventListener("click", function () {
+    var open = tx.getAttribute("aria-expanded") !== "true";
+    tx.setAttribute("aria-expanded", open ? "true" : "false");
+    txt.classList.toggle("open", open);
+  });
+
   // reduced motion: start on the first quote, still, with the full subtitle; nothing plays by itself
   show(reduce ? 1 : 0);
   setPlaying(false);

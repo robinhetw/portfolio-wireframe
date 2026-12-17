@@ -146,13 +146,18 @@
     windows.forEach(function (w) { w.classList.remove("pre-open"); });
     restoreBtn.hidden = !windows.some(function (w) { return w.classList.contains("minimized") || w.classList.contains("closed"); });
   }
-  restoreBtn.addEventListener("click", function () {
+  // every window back as it started: not minimized, maximized, closed or dragged
+  function resetWindows() {
     windows.forEach(function (w) {
       w.classList.remove("minimized", "closed", "maximized");
       w.style.transform = "";
       w.style.zIndex = "";
     });
     syncRestore();
+  }
+  window.addEventListener("robin98-refresh", resetWindows);   // desktop menu > Refresh (extras.js)
+  restoreBtn.addEventListener("click", function () {
+    resetWindows();
     hideTip();
     var main = document.getElementById("main");
     if (main) main.focus();
@@ -234,6 +239,9 @@
           '<label class="radio disabled"><input type="radio" name="theme" value="night" disabled aria-describedby="soon-note" /> ' + t("Night", "夜間") +
             ' <span class="soon" id="soon-note">' + t("Coming soon", "即將推出") + "</span></label>" +
         "</fieldset>" +
+        "<fieldset class=\"group\"><legend>" + t("Desktop pet", "桌面寵物") + "</legend>" +
+          "<label class=\"check\"><input type=\"checkbox\" name=\"pet\" /> " + t("Let the Welcome monster roam the taskbar", "讓 Welcome 的小怪獸在工作列上散步") + "</label>" +
+        "</fieldset>" +
       "</div>" +
       '<div class="dialog-buttons">' +
         '<button type="button" class="btn primary" data-act="ok">' + t("OK", "確定") + "</button>" +
@@ -243,7 +251,12 @@
     document.body.appendChild(dlg);
     dlg.addEventListener("change", function () { dlg.classList.toggle("pv-wire", chosen() === "wire"); });
     function chosen() { var r = dlg.querySelector('input[name="theme"]:checked'); return r ? r.value : "98"; }
-    function apply() { if (chosen() === "wire") location.href = WIREFRAME; }
+    function apply() {
+      var pet = dlg.querySelector("input[name=pet]").checked;
+      try { localStorage.setItem("robin98-pet", pet ? "on" : "off"); } catch (e) {}
+      window.dispatchEvent(new Event("robin98-pet"));
+      if (chosen() === "wire") location.href = WIREFRAME;
+    }
     dlg.addEventListener("click", function (e) {
       var b = e.target.closest("[data-act]");
       if (!b) return;
@@ -257,6 +270,8 @@
     if (!dlg) buildDialog();
     dlg.querySelector('input[value="98"]').checked = true;
     dlg.classList.remove("pv-wire");
+    var petOff = false; try { petOff = localStorage.getItem("robin98-pet") === "off"; } catch (e) {}
+    dlg.querySelector("input[name=pet]").checked = !petOff;
     var menu = document.getElementById("start-menu");
     if (menu && !menu.hidden) {
       menu.hidden = true;
@@ -473,6 +488,8 @@
     [t("Final warning", "最後確認"), "warn", t("Open it no matter what? At your own risk.", "無論如何都要打開？後果自負。"), t("I give up", "我放棄"), t("Open it anyway", "無論如何都要")]
   ];
   var fine = !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // tells the desktop pet (pet.js) how the NSFW story goes; true when the pet took over the reply
+  function eggEvent(stage) { return !window.dispatchEvent(new CustomEvent("robin98-egg", { detail: stage, cancelable: true })); }
   function wise() {
     var n = document.createElement("div");
     n.className = "egg-toast"; n.setAttribute("role", "status");
@@ -507,8 +524,8 @@
     function end(go) {
       clearTimeout(home);
       d.close(); d.remove();
-      if (!go) { wise(); return; }
-      if (step < ASKS.length - 1) ask(step + 1); else nsfw();
+      if (!go) { if (!eggEvent("giveup")) wise(); return; }
+      if (step < ASKS.length - 1) ask(step + 1); else { eggEvent("go"); nsfw(); }
     }
     d.addEventListener("click", function (e) {
       var b = e.target.closest("[data-act]");
@@ -517,6 +534,7 @@
     d.addEventListener("cancel", function (e) { e.preventDefault(); end(false); });   // Esc = give up
     d.showModal();
     d.querySelector(".btn.primary").focus();
+    eggEvent("ask" + step);
   }
   $all('[data-egg="nsfw"]').forEach(function (b) { b.addEventListener("click", function () { ask(0); }); });
 })();

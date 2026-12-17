@@ -62,14 +62,14 @@
   var tools = el("div", "pt-tools"); tools.setAttribute("role", "toolbar"); tools.setAttribute("aria-label", t("Tools", "工具"));
   var toolBtns = {};
   TOOLS.forEach(function (d) {
-    var b = el("button", "pt-tool"); b.type = "button"; b.setAttribute("aria-label", d[1]); b.setAttribute("data-tip", d[1]); b.setAttribute("aria-pressed", "false");
+    var b = el("button", "pt-tool pt-t-" + d[0]); b.type = "button"; b.setAttribute("aria-label", d[1]); b.setAttribute("data-tip", d[1]); b.setAttribute("aria-pressed", "false");
     var i = el("span", "pt-ic"); i.style.backgroundImage = ICONS[d[0]]; b.appendChild(i);
     b.addEventListener("click", function () { setTool(d[0]); });
     tools.appendChild(b); toolBtns[d[0]] = b;
   });
   var sizes = el("div", "pt-sizes"); sizes.setAttribute("role", "radiogroup"); sizes.setAttribute("aria-label", t("Size", "粗細"));
   var sizeBtns = [1, 2, 3].map(function (n) {
-    var b = el("button", "pt-size"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-label", t("Size ", "粗細 ") + n);
+    var b = el("button", "pt-size pt-s" + n); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-label", t("Size ", "粗細 ") + n);
     var bar = el("span"); bar.style.height = (n * 2) + "px"; b.appendChild(bar);
     b.addEventListener("click", function () { setSize(n); });
     sizes.appendChild(b); return b;
@@ -85,8 +85,8 @@
   var cur = el("div", "pt-current"); cur.setAttribute("aria-hidden", "true");
   var fgSw = el("span", "pt-fg"), bgSw = el("span", "pt-bg"); cur.appendChild(bgSw); cur.appendChild(fgSw);
   var pal = el("div", "pt-palette"); pal.setAttribute("role", "group"); pal.setAttribute("aria-label", t("Colours (right click: second colour)", "調色盤（右鍵：第二個顏色）"));
-  COLORS.forEach(function (c) {
-    var b = el("button", "pt-color"); b.type = "button"; b.style.background = c; b.setAttribute("aria-label", c);
+  COLORS.forEach(function (c, i) {
+    var b = el("button", "pt-color" + ([8, 9, 22, 23].indexOf(i) >= 0 ? " pt-c-extra" : "")); b.type = "button"; b.style.background = c; b.setAttribute("aria-label", c);
     b.addEventListener("click", function () { setColor(c, 0); });
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); setColor(c, 1); });
     pal.appendChild(b);

@@ -5,7 +5,7 @@
   var IMG = (ZH ? "../" : "") + "img/bin/";
   var L = ZH ? "zh" : "en";
   // updated by tools/stamp.js from the git history before each commit
-  var BUILD = { commits: 184, days: 8 };
+  var BUILD = { commits: 187, days: 8 };
 
   // the Welcome monster as pixel art (same grid as welcome.js)
   var MON = [
@@ -43,7 +43,7 @@
     found[k] = 1;
     try { localStorage.setItem(FKEY, JSON.stringify(Object.keys(found))); } catch (e) {}
     var ids = CHEATS.map(function (q) { return q[0]; });
-    window.dispatchEvent(new CustomEvent("robin98-found-new", { detail: { n: ids.filter(function (id) { return found[id]; }).length, total: ids.length } }));   // the pet says where the hints are
+    window.dispatchEvent(new CustomEvent("robin98-found-new", { detail: { id: k, n: ids.filter(function (id) { return found[id]; }).length, total: ids.length } }));   // the pet says where the hints are
     if (typeof drawCheats === "function" && spec) drawCheats();
   }
   window.addEventListener("robin98-found", function (e) { markFound(e.detail); });
@@ -246,7 +246,8 @@
         [t("Made with", "技術"), t("HTML, CSS and plain JavaScript. No framework, no build step.", "HTML、CSS、原生 JavaScript，沒有框架，也沒有建置步驟")],
         [t("Pair programmer", "協作"), "Claude Code"],
         [t("Font", "字型"), t("Cubic 11 (OFL)", "俐方體 11 號（OFL 授權）")],
-        [t("Pixel art", "像素圖"), t("All original, drawn in code", "全部原創，用程式畫出來")]
+        [t("Pixel art", "像素圖"), t("All original, drawn in code", "全部原創，用程式畫出來")],
+        [t("Analytics", "流量統計"), t("Google Analytics counts visits; no names or emails", "用 Google Analytics 統計瀏覽人數，不收集姓名或信箱")]
       ].map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
       about = makeDialog("about-dlg", "about-title", "about", t("About Robin 98", "關於 Robin 98"),
         '<div class="dialog-body about-body"><div class="about-art" aria-hidden="true"><img src="' + monsterSvg() + '" alt="" width="78" height="66" /></div>' +
@@ -670,7 +671,8 @@
     "   2026-12-18　規格書加上「金手指」分頁：彩蛋提示、答案與發現進度",
     "   2026-12-18　彩蛋：把小怪獸丟進資源回收筒，放不放牠出來由你決定",
     "   2026-12-18　小怪獸日記：收集牠的動作、次數和紀錄",
-    "   2026-12-18　桌面圖示改成寬度超過 760px 就顯示，和小怪獸一致"
+    "   2026-12-18　桌面圖示改成寬度超過 760px 就顯示，和小怪獸一致",
+    "   2026-12-19　網址改為 chenweihe.work；用 Google Analytics 統計瀏覽人數"
   ] : [
     "Robin 98 spec  v1.0",
     "========================================",
@@ -712,7 +714,8 @@
     "   2026-12-18  A Cheat codes tab in this file: hints, answers and progress",
     "   2026-12-18  Easter egg: drop the monster in the Recycle Bin, then decide whether to let it out",
     "   2026-12-18  Monster diary: its moves, how often, and a few records",
-    "   2026-12-18  Desktop icons now show above 760px wide, the same as the monster"
+    "   2026-12-18  Desktop icons now show above 760px wide, the same as the monster",
+    "   2026-12-19  Moved to chenweihe.work; Google Analytics counts visits"
   ];
   /* cheat codes: a hint first, the answer on request; a box is ticked once this visitor has done it */
   var CHEATS = [

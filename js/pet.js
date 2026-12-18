@@ -71,6 +71,43 @@
     g.fillRect(5, 8 + top, 3, o.mouth ? 2 : 1);
   }
 
+  // a still picture of one diary entry, for the diary window (extras.js)
+  var DPOSE = {
+    walk: { ant: 1, look: 1 }, look: { look: -1 }, sit: { sit: true }, sleep: { sit: true, sleep: true },
+    stretch: { antRows: UP, blink: true, mouth: true }, wave: { antRows: WAVE[0], look: 1 }, dance: { happy: true, mouth: true, look: 1, ant: 1 },
+    gaze: { up: true }, star: { up: true, look: -1, antRows: UP },
+    cookie: { mouth: true, look: 1 }, bug: { mouth: true, look: -1, ant: 1 }, joke: { happy: true, mouth: true, antRows: UP }, pat: { blink: true, ant: 1 },
+    game: { mouth: true, look: 1, antRows: UP },
+    thrown: { antRows: UP, happy: true, mouth: true, kick: 1 }, dizzy: { dizzy: true }, stomp: { angry: true, ink: "#e0503a", antRows: UP },
+    angry: { angry: true, ink: "#e0503a", ant: 1 }, struggle: { antRows: DROOP, xx: true, mouth: true, kick: 2 }, soot: { angry: true, ink: "#7d4a3a", antRows: DROOP },
+    watch: { sit: true, up: true }, cover: { noAnt: true, cover: true }, down: { xx: true }, scared: { antRows: DROOP, up: true },
+    flee: { antRows: DROOP, mouth: true, look: 1 }, nod: { happy: true, antRows: UP }, party: { happy: true, mouth: true, look: -1, ant: 1 }
+  };
+  window.robin98PetSnap = function (id) {
+    if (!DPOSE[id]) return "";
+    var c = document.createElement("canvas"), keep = g;
+    c.width = CW; c.height = CH; g = c.getContext("2d"); paint(DPOSE[id]); g = keep;
+    return c.toDataURL();
+  };
+
+  /* ---------- diary: what it has done and how often, kept in this browser only (extras.js shows it) ---------- */
+  var DKEY = "robin98-diary", diary = { c: {}, best: 0, games: 0, high: 0, walls: 0, bins: 0, ms: 0, first: "", told: 0 }, dTimer = 0, dSaved = 0;
+  try { var dj = JSON.parse(localStorage.getItem(DKEY)); if (dj && dj.c) for (var dk in dj) diary[dk] = dj[dk]; } catch (e) {}
+  function dWrite() { try { localStorage.setItem(DKEY, JSON.stringify(diary)); } catch (e) {} }
+  function dsave() { clearTimeout(dTimer); dTimer = setTimeout(function () { dWrite(); window.dispatchEvent(new CustomEvent("robin98-diary")); }, 400); }
+  window.addEventListener("pagehide", dWrite);
+  var POSE_LOG = { dance: "dance", wave: "wave", stomp: "stomp", dizzy: "dizzy", angry: "angry", watch: "watch", cover: "cover", down: "down",
+                   scared: "scared", flee: "flee", nod: "nod", party: "party", soot: "soot", nap: "sleep" };
+  function seen(id) {
+    if (!diary.first) { var d = new Date(); diary.first = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+    var fresh = !diary.c[id];
+    diary.c[id] = (diary.c[id] || 0) + 1; dsave();
+    if (!fresh || id === "walk" || id === "look" || id === "sit" || state === "home") return;
+    puff("pet-new", PW / 2 - 14, -28, 1500, t("NEW", "新"));
+    // the first new page: say where the diary is (once ever)
+    if (!diary.told) tellDiary = true;
+  }
+
   /* ---------- state ---------- */
   var state = "home";          // home | out (jumping down) | roam | back (jumping home)
   var x = 0, y = 0, scale = 1, dir = 1;
@@ -79,13 +116,13 @@
   var task = null;             // something to do first: {type: cookie | bug | chomp | pat, ...}
   var targetX = 0, lastMove = performance.now(), hopUntil = 0, nextBlink = 0, blinkUntil = 0, nextZ = 0;
   var holdOut = false, stayHome = false, nextStar = performance.now() + 25000, lookAtX = 0, lookUntil = 0;        // sent home from its menu: stays until the page is back at the top
-  var mouseX = -1, mouseY = -1;
+  var mouseX = -1, mouseY = -1, wasAsleep = false, tellDiary = false;
   var raf = 0, last = 0;
 
   function enabled() {
     var off = false;
     try { off = localStorage.getItem(KEY) === "off"; } catch (e) {}
-    return !reduce && !off && window.innerWidth >= 760;
+    return !reduce && !off && window.innerWidth > 760 && window.innerHeight >= 500;
   }
   function ground() { return bar.getBoundingClientRect().top - PH; }
   var fat = 1, fatBase = 1, popEnd = 0, shrinkT0 = 0, shrinkFrom = 1, shrinkDone = null; // Bug Hunt: it grows as it eats
@@ -131,13 +168,14 @@
     anim = { fx: x, fy: y, fs: scale, to: to, t0: performance.now(), dur: dur, lift: lift, done: done };
     start();
   }
+  function found(k) { window.dispatchEvent(new CustomEvent("robin98-found", { detail: k })); }   // cheat-code progress (extras.js)
   function jumpOut() {
     var r = M.rect();
     state = "out";
     scale = r.w / PW; x = r.x; y = Math.max(r.y, -r.h); // a fast scroll: drop in from the top edge
     paint({ ant: 0 }); place(); show(true);
     arc(function () { return { x: clampX(r.x + r.w / 2 - PW / 2), y: ground(), s: 1 }; }, 750, 90, function () {
-      state = "roam"; hopUntil = performance.now() + 360; choose(); lastSay = performance.now() - 8000; section = ""; readSection(); check();
+      state = "roam"; hopUntil = performance.now() + 360; if (!cheatAt) cheatAt = performance.now() + 90000; choose(); lastSay = performance.now() - 8000; section = ""; readSection(); check();
       var said = false; try { said = sessionStorage.getItem("robin98-pet-hi") === "1"; sessionStorage.setItem("robin98-pet-hi", "1"); } catch (e) {}
       if (!said) setTimeout(function () { if (state === "roam") talk(t("Hi! I'm out for a walk.", "嗨！我出來散散步。"), 3500); }, 400);
     });
@@ -184,7 +222,7 @@
     task = { type: "bug", el: b, x: bx, dir: side, turn: performance.now() + rnd(1000, 2000) };
   }
   function pat() { clearTask(); task = { type: "pat", end: performance.now() + 1600 }; heart(3); }
-  function pose(kind, ms, then) { if (task && task.el) task.el.remove(); task = { type: "pose", kind: kind, end: ms ? performance.now() + ms : Infinity, then: then }; }
+  function pose(kind, ms, then) { if (task && task.el) task.el.remove(); task = { type: "pose", kind: kind, end: ms ? performance.now() + ms : Infinity, then: then }; if (POSE_LOG[kind]) seen(POSE_LOG[kind]); }
   function endPose(kind) { if (task && task.type === "pose" && task.kind === kind) { task = null; actEnd = 0; } }
   function chomp(then) { task = { type: "chomp", end: performance.now() + 900, then: then }; }
   function goHome() { stayHome = true; jumpBack(false); }
@@ -199,6 +237,7 @@
     ["bug", t("Catch a bug", "抓蟲給牠吃")],
     ["joke", t("Tell a joke", "說個笑話")],
     ["pat", t("Pat its head", "摸摸頭")],
+    ["diary", t("Monster diary", "小怪獸日記")],
     ["sep"],
     ["home", t("Go home", "回家")]
   ].forEach(function (d) {
@@ -219,7 +258,7 @@
   }
   function openMenu(px, py) {
     if (state !== "roam" || (task && task.type === "game")) return;
-    menuUsed = true;
+    menuUsed = true; found("pet-menu");
     quiet();
     menu.hidden = false;
     var w = menu.offsetWidth, h = menu.offsetHeight;
@@ -235,6 +274,8 @@
     closeMenu();
     lastMove = performance.now();
     if (what !== "bug") bugStreak = 0;
+    if (what === "diary") { window.dispatchEvent(new CustomEvent("robin98-open-diary")); return; }
+    if (what !== "home") seen(what);
     if (what === "cookie") feedCookie();
     else if (what === "bug") catchBug();
     else if (what === "joke") speak(nextJoke(), 6000);
@@ -273,6 +314,38 @@
 
   /* ---------- playing with it: drag, throw, too many clicks ---------- */
   var justDragged = false, drag = null, vx = 0, vy = 0;
+  /* the Recycle Bin desktop icon (wide screens): held over it, the monster struggles; let go, and in it goes (extras.js takes over) */
+  var lastNo = 0;
+  function binRect(any) {
+    var b = document.querySelector('.desktop-icons .desk-icon[data-open="bin"]');
+    if (!b || (!any && b.classList.contains("bin-off")) || getComputedStyle(b.parentNode).display === "none") return null;
+    var r = b.querySelector(".di").getBoundingClientRect();
+    return r.width ? r : null;
+  }
+  function overBin() {
+    var r = binRect(); if (!r) return null;
+    var cx = x + PW / 2, cy = y + PH / 2;
+    return cx > r.left - 14 && cx < r.right + 14 && cy > r.top - 14 && cy < r.bottom + 14 ? r : null;
+  }
+  function intoBin(r) {
+    state = "into"; holdOut = true; quiet(); found("pet-bin"); diary.bins++; dsave();
+    arc(function () { return { x: r.left + r.width / 2 - PW * .15, y: r.top + r.height * .3, s: .3 }; }, 420, 30, function () {
+      state = "binned"; el.classList.add("binned");
+      window.dispatchEvent(new CustomEvent("robin98-pet-binned"));
+    });
+  }
+  // out again: restored (cross), or blown out of the exploding bin
+  function unbin(boom) {
+    if (state !== "binned") return;
+    var r = binRect(true) || { left: 20, top: ground() - 40, width: 48, height: 48, right: 68 };
+    el.classList.remove("binned");
+    x = r.left + r.width / 2 - PW * .15; y = r.top + r.height * .3; scale = .3; state = "out";
+    arc(function () { return { x: clampX(r.right + (boom ? 240 : 80)), y: ground(), s: 1 }; }, boom ? 950 : 600, boom ? 170 : 60, function () {
+      state = "roam"; holdOut = false; act = null; actEnd = 0;
+      if (boom) { pose("soot", 2800); talk(t("I told you!", "我說過了！"), 3500); }
+      else { puff("pet-vein", PW - 18, -8, 1300); pose("stomp", 1400); talk(t("I don\u2019t like this.", "我不喜歡這樣。"), 3500); }
+    });
+  }
   el.addEventListener("pointerdown", function (e) {
     if (state !== "roam" || (task && task.type === "game") || fatBase > 1 || (e.pointerType === "mouse" && e.button !== 0)) return;
     drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - x, oy: e.clientY - y, moved: false, pts: [] };
@@ -295,12 +368,16 @@
     if (!drag || (e && e.pointerId !== drag.id)) return;
     var d = drag; drag = null;
     if (!d.moved) return;
+    found("pet-throw");
     justDragged = true; setTimeout(function () { justDragged = false; }, 0);
-    el.classList.remove("held");
+    el.classList.remove("held", "struggle");
+    var br = overBin();
+    if (br) { intoBin(br); return; }
     // throw speed from the last few pointer positions
     var a = d.pts[0], b = d.pts[d.pts.length - 1], dt = a && b ? (b[0] - a[0]) / 1000 : 0;
     vx = dt > 0 ? (b[1] - a[1]) / dt : 0; vy = dt > 0 ? (b[2] - a[2]) / dt : 0;
-    var sp = Math.hypot(vx, vy); if (sp > 2200) { vx *= 2200 / sp; vy *= 2200 / sp; }
+    var sp = Math.hypot(vx, vy); if (sp > 2200) { vx *= 2200 / sp; vy *= 2200 / sp; sp = 2200; }
+    seen("thrown"); throwY = peakY = y;
     state = "fall"; bounces = 0; wallHits = 0; nextNote = 0;
     // how it feels about it: mostly happy; cross when thrown hard or again and again
     var now = performance.now();
@@ -308,8 +385,11 @@
     var pHappy = throwLog.length >= 3 ? .2 : Math.hypot(vx, vy) > 1200 ? .4 : .85;
     mood = Math.random() < pHappy ? "happy" : "angry";
   }
+  var throwY = 0, peakY = 0;
   var mood = "happy", wallHits = 0, throwLog = [], nextNote = 0;
   function landed() {
+    if (wallHits > diary.walls) { diary.walls = wallHits; dsave(); }
+    var rise = Math.round(throwY - peakY); if (rise > (diary.high || 0)) { diary.high = rise; dsave(); }   // how far up it went after letting go
     if (wallHits >= 2 || (wallHits >= 1 && bounces >= 3)) {
       pose("dizzy", 1600);
       var d = make("span", "pet-dizzy"); d.style.left = Math.round(x + PW / 2 - 16) + "px"; d.style.top = Math.round(y - 12) + "px";
@@ -473,6 +553,7 @@
   }
   function startGame() {
     if (state !== "roam" || !enabled()) return;
+    found("bug-game"); seen("game"); diary.games++;
     holdOut = true; quiet(); clearTask(); closeMenu();
     var hud = make("div", "bug-hud window"); hud.removeAttribute("aria-hidden");
     hud.innerHTML = '<div class="title-bar"><p class="title-bar-text"><span class="pet-bug bh-ic" aria-hidden="true"></span>' + t("Bug Hunt", "抓蟲大作戰") + "</p></div>" +
@@ -501,10 +582,11 @@
     } else if (g.extra < 2) { g.extra++; popEnd = now + 300; speak(t("Seriously, I\u2019m so full.", "說真的，吃太飽了。"), 2000); }
   }
   function endGame(g) {
-    var n = g.score;
+    var n = g.score, rec = n > diary.best && diary.best > 0;
+    if (n > diary.best) { diary.best = n; dsave(); }
     g.cleanup(); task = null; actEnd = 0;
     pose("dance", 1500);
-    talk(t("Fixed " + n + " bug" + (n === 1 ? "" : "s") + " this round!", "本次修好 " + n + " 個 bug！"), 5000);
+    talk(t("Fixed " + n + " bug" + (n === 1 ? "" : "s") + " this round!", "本次修好 " + n + " 個 bug！") + (rec ? t(" New record!", "新紀錄！") : ""), 5000);
     msgBox(t("Bug Hunt", "抓蟲大作戰"), "warn", t("Time’s up! You fixed " + n + " bug" + (n === 1 ? "" : "s") + " this round.", "時間到！本次修好 " + n + " 個 bug。"),
       [t("OK", "確定")], null, null);
     setTimeout(function () {
@@ -564,8 +646,26 @@
     })();
   });
 
+  /* ---------- cheat codes: once per visit it tells people where the hints are (after their first easter egg,
+     or after 90 s out on the taskbar), and it celebrates when all of them are found ---------- */
+  var cheatSay = null, cheatAt = 0, CK = "robin98-pet-cheat";
+  function cheatTold() { try { return sessionStorage.getItem(CK) === "1"; } catch (e) { return true; } }
+  function cheatMark() { try { sessionStorage.setItem(CK, "1"); } catch (e) {} }
+  window.addEventListener("robin98-found-new", function (e) {
+    var n = e.detail.n, tot = e.detail.total;
+    if (n >= tot) cheatSay = [t("All " + tot + " easter eggs found! You know this site better than I do.", "全部 " + tot + " 個彩蛋都找到了！你比我還熟這個網站。"), true];
+    else if (!cheatTold()) { cheatMark(); cheatSay = [t("You found an easter egg! " + (tot - n) + " to go. Hints: the Cheat codes tab in Spec.txt.", "你發現了一個彩蛋！還有 " + (tot - n) + " 個，提示在「規格書.txt」的「金手指」分頁。"), false]; }
+  });
+
   /* ---------- requests from the Task Manager and Command Prompt (extras.js) ---------- */
+  // lines other scripts ask for; cancelling the event tells them the monster said it
+  window.addEventListener("robin98-pet-say", function (e) {
+    if (e.detail !== "bin-off" || state !== "roam") return;
+    e.preventDefault();
+    talk(t("It\u2019s broken now~", "不能用了八～"), 2500);
+  });
   window.addEventListener("robin98-pet-do", function (e) {
+    if (e.detail === "unbin" || e.detail === "boom") { unbin(e.detail === "boom"); return; }
     if (state !== "roam" || (task && task.type === "game")) return;
     if (e.detail === "nap") pose("nap", 0);
     else if (e.detail === "wake") { endPose("nap"); hopUntil = performance.now() + 360; }
@@ -576,6 +676,7 @@
   function frame() {
     var now = performance.now();
     var dt = Math.min(100, now - last) / 1000; last = now;
+    if (state !== "home") { diary.ms += dt * 1000; if (now - dSaved > 15000) { dSaved = now; dsave(); } }
     raf = 0;
     if (anim) {
       var tt = Math.max(0, Math.min(1, (now - anim.t0) / anim.dur)), e = tt < .5 ? 2 * tt * tt : 1 - Math.pow(-2 * tt + 2, 2) / 2;
@@ -588,12 +689,19 @@
       if (tt >= 1) { var d = anim.done; anim = null; d(); }
     } else if (state === "drag") {
       scale = 1;
-      paint({ antRows: UP, mouth: true, kick: Math.floor(now / 110) % 2 + 1 });
+      if (drag && overBin()) {
+        if (!drag.overBin) { drag.overBin = true; el.classList.add("struggle"); seen("struggle"); if (now - lastNo > 2500) { lastNo = now; speak(t("No! No!", "不要！不要！"), 1500); } }
+        paint({ antRows: DROOP, xx: true, mouth: true, kick: Math.floor(now / 60) % 2 + 1 });
+      } else {
+        if (drag && drag.overBin) { drag.overBin = false; el.classList.remove("struggle"); }
+        paint({ antRows: UP, mouth: true, kick: Math.floor(now / 110) % 2 + 1 });
+      }
       place();
     } else if (state === "fall") {
       // thrown or dropped: gravity, bouncing off the screen edges and the taskbar
       scale = 1;
       vy += 1800 * dt; x += vx * dt; y += vy * dt;
+      if (y < peakY) peakY = y;
       var gnd = ground(), right = window.innerWidth - PW;
       if (x < 0) { x = 0; vx = -vx * .6; wallHits++; } else if (x > right) { x = right; vx = -vx * .6; wallHits++; }
       if (y < 0) { y = 0; vy = -vy * .5; }
@@ -626,7 +734,19 @@
       // standing still and never asked for more: a reminder, at most 3 times, a minute apart
       if (!menuUsed && hints < 3 && !task && !pending && now > nextHint && now - lastMove < 25000 && now - lastSay > 12000 && act !== "walk" && !say.classList.contains("on")) hint();
       if (pending && (!task || task.type === "pose") && !document.querySelector("dialog[open]") && now - lastSay > 12000 && !say.classList.contains("on")) { var pd = pending; pending = null; pd(); }
+      if (cheatAt && now > cheatAt && !cheatSay) { cheatAt = Infinity; if (!cheatTold()) { cheatMark(); cheatSay = [t("Looking for easter eggs? Spec.txt has a Cheat codes tab.", "想找彩蛋嗎？「規格書.txt」裡有一個「金手指」分頁。"), false]; } }
+      if (cheatSay && !pending && !task && menu.hidden && !document.querySelector("dialog[open]") && now - lastSay > 4000 && !say.classList.contains("on")) {
+        var cs = cheatSay; cheatSay = null; talk(cs[0], 6000);
+        if (cs[1]) { pose("dance", 3000); heart(2); }
+      }
+      if (tellDiary && !cheatSay && !pending && !task && menu.hidden && !document.querySelector("dialog[open]") && now - lastSay > 4000 && !say.classList.contains("on")) {
+        tellDiary = false; diary.told = 1; dsave();
+        talk(touchy ? t("A new page in my diary! Long-press me to read it.", "日記多了一頁！長按我就能看「小怪獸日記」。")
+                    : t("A new page in my diary! Right-click me to read it.", "日記多了一頁！對我按右鍵就能看「小怪獸日記」。"), 5000);
+      }
       var sleeping = !task && now - lastMove > 25000;
+      if (sleeping && !wasAsleep) seen("sleep");
+      wasAsleep = sleeping;
       if (task) lastMove = now;
       if (task && task.type === "game") {
         var gf = gameFrame(task, now, dt);
@@ -694,6 +814,7 @@
           x += task.dir * 260 * dt; lift = Math.floor(now / 90) % 2 ? 3 : 0;
         }
         else if (k === "angry") o2 = { angry: true, ink: "#e0503a", antRows: UP };
+        else if (k === "soot") { o2 = { angry: true, ink: "#7d4a3a", antRows: DROOP }; if (now > (task.smoke || 0)) { task.smoke = now + 500; puff("pet-smoke", PW / 2 - 8 + rnd(-10, 10), -6, 1100); } }
         else if (k === "lookUp") o2 = { up: true, look: task.look || 0 };
         else if (k === "nap") { o2 = { sit: true, sleep: true }; if (now > nextZ) { puff("pet-z", PW - 8, -4, 1600, "z"); nextZ = now + 1000; } }
         else if (k === "party") {
@@ -709,13 +830,13 @@
         task.el.style.transform = "translate(" + Math.round(sx) + "px," + Math.round(sy) + "px)";
         o2 = { up: true, look: task.sx < x ? -1 : 1 };
         if (sp > .7 && !task.hopped) { task.hopped = true; hopUntil = now + 360; }
-        if (sp >= 1) { task.el.remove(); task = null; actEnd = 0; puff("pet-spark", PW / 2 - 6, -18, 900, "✦"); }
+        if (sp >= 1) { seen("star"); task.el.remove(); task = null; actEnd = 0; puff("pet-spark", PW / 2 - 6, -18, 900, "✦"); }
       } else if (task && task.type === "pat") {
         blink = true; ant = Math.floor(now / 90) % 2;
         if (now > task.end) { task = null; actEnd = 0; }
       } else if (sleeping) { sit = true; if (now > nextZ) { puff("pet-z", PW - 8, -4, 1600, "z"); nextZ = now + 1400; } }
       else {
-        if (now > actEnd) choose();
+        if (now > actEnd) { choose(); seen(act); }
         if (act === "walk") {
           x += dir * 42 * dt;
           if ((dir > 0 && x >= targetX) || (dir < 0 && x <= targetX)) { x = targetX; actEnd = 0; }
@@ -764,7 +885,7 @@
     if (anim || holdOut) return; // finish the jump first (its end calls check() again); stay out during the NSFW story
     var r = M.rect(), atTop = window.scrollY < 30;
     if (atTop) stayHome = false;
-    if (state === "home" && !atTop && !stayHome && r.y < 40) jumpOut();
+    if (state === "home" && !atTop && !stayHome && r.y < 40) { found("pet-out"); jumpOut(); }
     else if (state === "roam" && (atTop || r.y > 140)) jumpBack(window.scrollY < 30 && r.y > 0);
   }
   var queued = false;

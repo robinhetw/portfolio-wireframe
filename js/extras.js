@@ -5,7 +5,7 @@
   var IMG = (ZH ? "../" : "") + "img/bin/";
   var L = ZH ? "zh" : "en";
   // updated by tools/stamp.js from the git history before each commit
-  var BUILD = { commits: 162, days: 7 };
+  var BUILD = { commits: 183, days: 7 };
 
   // the Welcome monster as pixel art (same grid as welcome.js)
   var MON = [
@@ -35,8 +35,55 @@
     return d;
   }
 
+  /* ---------- cheat codes: which easter eggs this visitor has found (kept in this browser only) ---------- */
+  var FKEY = "robin98-found", found = {};
+  try { (JSON.parse(localStorage.getItem(FKEY)) || []).forEach(function (k) { found[k] = 1; }); } catch (e) {}
+  function markFound(k) {
+    if (!k || found[k]) return;
+    found[k] = 1;
+    try { localStorage.setItem(FKEY, JSON.stringify(Object.keys(found))); } catch (e) {}
+    var ids = CHEATS.map(function (q) { return q[0]; });
+    window.dispatchEvent(new CustomEvent("robin98-found-new", { detail: { n: ids.filter(function (id) { return found[id]; }).length, total: ids.length } }));   // the pet says where the hints are
+    if (typeof drawCheats === "function" && spec) drawCheats();
+  }
+  window.addEventListener("robin98-found", function (e) { markFound(e.detail); });
+
   /* ---------- Recycle Bin: earlier designs of this site, from the git history ---------- */
   var BIN = [
+    { txt: true, name: t("Bug coin shop (shelved).txt", "Bug 幣商店（擱置）.txt"), date: "2026-12-18",
+      text: t("An idea I didn\u2019t build: earn Bug coins by catching bugs, then buy toys for the monster. The Monster diary came first; this went in the bin.",
+              "一個沒做的想法：抓蟲賺 Bug 幣，再買玩具給小怪獸。先做了「小怪獸日記」，這個就丟進回收筒。"),
+      doc: t([
+        "Idea: Bug coin shop", "Date: 2026-12-18", "Status: shelved", "",
+        "Earning Bug coins",
+        "  Bug Hunt: 1 coin for each bug fixed",
+        "  Seeing a new move for the first time: 5",
+        "  Finding an easter egg: 10",
+        "  First visit of the day: 3", "",
+        "The shop (each toy gives the monster a new move)",
+        "  Ball          20  rolls along the taskbar; it chases and kicks it",
+        "  Blanket       30  it naps on it",
+        "  Hats          40  it wears one",
+        "  Potted plant  50  it waters it now and then; the plant grows",
+        "  Toy car       80  it rides it once around the taskbar", "",
+        "Why it was shelved",
+        "  The Monster diary came first: its moves, how often, and the scores."
+      ].join("\n"), [
+        "想法：Bug 幣商店", "日期：2026-12-18", "狀態：擱置", "",
+        "賺 Bug 幣",
+        "  抓蟲大作戰：每修好 1 隻 bug，得 1 枚",
+        "  第一次看到新動作：5 枚",
+        "  找到彩蛋：10 枚",
+        "  每天第一次來：3 枚", "",
+        "商店（每樣玩具都讓小怪獸多一個動作）",
+        "  小球　　20　滾到工作列上，牠追著踢",
+        "  小毯子　30　打瞌睡時躺在上面",
+        "  帽子　　40　戴在頭上",
+        "  盆栽　　50　牠偶爾去澆水，盆栽會慢慢長大",
+        "  遙控車　80　坐上去在工作列兜一圈", "",
+        "為什麼擱置",
+        "  先做了「小怪獸日記」：收集動作、記錄次數和分數。"
+      ].join("\n")) },
     { file: "wireframe", name: t("Wireframe.png", "線框稿.png"), date: "2026-12-16",
       text: t("Step one: content and layout in grey boxes, before any style. You can still switch to it in Display settings.",
               "第一步：先用灰階線框排好內容和架構，確定了才加上風格。在「顯示設定」還能切換回這個樣子。") },
@@ -50,38 +97,143 @@
   var bin = null;
   function openBin() {
     closeMenu();
+    // the monster is inside: the bin will not open, it just yells again
+    if (binBusy && binIcon && !binIcon.classList.contains("bin-off")) { binYell(); return; }
+    if (binIcon && binIcon.classList.contains("bin-off")) {
+      // the monster says it if it is out; otherwise a plain notice
+      if (window.dispatchEvent(new CustomEvent("robin98-pet-say", { detail: "bin-off", cancelable: true }))) toast(t("The Recycle Bin is out of order for now.", "資源回收筒暫時無法使用。"));
+      return;
+    }
     if (!bin) {
       var items = BIN.map(function (b, i) {
-        return '<li><button type="button" class="bin-item" data-i="' + i + '" aria-pressed="false"><span class="bin-thumb" aria-hidden="true" style="background-image:url(' + IMG + b.file + "-" + L + '.png)"></span><span class="bin-name">' + b.name + "</span></button></li>";
+        return '<li><button type="button" class="bin-item" data-i="' + i + '" aria-pressed="false"><span class="bin-thumb' + (b.txt ? ' bin-txt" aria-hidden="true">' : '" aria-hidden="true" style="background-image:url(' + IMG + b.file + "-" + L + '.png)">') + '</span><span class="bin-name">' + b.name + "</span></button></li>";
       }).join("");
       bin = makeDialog("bin-dlg", "bin-title", "bin", t("Recycle Bin", "資源回收筒"),
         '<div class="bin-body"><ul class="bin-list" aria-label="' + t("Deleted files", "已刪除的檔案") + '">' + items + "</ul>" +
-        '<figure class="bin-view"><img alt="" width="640" height="400" /><figcaption><b class="bin-vn"></b><span class="bin-vd"></span><span class="bin-vt"></span></figcaption></figure></div>' +
+        '<figure class="bin-view"><img alt="" width="640" height="400" /><pre class="bin-doc" tabindex="0" hidden></pre><figcaption><b class="bin-vn"></b><span class="bin-vd"></span><span class="bin-vt"></span></figcaption></figure></div>' +
         '<p class="bin-status" role="status"></p>',
         '<button type="button" class="btn" data-act="empty">' + t("Empty Recycle Bin", "清空資源回收筒") + "</button>" +
         '<button type="button" class="btn primary" data-act="close">' + t("Close", "關閉") + "</button>");
       bin.addEventListener("click", function (e) {
         var it = e.target.closest(".bin-item");
         if (it) show(+it.getAttribute("data-i"));
-        if (e.target.closest("[data-act=empty]"))
+        if (e.target.closest("[data-act=empty]") && (markFound("bin"), true))
           bin.querySelector(".bin-status").textContent = t("Can't empty it: these are keepsakes.", "無法清空：這些是紀念品。");
       });
     }
     function show(i) {
       var b = BIN[i];
       bin.querySelectorAll(".bin-item").forEach(function (x, j) { x.setAttribute("aria-pressed", String(j === i)); });
-      var img = bin.querySelector(".bin-view img");
-      img.src = IMG + b.file + "-" + L + ".png";
-      img.alt = t("Screenshot: ", "截圖：") + b.name.replace(/\.png$/, "");
+      var img = bin.querySelector(".bin-view img"), doc = bin.querySelector(".bin-doc");
+      img.hidden = !!b.txt; doc.hidden = !b.txt;
+      if (b.txt) doc.textContent = b.doc;
+      else { img.src = IMG + b.file + "-" + L + ".png"; img.alt = t("Screenshot: ", "截圖：") + b.name.replace(/\.png$/, ""); }
       bin.querySelector(".bin-vn").textContent = b.name;
       bin.querySelector(".bin-vd").textContent = t("Deleted ", "刪除日期：") + b.date;
       bin.querySelector(".bin-vt").textContent = b.text;
     }
     bin.querySelector(".bin-status").textContent = t(BIN.length + " objects", BIN.length + " 個物件");
-    show(0);
+    show(BIN[0].txt ? 1 : 0);
     bin.showModal();
     bin.querySelector(".bin-item").focus();
   }
+
+  /* ---------- the monster's diary: every move it has made in this browser, and a few records (pet.js keeps the counts) ---------- */
+  var DIARY = [
+    [t("Everyday", "日常"), [
+      ["walk", t("Walk", "散步"), t("It walks once it\u2019s out", "出門就會走")],
+      ["look", t("Look around", "東張西望"), t("Standing still", "站著的時候")],
+      ["sit", t("Daydream", "發呆"), t("Sitting down", "坐下來的時候")],
+      ["sleep", t("Sleep", "睡著"), t("Leave the mouse alone for a while", "一陣子不動滑鼠")],
+      ["stretch", t("Stretch", "伸懶腰"), t("Stay a while; it does this by itself", "逛久一點，牠會自己做")],
+      ["wave", t("Wave", "揮手"), t("Move the pointer near it", "把滑鼠移到牠旁邊")],
+      ["dance", t("Dance", "跳舞"), t("When it\u2019s happy", "牠開心的時候")],
+      ["gaze", t("Stargaze", "看星星"), t("Stay a while; it looks up", "逛久一點，牠會抬頭")],
+      ["star", t("Catch a star", "接流星"), t("Now and then a star falls", "偶爾會有流星掉下來")]]],
+    [t("With you", "陪你玩"), [
+      ["cookie", t("Eat a cookie", "吃餅乾"), t("In its menu", "在牠的選單裡")],
+      ["bug", t("Eat a bug", "吃蟲"), t("In its menu", "在牠的選單裡")],
+      ["joke", t("Tell a joke", "說笑話"), t("In its menu", "在牠的選單裡")],
+      ["pat", t("Head pat", "被摸頭"), t("In its menu", "在牠的選單裡")],
+      ["game", t("Bug Hunt", "抓蟲大作戰"), t("Catch 3 bugs in a row", "連續抓 3 隻蟲")]]],
+    [t("Thrown around", "被丟來丟去"), [
+      ["thrown", t("Flying", "被丟出去"), t("Drag it and let go", "拖著牠再放開")],
+      ["dizzy", t("Dizzy", "頭暈"), t("Throw it into the walls", "丟用力一點，撞到牆")],
+      ["stomp", t("Stomp", "跺腳"), t("Throw it again and again", "一直丟牠")],
+      ["angry", t("Cross", "生氣"), t("Click it again and again", "一直點牠")],
+      ["struggle", t("Struggle", "掙扎"), t("It doesn\u2019t want to be recycled", "牠不想被回收")],
+      ["soot", t("Sooty", "被炸黑"), t("Don\u2019t let it out", "不要放牠出來")]]],
+    [t("Around the site", "網站裡的事"), [
+      ["watch", t("Watch a video", "看影片"), t("Play the References video", "播放推薦區的影片")],
+      ["cover", t("Cover its eyes", "遮眼睛"), t("A folder it shouldn\u2019t see", "一個牠不該看的資料夾")],
+      ["scared", t("Scared", "害怕"), t("Open that folder", "打開那個資料夾")],
+      ["flee", t("Run away", "逃跑"), t("Keep saying yes", "一直按確定")],
+      ["down", t("Knocked out", "倒下"), t("When the site crashes", "網站當機的時候")],
+      ["nod", t("Nod", "點頭"), t("Change your mind in time", "及時打消念頭")],
+      ["party", t("Party", "開派對"), t("A cheat code", "金手指裡的一個彩蛋")]]]
+  ];
+  var DTABS = [t("Collection", "收集"), t("Records", "紀錄")], diaryDlg = null, snaps = {};
+  function diaryData() { try { return JSON.parse(localStorage.getItem("robin98-diary")) || { c: {} }; } catch (e) { return { c: {} }; } }
+  function snap(id) { if (!(id in snaps)) snaps[id] = window.robin98PetSnap ? window.robin98PetSnap(id) : ""; return snaps[id]; }
+  function drawDiary() {
+    if (!diaryDlg) return;
+    var d = diaryData(), c = d.c || {}, all = 0, got = 0, cards = "";
+    DIARY.forEach(function (gr) {
+      cards += '<h3 class="diary-h">' + gr[0] + '</h3><ul class="diary-grid">';
+      gr[1].forEach(function (e) {
+        var n = c[e[0]] || 0; all++; if (n) got++;
+        cards += '<li class="diary-card' + (n ? " seen" : "") + '"><img src="' + snap(e[0]) + '" alt="" width="52" height="44" />' +
+          (n ? '<b class="diary-name">' + e[1] + '</b><span class="diary-n">\u00d7 ' + n.toLocaleString() + "</span>"
+             : '<b class="diary-name"><span aria-hidden="true">？？？</span><span class="sr-only">' + t("Not seen yet", "尚未收集") + '</span></b><span class="diary-hint"><span class="sr-only">' + t("Hint: ", "提示：") + "</span>" + e[2] + "</span>") + "</li>";
+      });
+      cards += "</ul>";
+    });
+    var bar = ""; for (var i = 0; i < all; i++) bar += i < got ? '<i class="on"></i>' : "<i></i>";
+    diaryDlg.querySelector("#diary-p0 .spec-text").innerHTML =
+      '<p class="cheat-prog"><b>' + t("Collected " + got + " / " + all, "已收集 " + got + "／" + all) + '</b><span class="cheat-bar" aria-hidden="true">' + bar + "</span></p>" + cards;
+    var min = Math.floor((d.ms || 0) / 60000), h = Math.floor(min / 60), m = min % 60;
+    var time = !min ? t("Under a minute", "不到 1 分鐘") : t((h ? h + " h " : "") + m + " min", (h ? h + " 小時 " : "") + m + " 分鐘");
+    var rows = [
+      [t("First met", "第一次見面"), d.first || "—"],
+      [t("Time together", "一起逛了"), time],
+      [t("Bug Hunt best", "抓蟲大作戰最高分"), d.best ? t(d.best + " bug" + (d.best === 1 ? "" : "s"), d.best + " 隻 bug") : "—"],
+      [t("Bug Hunt rounds", "抓蟲大作戰玩了"), t((d.games || 0) + "", (d.games || 0) + " 場")],
+      [t("Highest throw", "往上丟最高"), d.high ? d.high.toLocaleString() + " px" : "—"],
+      [t("Most wall hits in one throw", "一次撞牆最多"), t((d.walls || 0) + "", (d.walls || 0) + " 次")],
+      [t("Times in the Recycle Bin", "被關進資源回收筒"), t((d.bins || 0) + "", (d.bins || 0) + " 次")]
+    ].map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
+    diaryDlg.querySelector("#diary-p1 .spec-text").innerHTML = '<dl class="diary-rec">' + rows + "</dl>" +
+      '<p class="diary-note">' + t("Kept in this browser only: clearing your browser data resets it. The monster comes out on screens wider than 760px.",
+                                   "紀錄只存在這個瀏覽器裡，清除瀏覽器資料就會歸零。小怪獸只在寬度超過 760px 的螢幕出來散步。") + "</p>";
+  }
+  function diaryTab(i, focus) {
+    diaryDlg.querySelectorAll("[role=tab]").forEach(function (b, j) { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+    diaryDlg.querySelectorAll("[role=tabpanel]").forEach(function (p, j) { p.hidden = j !== i; });
+    if (focus) diaryDlg.querySelectorAll("[role=tab]")[i].focus();
+  }
+  function openDiary() {
+    closeMenu();
+    if (!diaryDlg) {
+      diaryDlg = makeDialog("spec-dlg diary-dlg", "diary-title", "diary", t("Monster Diary", "小怪獸日記"),
+        '<div class="spec-tabs" role="tablist" aria-label="' + t("Pages", "頁面") + '">' + DTABS.map(function (b, i) {
+          return '<button type="button" role="tab" id="diary-tab' + i + '" aria-controls="diary-p' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + b + "</button>";
+        }).join("") + "</div>" +
+        '<div class="spec-panel" role="tabpanel" id="diary-p0" aria-labelledby="diary-tab0"><div class="spec-text cheat-text diary-text" tabindex="0"></div></div>' +
+        '<div class="spec-panel" role="tabpanel" id="diary-p1" aria-labelledby="diary-tab1" hidden><div class="spec-text cheat-text diary-text" tabindex="0"></div></div>',
+        '<button type="button" class="btn primary" data-act="close">' + t("Close", "關閉") + "</button>");
+      var tabs = diaryDlg.querySelectorAll("[role=tab]");
+      tabs.forEach(function (b, i) {
+        b.addEventListener("click", function () { diaryTab(i); });
+        b.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); diaryTab((i + 1) % tabs.length, true); } });
+      });
+    }
+    drawDiary(); diaryTab(0);
+    diaryDlg.showModal();
+    diaryDlg.querySelector("[role=tab]").focus();
+  }
+  window.addEventListener("robin98-diary", function () { if (diaryDlg && diaryDlg.open) drawDiary(); });
+  window.addEventListener("robin98-open-diary", openDiary);
+  document.querySelectorAll('[data-open="diary"]').forEach(function (b) { b.addEventListener("click", openDiary); });
 
   /* ---------- About Robin 98 ---------- */
   var about = null;
@@ -116,7 +268,7 @@
     if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
     var k = (e.key || "").toLowerCase();
     pos = k === CODE[pos] ? pos + 1 : (k === "arrowup" ? (pos === 2 ? 2 : 1) : 0);
-    if (pos === CODE.length) { pos = 0; party(); }
+    if (pos === CODE.length) { pos = 0; markFound("konami"); party(); }
   });
   function toast(text) {
     var n = document.createElement("div");
@@ -155,6 +307,7 @@
     clock.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); clock.click(); } });
   }
   function openCal() {
+    markFound("clock");
     if (!cal) {
       cal = document.createElement("div");
       cal.className = "window cal"; cal.setAttribute("role", "dialog"); cal.setAttribute("aria-labelledby", "cal-title");
@@ -211,8 +364,9 @@
   document.addEventListener("contextmenu", function (e) {
     if (e.target.closest(".window, .taskbar, .start-menu, .pet, .pet-menu, dialog, .cal, a, button, input, textarea, .desk-icon")) return;
     e.preventDefault();
+    markFound("desk-menu");
     var ic = icons && getComputedStyle(icons).display !== "none";  // fixed-position: offsetParent is always null
-    dm.querySelector("[data-dm=arrange]").disabled = !ic;
+    dm.querySelector("[data-dm=arrange]").disabled = !ic || binBusy;
     dm.hidden = false;
     var w = dm.offsetWidth, h = dm.offsetHeight;
     dm.style.left = Math.max(4, Math.min(innerWidth - w - 4, e.clientX)) + "px";
@@ -253,7 +407,7 @@
   }
 
   /* ---------- shared: a Win98 message box on top of other dialogs ---------- */
-  function msgBox(title, icon, text, labels, ok) {
+  function msgBox(title, icon, text, labels, ok, no, closeIsOk) {   // closeIsOk: the X and Esc count as the first button
     var d = document.createElement("dialog");
     d.className = "window egg-ask app-msg";
     d.setAttribute("role", "alertdialog"); d.setAttribute("aria-labelledby", "app-msg-t"); d.setAttribute("aria-describedby", "app-msg-p");
@@ -262,10 +416,62 @@
       '<div class="egg-buttons">' + labels.map(function (l, i) { return '<button type="button" class="btn' + (i ? "" : " primary") + '" data-a="' + (i ? "no" : "ok") + '">' + l + "</button>"; }).join("") + "</div>";
     d.querySelector("#app-msg-p").textContent = text;
     document.body.appendChild(d);
-    function end(yes) { d.close(); d.remove(); if (yes && ok) ok(); }
-    d.addEventListener("click", function (e) { var b = e.target.closest("[data-a]"); if (b) end(b.getAttribute("data-a") === "ok"); });
-    d.addEventListener("cancel", function (e) { e.preventDefault(); end(false); });
+    function end(yes) { d.close(); d.remove(); if (yes && ok) ok(); else if (!yes && no) no(); }
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      end(b.getAttribute("data-a") === "ok" || (closeIsOk && b.classList.contains("ctl-close")));
+    });
+    d.addEventListener("cancel", function (e) { e.preventDefault(); end(!!closeIsOk); });
     d.showModal(); d.querySelector(".btn.primary").focus();
+  }
+  /* ---------- the monster in the Recycle Bin (pet.js drops it in): it yells, you choose; say no and the bin blows up
+     and is out of order for 15 s ---------- */
+  var binIcon = document.querySelector('.desktop-icons .desk-icon[data-open="bin"]'), binBusy = false;
+  function binYell() {
+    if (!binIcon) return;
+    var r = binIcon.querySelector(".di").getBoundingClientRect(), b = document.createElement("div");
+    b.className = "pet-say bin-yell on"; b.setAttribute("aria-hidden", "true");
+    b.textContent = t("Let me out!", "放我出去！");
+    b.style.left = Math.round(r.right + 6) + "px"; b.style.top = Math.round(r.top - 6) + "px";
+    document.body.appendChild(b); setTimeout(function () { b.remove(); }, 1300);
+  }
+  window.addEventListener("robin98-pet-binned", function () {
+    if (!binIcon) return;
+    binBusy = true; binIcon.classList.add("rattle");
+    binYell(); var again = setTimeout(binYell, 1400);
+    setTimeout(function () {
+      msgBox(t("Recycle Bin", "資源回收筒"), "warn", t("There\u2019s a monster in the Recycle Bin. Restore it?", "資源回收筒裡有一隻小怪獸。要把牠還原嗎？"),
+        [t("Restore", "還原"), t("No", "不要")],
+        function () { clearTimeout(again); binIcon.classList.remove("rattle"); binBusy = false; petDo("unbin"); },
+        function () { clearTimeout(again); binBoom(); }, true);
+    }, 1700);
+  });
+  function binBoom() {
+    binIcon.classList.add("rattle-hard");
+    setTimeout(function () {
+      binIcon.classList.remove("rattle", "rattle-hard");
+      var r = binIcon.querySelector(".di").getBoundingClientRect();
+      if (!reduce) {
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2, boom = document.createElement("div"), html = '<i class="flash"></i><i class="lid"></i>';
+        var C = ["#ffffff", "#ffd23f", "#ff8a2a", "#e0503a", "#5a5a5a"];
+        for (var i = 0; i < 26; i++) {
+          var a = Math.PI * 2 * i / 26 + Math.random() * .3, d = 40 + Math.random() * 70;
+          html += '<i style="--c:' + C[i % C.length] + ";--dx:" + Math.round(Math.cos(a) * d) + "px;--dy:" + Math.round(Math.sin(a) * d) + "px;--r:" + Math.round(Math.random() * 360) + 'deg"></i>';
+        }
+        for (var j = 0; j < 4; j++) html += '<i class="smoke" style="--dx:' + Math.round(-24 + j * 16) + "px;animation-delay:" + (150 + j * 90) + 'ms"></i>';
+        boom.className = "boom"; boom.setAttribute("aria-hidden", "true"); boom.innerHTML = html;
+        boom.style.left = Math.round(cx) + "px"; boom.style.top = Math.round(cy) + "px";
+        document.body.appendChild(boom); setTimeout(function () { boom.remove(); }, 1800);
+        var di = document.querySelector(".desktop-icons"); di.classList.add("shake"); setTimeout(function () { di.classList.remove("shake"); }, 320);
+      }
+      binIcon.classList.add("bin-off"); binIcon.setAttribute("aria-disabled", "true");
+      petDo("boom");
+      setTimeout(function () {
+        binIcon.classList.remove("bin-off"); binIcon.removeAttribute("aria-disabled");
+        binIcon.classList.add("bin-back"); setTimeout(function () { binIcon.classList.remove("bin-back"); }, 700);
+        binBusy = false;
+      }, 15000);
+    }, 600);
   }
   function petDo(what) { window.dispatchEvent(new CustomEvent("robin98-pet-do", { detail: what })); }
   function text(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
@@ -333,6 +539,7 @@
     else if (p.kind === "core") msgBox(t("End Task", "結束工作"), "info", t(p.name + " is one of Robin\u2019s core processes and can\u2019t be ended.", "「" + p.name + "」是晨瑋的核心程序，無法結束。"), [t("OK", "確定")]);
     else msgBox(t("End Task", "結束工作"), "warn", t("Ending " + p.name + " may stop Robin from responding. End it anyway?", "結束「" + p.name + "」可能讓晨瑋停止回應。確定要結束嗎？"),
       [t("End Task", "結束工作"), t("Cancel", "取消")], function () {
+        markFound("coffee");
         tm.procs.splice(tm.sel, 1); tm.sel = 0;
         tm.procs.forEach(function (q) { if (q.kind !== "coffee") q.hung = true; });
         tm.classList.add("hung"); drawTm(); tick();
@@ -372,7 +579,9 @@
       banner();
     }
     cmd.showModal();
-    cmd.querySelector("input").focus();
+    // touch screens: no keyboard until the black area is tapped (iOS would also zoom in on the field)
+    if (window.matchMedia("(pointer: fine)").matches) cmd.querySelector("input").focus();
+    else { var x = cmd.querySelector("[data-act=close]"); if (x) x.focus({ preventScroll: true }); }
   }
   function print(s, html) {
     var p = document.createElement("p");
@@ -383,7 +592,7 @@
   var HELP = [
     ["help", t("This list", "這份清單")], ["whoami", t("Who Robin is", "晨瑋是誰")], ["skills", t("Skills", "技能")],
     ["projects", t("Case studies", "精選案例")], ["open 1-6", t("Open a case study", "打開一個案例")], ["bots", t("The AI bots", "AI 機器人")],
-    ["contact", t("Where to say hi", "聯絡方式")], ["coffee", t("Make a coffee", "泡杯咖啡")], ["date", t("Today", "今天日期")],
+    ["contact", t("Where to say hi", "聯絡方式")], ["coffee", t("Make a coffee", "泡杯咖啡")], ["cheat", t("Cheat codes, with answers", "金手指與答案")], ["date", t("Today", "今天日期")],
     ["ver", t("Version", "版本")], ["cls", t("Clear the screen", "清除畫面")], ["exit", t("Close", "關閉")]
   ];
   function run(line) {
@@ -403,7 +612,16 @@
       if (li) print('LinkedIn: <a href="' + li.getAttribute("href") + '">' + li.getAttribute("href").replace(/^https:\/\/(www\.)?/, "") + "</a>", true);
       if (cv) print(t("R\u00e9sum\u00e9: ", "履歷：") + '<a href="' + cv.getAttribute("href") + '">' + t("R\u00e9sum\u00e9 (PDF)", "履歷（PDF）") + "</a>", true);
     }
-    else if (c === "coffee") { print(t("Brewing... done. The monster is bringing it over.", "沖泡中…… 完成。小怪獸幫你端過去了。")); petDo("happy"); }
+    else if (c === "cheat") {
+      markFound("cheat");
+      var nf = CHEATS.filter(function (q) { return found[q[0]]; }).length;
+      print(t("Cheat codes: found " + nf + " of " + CHEATS.length, "金手指：已發現 " + nf + "／" + CHEATS.length));
+      CHEATS.forEach(function (q, i) { print(""); print((found[q[0]] ? "[x] " : "[ ] ") + (i + 1) + ". " + q[1]); print("    " + q[2]); });
+      print(""); print(t("Also in Spec.txt, on the Cheat codes tab.", "也可以在「規格書.txt」的「金手指」分頁看。"));
+      var out = cmd.querySelector(".cmd-out"), ps = out.querySelectorAll("p"), head = ps[ps.length - 3 - CHEATS.length * 3];
+      setTimeout(function () { if (head) out.scrollTop += head.getBoundingClientRect().top - out.getBoundingClientRect().top; }, 0);   // long list: start reading at its top
+    }
+    else if (c === "coffee") { markFound("cmd-coffee"); print(t("Brewing... done. The monster is bringing it over.", "沖泡中…… 完成。小怪獸幫你端過去了。")); petDo("happy"); }
     else if (c === "date" || c === "time") print(new Date().toLocaleString(ZH ? "zh-TW" : "en-US", { dateStyle: "full", timeStyle: "short" }));
     else if (c === "ver") print("Robin 98 [" + t("Version", "版本") + " 1.0]");
     else if (c === "cls") { cmd.querySelector(".cmd-out").innerHTML = ""; }
@@ -448,7 +666,11 @@
     "   2026-12-16　Win98 風格第一輪：視窗、工作列、開始選單",
     "   2026-12-17　Welcome 小怪獸、桌面寵物",
     "   2026-12-18　彩蛋：資源回收筒、工作管理員、命令提示字元",
-    "   2026-12-18　視窗可從四邊四角縮放，下方視窗不會跟著移動"
+    "   2026-12-18　視窗可從四邊四角縮放，下方視窗不會跟著移動",
+    "   2026-12-18　規格書加上「金手指」分頁：彩蛋提示、答案與發現進度",
+    "   2026-12-18　彩蛋：把小怪獸丟進資源回收筒，放不放牠出來由你決定",
+    "   2026-12-18　小怪獸日記：收集牠的動作、次數和紀錄",
+    "   2026-12-18　桌面圖示改成寬度超過 760px 就顯示，和小怪獸一致"
   ] : [
     "Robin 98 spec  v1.0",
     "========================================",
@@ -486,28 +708,105 @@
     "   2026-12-16  First Win98 round: windows, taskbar, Start menu",
     "   2026-12-17  Welcome monster, desktop pet",
     "   2026-12-18  Easter eggs: Recycle Bin, Task Manager, Command Prompt",
-    "   2026-12-18  Resize windows from any edge or corner; the windows below stay put"
+    "   2026-12-18  Resize windows from any edge or corner; the windows below stay put",
+    "   2026-12-18  A Cheat codes tab in this file: hints, answers and progress",
+    "   2026-12-18  Easter egg: drop the monster in the Recycle Bin, then decide whether to let it out",
+    "   2026-12-18  Monster diary: its moves, how often, and a few records",
+    "   2026-12-18  Desktop icons now show above 760px wide, the same as the monster"
   ];
-  var spec = null;
-  function openSpec() {
+  /* cheat codes: a hint first, the answer on request; a box is ticked once this visitor has done it */
+  var CHEATS = [
+    ["pet-out", t("The monster wants to go out too", "小怪獸也想出門"),
+      t("Scroll down: the Welcome monster jumps onto the taskbar for a walk. Back at the top, it goes home. (Wide screens)", "往下捲，Welcome 的小怪獸會跳到工作列上散步；回到頁面頂端牠就回家。（寬螢幕）")],
+    ["pet-menu", t("It has a menu", "牠有選單"),
+      t("Right-click the monster (long-press on touch screens): feed a cookie, catch a bug, hear a joke, pat its head, send it home.", "在小怪獸身上按右鍵（觸控螢幕長按）：餵餅乾、抓蟲、說笑話、摸摸頭、回家。")],
+    ["pet-throw", t("You can throw it", "可以把牠丟出去"),
+      t("Drag the monster and let go mid-swing. A gentle throw makes it happy; a hard throw, or too many, makes it cross.", "把小怪獸拖起來甩出去。輕輕丟牠會開心，用力丟或一直丟，牠會生氣。")],
+    ["bug-game", t("It loves bugs", "牠很愛吃蟲"),
+      t("Catch a bug for it 3 times in a row to unlock Bug Hunt: 30 seconds of clicking bugs. At 10, 20 and 30 it gets rounder.", "連續抓 3 隻蟲給牠，解鎖「抓蟲大作戰」：30 秒內點蟲，吃到 10、20、30 隻會越來越胖。")],
+    ["nsfw", t("Don\u2019t open NSFW", "不要點 NSFW"),
+      t("Open the NSFW folder and keep clicking the warnings. See what happens.", "點 NSFW 資料夾，再一直點跳出來的警告視窗，看看會發生什麼事。")],
+    ["konami", t("A classic code", "經典祕技"),
+      t("Type \u2191 \u2191 \u2193 \u2193 \u2190 \u2190 \u2192 \u2192 A B on the keyboard for a party.", "用鍵盤輸入 ↑ ↑ ↓ ↓ ← ← → → A B，開派對。")],
+    ["clock", t("The clock does more than tell time", "時鐘不只會報時"),
+      t("Click the clock at the bottom right for a calendar. Today has the monster on it.", "點工作列右下角的時鐘，會打開日曆，今天那一格是小怪獸。")],
+    ["desk-menu", t("The desktop has a right-click menu", "桌面也能按右鍵"),
+      t("Right-click an empty part of the desktop: Arrange icons, Refresh, Properties.", "在桌面空白處按右鍵：排列圖示、重新整理、內容。")],
+    ["bin", t("Something is in the Recycle Bin", "資源回收筒裡有東西"),
+      t("Open the Recycle Bin for screenshots of earlier versions of this site, then try to empty it.", "打開資源回收筒，看這個網站的舊版截圖，再試著清空它。")],
+    ["coffee", t("Task Manager", "工作管理員"),
+      t("Open Task Manager, select Coffee.exe and press End Task.", "打開工作管理員，選「咖啡.exe」按「結束工作」。")],
+    ["cmd-coffee", t("The Command Prompt makes coffee", "命令提示字元會泡咖啡"),
+      t("Open the Command Prompt and type coffee. Type help for every command.", "打開命令提示字元，輸入 coffee。輸入 help 可以看全部指令。")],
+    ["cheat", t("The Command Prompt knows the cheats", "命令提示字元知道金手指"),
+      t("Type cheat in the Command Prompt: every cheat code, with the answers.", "在命令提示字元輸入 cheat，列出全部金手指和答案。")],
+    ["wire", t("How this site started", "這個網站最早的樣子"),
+      t("Start menu \u2192 Display settings, choose Wireframe.", "開始選單 → 顯示設定，選「線框稿」。")],
+    ["console", t("For engineers", "給工程師"),
+      t("Open your browser\u2019s developer tools, read the console and do what it says.", "打開瀏覽器的開發者工具，看主控台，照著做。")],
+    ["pet-bin", t("The monster doesn\u2019t want to be recycled", "小怪獸不想被回收"),
+      t("Drag the monster onto the Recycle Bin and let go. Whether it comes back out is up to you. (Wide screens)", "把小怪獸拖到資源回收筒丟進去，要不要放牠出來，由你決定。（寬螢幕）")]
+  ];
+  var spec = null, cheatOpen = {};
+  function drawCheats() {
+    var n = CHEATS.filter(function (c) { return found[c[0]]; }).length;
+    spec.querySelector(".cheat-prog").innerHTML = "<b>" + t("Found " + n + " of " + CHEATS.length, "已發現 " + n + "／" + CHEATS.length) + "</b>" +
+      '<span class="cheat-bar" aria-hidden="true">' + CHEATS.map(function (c, i) { return "<i" + (i < n ? ' class="on"' : "") + "></i>"; }).join("") + "</span>";
+    spec.querySelector(".cheat-list").innerHTML = CHEATS.map(function (c, i) {
+      var f = !!found[c[0]], o = !!cheatOpen[i];
+      return '<li class="cheat' + (f ? " found" : "") + '"><span class="cheat-box" aria-hidden="true"></span><div>' +
+        '<p class="cheat-hint"><span class="sr-only">' + (f ? t("Found: ", "已發現：") : t("Not found yet: ", "尚未發現：")) + "</span>" + c[1] + "</p>" +
+        '<button type="button" class="cheat-btn" data-i="' + i + '" aria-expanded="' + o + '" aria-controls="cheat-a' + i + '">' + (o ? t("Hide answer", "隱藏答案") : t("Show answer", "顯示答案")) + "</button>" +
+        '<p class="cheat-ans" id="cheat-a' + i + '"' + (o ? "" : " hidden") + ">" + c[2] + "</p></div></li>";
+    }).join("");
+  }
+  var TABS = [[t("Spec", "規格書"), t("Spec.txt - Notepad", "規格書.txt - 記事本")], [t("Cheat codes", "金手指"), t("Cheats.txt - Notepad", "金手指.txt - 記事本")]];
+  function specTab(i, focus) {
+    spec.querySelectorAll("[role=tab]").forEach(function (b, j) { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+    spec.querySelectorAll("[role=tabpanel]").forEach(function (p, j) { p.hidden = j !== i; });
+    var h = spec.querySelector("#spec-title"); h.lastChild.nodeValue = TABS[i][1];
+    if (i === 1) drawCheats();
+    if (focus) spec.querySelectorAll("[role=tab]")[i].focus();
+  }
+  function openSpec(tab) {
     closeMenu();
     if (!spec) {
-      spec = makeDialog("spec-dlg", "spec-title", "spec spec-lines spec-pen", t("Spec.txt - Notepad", "規格書.txt - 記事本"),
-        '<pre class="spec-text" tabindex="0"></pre>', '<button type="button" class="btn primary" data-act="close">' + t("Close", "關閉") + "</button>");
-      spec.querySelector(".spec-text").textContent = SPEC.join("\n");
+      spec = makeDialog("spec-dlg", "spec-title", "spec spec-lines spec-pen", TABS[0][1],
+        '<div class="spec-tabs" role="tablist" aria-label="' + t("Files", "檔案") + '">' + TABS.map(function (b, i) {
+          return '<button type="button" role="tab" id="spec-tab' + i + '" aria-controls="spec-p' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + b[0] + "</button>";
+        }).join("") + "</div>" +
+        '<div class="spec-panel" role="tabpanel" id="spec-p0" aria-labelledby="spec-tab0"><pre class="spec-text" tabindex="0"></pre></div>' +
+        '<div class="spec-panel" role="tabpanel" id="spec-p1" aria-labelledby="spec-tab1" hidden><div class="spec-text cheat-text" tabindex="0"><p class="cheat-prog"></p><ol class="cheat-list"></ol></div></div>',
+        '<button type="button" class="btn primary" data-act="close">' + t("Close", "關閉") + "</button>");
+      spec.querySelector("pre.spec-text").textContent = SPEC.join("\n");
+      var tabs = spec.querySelectorAll("[role=tab]");
+      tabs.forEach(function (b, i) {
+        b.addEventListener("click", function () { specTab(i); });
+        b.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); specTab((i + 1) % tabs.length, true); }
+        });
+      });
+      spec.querySelector(".cheat-list").addEventListener("click", function (e) {
+        var b = e.target.closest(".cheat-btn"); if (!b) return;
+        var i = +b.getAttribute("data-i"); cheatOpen[i] = !cheatOpen[i];
+        drawCheats(); spec.querySelector('.cheat-btn[data-i="' + i + '"]').focus();
+      });
     }
+    var i = tab === 1 ? 1 : 0;
+    specTab(i);
     spec.showModal();
-    spec.querySelector(".spec-text").focus();
+    spec.querySelectorAll("[role=tab]")[i].focus();
   }
   document.querySelectorAll('[data-open="tm"]').forEach(function (b) { b.addEventListener("click", openTm); });
   document.querySelectorAll('[data-open="cmd"]').forEach(function (b) { b.addEventListener("click", openCmd); });
-  document.querySelectorAll('[data-open="spec"]').forEach(function (b) { b.addEventListener("click", openSpec); });
+  document.querySelectorAll('[data-open="spec"]').forEach(function (b) { b.addEventListener("click", function () { openSpec(0); }); });
 
   /* ---------- for whoever opens the developer tools ---------- */
+  window.robin = function () { markFound("console"); petDo("happy"); return t("The monster says hi back. (Cheat codes: 1 more found)", "小怪獸也跟你打招呼了。（金手指：又發現一個）"); };
   try {
     console.log("%c ", "font-size:1px;padding:33px 39px;background:url(\"" + monsterSvg() + "\") center/78px 66px no-repeat");
     console.log("%c" + t("Hi, engineer! Thanks for looking under the hood.", "嗨，工程師！謝謝你看到這裡。") + "\n%c" +
-      t("No framework here: plain HTML, CSS and JavaScript. The pixel art is drawn in code.", "這裡沒有框架，只有 HTML、CSS 和 JavaScript；像素圖都是用程式畫的。"),
+      t("No framework here: plain HTML, CSS and JavaScript. The pixel art is drawn in code.\nType robin() and press Enter.", "這裡沒有框架，只有 HTML、CSS 和 JavaScript；像素圖都是用程式畫的。\n輸入 robin() 再按 Enter。"),
       "color:#d77757;font:bold 14px monospace", "color:inherit;font:12px monospace");
   } catch (e) {}
 })();

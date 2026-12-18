@@ -359,7 +359,7 @@
       var pet = dlg.querySelector("input[name=pet]").checked;
       try { localStorage.setItem("robin98-pet", pet ? "on" : "off"); } catch (e) {}
       window.dispatchEvent(new Event("robin98-pet"));
-      if (chosen() === "wire") location.href = WIREFRAME;
+      if (chosen() === "wire") { window.dispatchEvent(new CustomEvent("robin98-found", { detail: "wire" })); location.href = WIREFRAME; }
     }
     dlg.addEventListener("click", function (e) {
       var b = e.target.closest("[data-act]");
@@ -448,6 +448,7 @@
   function nsfw() {
     if (egging) return;
     egging = true;
+    window.dispatchEvent(new CustomEvent("robin98-found", { detail: "nsfw" }));
     hideTip();
     if (reduce) { crash(null); return; }                     // no flood of moving windows
     var layer = document.createElement("div");

@@ -183,7 +183,8 @@ h1,h4,.stat b,.kpi b{font-weight:400;-webkit-font-smoothing:none}
 
 /* ---------- desktop icons (wide screens only) ---------- */
 .desktop-icons{display:none}
-@media (min-width:1360px){
+/* desktop icons whenever the pet can come out (761px and up, at least 500px tall: not phones turned sideways); below 1360px the page moves right to make room */
+@media (min-width:761px) and (min-height:500px){
   .desktop-icons{position:fixed;top:1rem;left:.75rem;z-index:5;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:.3rem 0;max-height:calc(100vh - var(--taskbar-h) - 1rem);width:96px}
   .desk-icon{display:flex;flex-direction:column;align-items:center;gap:.2rem;color:var(--hilight);text-decoration:none;text-align:center;font:var(--size-ui)/1.25 var(--font-ui)}
   .desk-icon .mi{width:40px;height:40px}
@@ -191,6 +192,23 @@ h1,h4,.stat b,.kpi b{font-weight:400;-webkit-font-smoothing:none}
   .desk-icon:hover .desk-label,.desk-icon:focus-visible .desk-label{background:var(--select);text-shadow:none;outline:1px dotted var(--hilight)}
   .desk-icon:focus-visible{outline:none}
   .desk-icon:focus-visible .di{filter:sepia(1) hue-rotate(190deg) saturate(4) brightness(.8)}
+}
+@media (min-width:761px) and (min-height:500px) and (max-width:1359px){
+  body{padding-left:calc(96px + 1.5rem)}
+}
+@media (min-width:761px) and (min-height:500px) and (max-width:1023px){
+  body{padding-left:calc(72px + 1rem)}
+  .desktop-icons{width:72px;left:.4rem}
+  .desk-icon{font-size:12px}
+  .desk-label{padding:1px 2px;overflow-wrap:anywhere}
+}
+/* short screens: one column always; tighter first, then half-size icons (24px, still whole pixels) */
+@media (min-width:761px) and (min-height:500px) and (max-height:799px){
+  .desktop-icons{top:.5rem;gap:0}
+  .desk-icon{gap:0;line-height:1.15}
+}
+@media (min-width:761px) and (min-height:500px) and (max-height:679px){
+  .desktop-icons .di{zoom:.5}
 }
 
 /* ---------- selected work as Explorer: address bar per group, status bar ---------- */
@@ -1351,3 +1369,88 @@ dialog.spec-dlg{max-width:min(620px,calc(100vw - 1rem))}
   #contact .icon-links>li{display:flex}
   #contact .icon-links>li>a{flex:1;min-width:0;justify-content:center}
 }
+
+/* phones: the three Welcome numbers always on one row (labels wrap inside their own column) */
+@media (max-width:759px){
+  .tbox-l .term-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+  .tbox-l .term-stats .ts{min-width:0}
+  .term-stats .ts-l{text-wrap:balance;line-height:1.3}
+  dialog.cmd-dlg{max-width:calc(100vw - 1rem)}
+  .cmd-body{height:min(260px,40vh);height:min(260px,40dvh)}
+}
+/* touch screens: 16px text in the Command Prompt, so iOS Safari does not zoom in on the field */
+@media (pointer:coarse){.cmd-body{font-size:16px}}
+
+/* spec icon: a gold star flashes when the pencil finishes, a hint that the file holds a second tab */
+.desk-icon:hover .di-spec .spec-star,.desk-icon.act .di-spec .spec-star,.desk-icon:focus-visible .di-spec .spec-star{animation:di-star 2s steps(1) infinite}
+@keyframes di-star{0%,82%{opacity:0;transform:none}84%{opacity:1;transform:scale(1.35)}92%{opacity:1;transform:none}100%{opacity:0}}
+
+/* Spec window: two tabs (Spec, Cheat codes); both panels are the same size, so switching never moves the window */
+.spec-tabs{margin:8px 6px 0}
+.spec-dlg [role=tabpanel]{margin:0 6px;padding:6px}
+.spec-dlg .spec-text{margin:0;height:min(420px,60vh);max-height:none;overflow:auto}
+.cheat-text{white-space:normal;font-family:var(--font-ui);font-size:14px}
+.cheat-prog{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:0 0 .6rem}
+.cheat-bar{display:flex;gap:2px;padding:2px;box-shadow:var(--bevel-field);background:#fff}
+.cheat-bar i{width:10px;height:12px}
+.cheat-bar i.on{background:#000080}
+.cheat-list{list-style:none;margin:0;padding:0}
+.cheat{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-top:1px solid #dcdcdc}
+.cheat-box{flex:none;width:13px;height:13px;margin-top:3px;background:#fff;box-shadow:var(--bevel-field)}
+.cheat.found .cheat-box{background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 13 13%27 shape-rendering=%27crispEdges%27%3E%3Cpath d=%27M3 5h1v1h1v1h1V6h1V5h1V4h1V3h1v3H9v1H8v1H7v1H6v1H5V9H4V8H3z%27 fill=%27%23000%27/%3E%3C/svg%3E") center/13px no-repeat}
+.cheat-hint{margin:0;font-weight:700}
+.cheat:not(.found) .cheat-hint{font-weight:400}
+.cheat-btn{margin:.2rem 0 0;padding:0;border:0;background:none;color:#0000ee;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
+.cheat-btn:focus-visible{outline:1px dotted #000}
+.cheat-ans{margin:.3rem 0 0;color:#000}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.cheat-text{position:relative}   /* keeps the screen-reader-only labels inside the scrolling list (they made the dialog itself scroll) */
+
+/* monster in the Recycle Bin (pet.js + extras.js) */
+.pet.binned{visibility:hidden}
+.pet.struggle canvas{animation:pet-struggle .12s steps(1) infinite}
+@keyframes pet-struggle{0%{transform:translateX(-2px) rotate(-7deg)}50%{transform:translateX(2px) rotate(7deg)}}
+.desk-icon.rattle .di-bin .bin{animation:bin-rattle .2s steps(1) infinite}
+.desk-icon.rattle-hard .di-bin .bin{animation:bin-rattle .08s steps(1) infinite}
+@keyframes bin-rattle{0%{transform:translateX(-2px) rotate(-6deg)}50%{transform:translateX(2px) rotate(6deg)}}
+.desk-icon.rattle .di-bin .bin-paper,.desk-icon.rattle-hard .di-bin .bin-paper{animation:none}
+.bin-yell{font-weight:700}
+.desk-icon.bin-off{cursor:not-allowed}
+.desk-icon.bin-off .di-bin>i{opacity:.55}
+.desk-icon.bin-off .di-bin::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'><rect x='11' y='1' width='1' height='1' fill='%23fff'/><rect x='12' y='1' width='1' height='1' fill='%23fff'/><rect x='7' y='2' width='1' height='1' fill='%23fff'/><rect x='8' y='2' width='1' height='1' fill='%23fff'/><rect x='9' y='2' width='1' height='1' fill='%23fff'/><rect x='10' y='2' width='1' height='1' fill='%23fff'/><rect x='11' y='2' width='1' height='1' fill='%23e01010'/><rect x='12' y='2' width='1' height='1' fill='%23e01010'/><rect x='13' y='2' width='1' height='1' fill='%23fff'/><rect x='14' y='2' width='1' height='1' fill='%23fff'/><rect x='15' y='2' width='1' height='1' fill='%23fff'/><rect x='16' y='2' width='1' height='1' fill='%23fff'/><rect x='6' y='3' width='1' height='1' fill='%23fff'/><rect x='7' y='3' width='1' height='1' fill='%23fff'/><rect x='8' y='3' width='1' height='1' fill='%23e01010'/><rect x='9' y='3' width='1' height='1' fill='%23e01010'/><rect x='10' y='3' width='1' height='1' fill='%23e01010'/><rect x='11' y='3' width='1' height='1' fill='%23e01010'/><rect x='12' y='3' width='1' height='1' fill='%23e01010'/><rect x='13' y='3' width='1' height='1' fill='%23e01010'/><rect x='14' y='3' width='1' height='1' fill='%23e01010'/><rect x='15' y='3' width='1' height='1' fill='%23e01010'/><rect x='16' y='3' width='1' height='1' fill='%23fff'/><rect x='17' y='3' width='1' height='1' fill='%23fff'/><rect x='5' y='4' width='1' height='1' fill='%23fff'/><rect x='6' y='4' width='1' height='1' fill='%23e01010'/><rect x='7' y='4' width='1' height='1' fill='%23e01010'/><rect x='8' y='4' width='1' height='1' fill='%23e01010'/><rect x='9' y='4' width='1' height='1' fill='%23e01010'/><rect x='10' y='4' width='1' height='1' fill='%23e01010'/><rect x='11' y='4' width='1' height='1' fill='%23e01010'/><rect x='12' y='4' width='1' height='1' fill='%23e01010'/><rect x='13' y='4' width='1' height='1' fill='%23e01010'/><rect x='14' y='4' width='1' height='1' fill='%23e01010'/><rect x='15' y='4' width='1' height='1' fill='%23e01010'/><rect x='16' y='4' width='1' height='1' fill='%23e01010'/><rect x='17' y='4' width='1' height='1' fill='%23e01010'/><rect x='18' y='4' width='1' height='1' fill='%23fff'/><rect x='4' y='5' width='1' height='1' fill='%23fff'/><rect x='5' y='5' width='1' height='1' fill='%23e01010'/><rect x='6' y='5' width='1' height='1' fill='%23e01010'/><rect x='7' y='5' width='1' height='1' fill='%23e01010'/><rect x='8' y='5' width='1' height='1' fill='%23e01010'/><rect x='9' y='5' width='1' height='1' fill='%23fff'/><rect x='10' y='5' width='1' height='1' fill='%23fff'/><rect x='11' y='5' width='1' height='1' fill='%23fff'/><rect x='12' y='5' width='1' height='1' fill='%23fff'/><rect x='13' y='5' width='1' height='1' fill='%23fff'/><rect x='14' y='5' width='1' height='1' fill='%23fff'/><rect x='15' y='5' width='1' height='1' fill='%23e01010'/><rect x='16' y='5' width='1' height='1' fill='%23e01010'/><rect x='17' y='5' width='1' height='1' fill='%23e01010'/><rect x='18' y='5' width='1' height='1' fill='%23e01010'/><rect x='19' y='5' width='1' height='1' fill='%23fff'/><rect x='3' y='6' width='1' height='1' fill='%23fff'/><rect x='4' y='6' width='1' height='1' fill='%23e01010'/><rect x='5' y='6' width='1' height='1' fill='%23e01010'/><rect x='6' y='6' width='1' height='1' fill='%23e01010'/><rect x='7' y='6' width='1' height='1' fill='%23e01010'/><rect x='8' y='6' width='1' height='1' fill='%23fff'/><rect x='15' y='6' width='1' height='1' fill='%23fff'/><rect x='16' y='6' width='1' height='1' fill='%23fff'/><rect x='17' y='6' width='1' height='1' fill='%23e01010'/><rect x='18' y='6' width='1' height='1' fill='%23e01010'/><rect x='19' y='6' width='1' height='1' fill='%23e01010'/><rect x='20' y='6' width='1' height='1' fill='%23fff'/><rect x='2' y='7' width='1' height='1' fill='%23fff'/><rect x='3' y='7' width='1' height='1' fill='%23fff'/><rect x='4' y='7' width='1' height='1' fill='%23e01010'/><rect x='5' y='7' width='1' height='1' fill='%23e01010'/><rect x='6' y='7' width='1' height='1' fill='%23e01010'/><rect x='7' y='7' width='1' height='1' fill='%23e01010'/><rect x='8' y='7' width='1' height='1' fill='%23e01010'/><rect x='17' y='7' width='1' height='1' fill='%23fff'/><rect x='18' y='7' width='1' height='1' fill='%23e01010'/><rect x='19' y='7' width='1' height='1' fill='%23e01010'/><rect x='20' y='7' width='1' height='1' fill='%23fff'/><rect x='21' y='7' width='1' height='1' fill='%23fff'/><rect x='2' y='8' width='1' height='1' fill='%23fff'/><rect x='3' y='8' width='1' height='1' fill='%23e01010'/><rect x='4' y='8' width='1' height='1' fill='%23e01010'/><rect x='5' y='8' width='1' height='1' fill='%23e01010'/><rect x='6' y='8' width='1' height='1' fill='%23fff'/><rect x='7' y='8' width='1' height='1' fill='%23e01010'/><rect x='8' y='8' width='1' height='1' fill='%23e01010'/><rect x='9' y='8' width='1' height='1' fill='%23e01010'/><rect x='17' y='8' width='1' height='1' fill='%23fff'/><rect x='18' y='8' width='1' height='1' fill='%23e01010'/><rect x='19' y='8' width='1' height='1' fill='%23e01010'/><rect x='20' y='8' width='1' height='1' fill='%23e01010'/><rect x='21' y='8' width='1' height='1' fill='%23fff'/><rect x='2' y='9' width='1' height='1' fill='%23fff'/><rect x='3' y='9' width='1' height='1' fill='%23e01010'/><rect x='4' y='9' width='1' height='1' fill='%23e01010'/><rect x='5' y='9' width='1' height='1' fill='%23fff'/><rect x='8' y='9' width='1' height='1' fill='%23e01010'/><rect x='9' y='9' width='1' height='1' fill='%23e01010'/><rect x='10' y='9' width='1' height='1' fill='%23e01010'/><rect x='18' y='9' width='1' height='1' fill='%23fff'/><rect x='19' y='9' width='1' height='1' fill='%23e01010'/><rect x='20' y='9' width='1' height='1' fill='%23e01010'/><rect x='21' y='9' width='1' height='1' fill='%23fff'/><rect x='2' y='10' width='1' height='1' fill='%23fff'/><rect x='3' y='10' width='1' height='1' fill='%23e01010'/><rect x='4' y='10' width='1' height='1' fill='%23e01010'/><rect x='5' y='10' width='1' height='1' fill='%23fff'/><rect x='9' y='10' width='1' height='1' fill='%23e01010'/><rect x='10' y='10' width='1' height='1' fill='%23e01010'/><rect x='11' y='10' width='1' height='1' fill='%23e01010'/><rect x='18' y='10' width='1' height='1' fill='%23fff'/><rect x='19' y='10' width='1' height='1' fill='%23e01010'/><rect x='20' y='10' width='1' height='1' fill='%23e01010'/><rect x='21' y='10' width='1' height='1' fill='%23fff'/><rect x='1' y='11' width='1' height='1' fill='%23fff'/><rect x='2' y='11' width='1' height='1' fill='%23e01010'/><rect x='3' y='11' width='1' height='1' fill='%23e01010'/><rect x='4' y='11' width='1' height='1' fill='%23e01010'/><rect x='5' y='11' width='1' height='1' fill='%23fff'/><rect x='10' y='11' width='1' height='1' fill='%23e01010'/><rect x='11' y='11' width='1' height='1' fill='%23e01010'/><rect x='12' y='11' width='1' height='1' fill='%23e01010'/><rect x='18' y='11' width='1' height='1' fill='%23fff'/><rect x='19' y='11' width='1' height='1' fill='%23e01010'/><rect x='20' y='11' width='1' height='1' fill='%23e01010'/><rect x='21' y='11' width='1' height='1' fill='%23e01010'/><rect x='22' y='11' width='1' height='1' fill='%23fff'/><rect x='1' y='12' width='1' height='1' fill='%23fff'/><rect x='2' y='12' width='1' height='1' fill='%23e01010'/><rect x='3' y='12' width='1' height='1' fill='%23e01010'/><rect x='4' y='12' width='1' height='1' fill='%23e01010'/><rect x='5' y='12' width='1' height='1' fill='%23fff'/><rect x='11' y='12' width='1' height='1' fill='%23e01010'/><rect x='12' y='12' width='1' height='1' fill='%23e01010'/><rect x='13' y='12' width='1' height='1' fill='%23e01010'/><rect x='18' y='12' width='1' height='1' fill='%23fff'/><rect x='19' y='12' width='1' height='1' fill='%23e01010'/><rect x='20' y='12' width='1' height='1' fill='%23e01010'/><rect x='21' y='12' width='1' height='1' fill='%23e01010'/><rect x='22' y='12' width='1' height='1' fill='%23fff'/><rect x='2' y='13' width='1' height='1' fill='%23fff'/><rect x='3' y='13' width='1' height='1' fill='%23e01010'/><rect x='4' y='13' width='1' height='1' fill='%23e01010'/><rect x='5' y='13' width='1' height='1' fill='%23fff'/><rect x='12' y='13' width='1' height='1' fill='%23e01010'/><rect x='13' y='13' width='1' height='1' fill='%23e01010'/><rect x='14' y='13' width='1' height='1' fill='%23e01010'/><rect x='18' y='13' width='1' height='1' fill='%23fff'/><rect x='19' y='13' width='1' height='1' fill='%23e01010'/><rect x='20' y='13' width='1' height='1' fill='%23e01010'/><rect x='21' y='13' width='1' height='1' fill='%23fff'/><rect x='2' y='14' width='1' height='1' fill='%23fff'/><rect x='3' y='14' width='1' height='1' fill='%23e01010'/><rect x='4' y='14' width='1' height='1' fill='%23e01010'/><rect x='5' y='14' width='1' height='1' fill='%23fff'/><rect x='13' y='14' width='1' height='1' fill='%23e01010'/><rect x='14' y='14' width='1' height='1' fill='%23e01010'/><rect x='15' y='14' width='1' height='1' fill='%23e01010'/><rect x='18' y='14' width='1' height='1' fill='%23fff'/><rect x='19' y='14' width='1' height='1' fill='%23e01010'/><rect x='20' y='14' width='1' height='1' fill='%23e01010'/><rect x='21' y='14' width='1' height='1' fill='%23fff'/><rect x='2' y='15' width='1' height='1' fill='%23fff'/><rect x='3' y='15' width='1' height='1' fill='%23e01010'/><rect x='4' y='15' width='1' height='1' fill='%23e01010'/><rect x='5' y='15' width='1' height='1' fill='%23e01010'/><rect x='6' y='15' width='1' height='1' fill='%23fff'/><rect x='14' y='15' width='1' height='1' fill='%23e01010'/><rect x='15' y='15' width='1' height='1' fill='%23e01010'/><rect x='16' y='15' width='1' height='1' fill='%23e01010'/><rect x='17' y='15' width='1' height='1' fill='%23fff'/><rect x='18' y='15' width='1' height='1' fill='%23e01010'/><rect x='19' y='15' width='1' height='1' fill='%23e01010'/><rect x='20' y='15' width='1' height='1' fill='%23e01010'/><rect x='21' y='15' width='1' height='1' fill='%23fff'/><rect x='2' y='16' width='1' height='1' fill='%23fff'/><rect x='3' y='16' width='1' height='1' fill='%23fff'/><rect x='4' y='16' width='1' height='1' fill='%23e01010'/><rect x='5' y='16' width='1' height='1' fill='%23e01010'/><rect x='6' y='16' width='1' height='1' fill='%23fff'/><rect x='15' y='16' width='1' height='1' fill='%23e01010'/><rect x='16' y='16' width='1' height='1' fill='%23e01010'/><rect x='17' y='16' width='1' height='1' fill='%23e01010'/><rect x='18' y='16' width='1' height='1' fill='%23e01010'/><rect x='19' y='16' width='1' height='1' fill='%23e01010'/><rect x='20' y='16' width='1' height='1' fill='%23fff'/><rect x='21' y='16' width='1' height='1' fill='%23fff'/><rect x='3' y='17' width='1' height='1' fill='%23fff'/><rect x='4' y='17' width='1' height='1' fill='%23e01010'/><rect x='5' y='17' width='1' height='1' fill='%23e01010'/><rect x='6' y='17' width='1' height='1' fill='%23e01010'/><rect x='7' y='17' width='1' height='1' fill='%23fff'/><rect x='8' y='17' width='1' height='1' fill='%23fff'/><rect x='15' y='17' width='1' height='1' fill='%23fff'/><rect x='16' y='17' width='1' height='1' fill='%23e01010'/><rect x='17' y='17' width='1' height='1' fill='%23e01010'/><rect x='18' y='17' width='1' height='1' fill='%23e01010'/><rect x='19' y='17' width='1' height='1' fill='%23e01010'/><rect x='20' y='17' width='1' height='1' fill='%23fff'/><rect x='4' y='18' width='1' height='1' fill='%23fff'/><rect x='5' y='18' width='1' height='1' fill='%23e01010'/><rect x='6' y='18' width='1' height='1' fill='%23e01010'/><rect x='7' y='18' width='1' height='1' fill='%23e01010'/><rect x='8' y='18' width='1' height='1' fill='%23e01010'/><rect x='9' y='18' width='1' height='1' fill='%23fff'/><rect x='10' y='18' width='1' height='1' fill='%23fff'/><rect x='11' y='18' width='1' height='1' fill='%23fff'/><rect x='12' y='18' width='1' height='1' fill='%23fff'/><rect x='13' y='18' width='1' height='1' fill='%23fff'/><rect x='14' y='18' width='1' height='1' fill='%23fff'/><rect x='15' y='18' width='1' height='1' fill='%23e01010'/><rect x='16' y='18' width='1' height='1' fill='%23e01010'/><rect x='17' y='18' width='1' height='1' fill='%23e01010'/><rect x='18' y='18' width='1' height='1' fill='%23e01010'/><rect x='19' y='18' width='1' height='1' fill='%23fff'/><rect x='5' y='19' width='1' height='1' fill='%23fff'/><rect x='6' y='19' width='1' height='1' fill='%23e01010'/><rect x='7' y='19' width='1' height='1' fill='%23e01010'/><rect x='8' y='19' width='1' height='1' fill='%23e01010'/><rect x='9' y='19' width='1' height='1' fill='%23e01010'/><rect x='10' y='19' width='1' height='1' fill='%23e01010'/><rect x='11' y='19' width='1' height='1' fill='%23e01010'/><rect x='12' y='19' width='1' height='1' fill='%23e01010'/><rect x='13' y='19' width='1' height='1' fill='%23e01010'/><rect x='14' y='19' width='1' height='1' fill='%23e01010'/><rect x='15' y='19' width='1' height='1' fill='%23e01010'/><rect x='16' y='19' width='1' height='1' fill='%23e01010'/><rect x='17' y='19' width='1' height='1' fill='%23e01010'/><rect x='18' y='19' width='1' height='1' fill='%23fff'/><rect x='6' y='20' width='1' height='1' fill='%23fff'/><rect x='7' y='20' width='1' height='1' fill='%23fff'/><rect x='8' y='20' width='1' height='1' fill='%23e01010'/><rect x='9' y='20' width='1' height='1' fill='%23e01010'/><rect x='10' y='20' width='1' height='1' fill='%23e01010'/><rect x='11' y='20' width='1' height='1' fill='%23e01010'/><rect x='12' y='20' width='1' height='1' fill='%23e01010'/><rect x='13' y='20' width='1' height='1' fill='%23e01010'/><rect x='14' y='20' width='1' height='1' fill='%23e01010'/><rect x='15' y='20' width='1' height='1' fill='%23e01010'/><rect x='16' y='20' width='1' height='1' fill='%23fff'/><rect x='17' y='20' width='1' height='1' fill='%23fff'/><rect x='7' y='21' width='1' height='1' fill='%23fff'/><rect x='8' y='21' width='1' height='1' fill='%23fff'/><rect x='9' y='21' width='1' height='1' fill='%23fff'/><rect x='10' y='21' width='1' height='1' fill='%23fff'/><rect x='11' y='21' width='1' height='1' fill='%23e01010'/><rect x='12' y='21' width='1' height='1' fill='%23e01010'/><rect x='13' y='21' width='1' height='1' fill='%23fff'/><rect x='14' y='21' width='1' height='1' fill='%23fff'/><rect x='15' y='21' width='1' height='1' fill='%23fff'/><rect x='16' y='21' width='1' height='1' fill='%23fff'/><rect x='11' y='22' width='1' height='1' fill='%23fff'/><rect x='12' y='22' width='1' height='1' fill='%23fff'/></svg>") 0 0/48px 48px no-repeat;image-rendering:pixelated}
+.desk-icon.bin-back .di-bin{animation:bin-back .7s steps(1)}
+@keyframes bin-back{0%,40%,80%{filter:brightness(1.6)}20%,60%,100%{filter:none}}
+.boom{position:fixed;z-index:101;width:0;height:0;pointer-events:none}
+.boom i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:var(--c,#ffd23f);animation:boom-fly .75s cubic-bezier(.15,.7,.35,1) forwards}
+@keyframes boom-fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.boom .flash{left:-36px;top:-36px;width:72px;height:72px;background:radial-gradient(circle,#fff 0 30%,#ffd23f 31% 55%,#ff8a2a 56% 70%,transparent 71%);animation:boom-flash .4s steps(4) forwards}
+@keyframes boom-flash{0%{transform:scale(.3)}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.boom .lid{left:-12px;top:-20px;width:24px;height:5px;background:#5a5a5a;box-shadow:inset 0 -2px #2d2d2d;animation:boom-lid 1s cubic-bezier(.2,.8,.5,1) forwards}
+@keyframes boom-lid{50%{transform:translate(18px,-90px) rotate(200deg)}100%{transform:translate(30px,10px) rotate(400deg);opacity:0}}
+.boom .smoke{left:-10px;top:-10px;width:20px;height:20px;background:#8a8a8a;opacity:0;animation:boom-smoke 1.2s steps(6) forwards}
+@keyframes boom-smoke{0%{opacity:.85;transform:translate(var(--dx),0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),-60px) scale(1.4)}}
+.desktop-icons.shake{animation:icons-shake .32s steps(1)}
+@keyframes icons-shake{0%{transform:translate(3px,-2px)}25%{transform:translate(-3px,2px)}50%{transform:translate(2px,2px)}75%{transform:translate(-2px,-1px)}100%{transform:none}}
+.pet-smoke{position:fixed;z-index:100;width:10px;height:10px;background:#7a7a7a;pointer-events:none;animation:pet-smoke 1.1s steps(5) forwards}
+@keyframes pet-smoke{0%{opacity:.8}100%{opacity:0;transform:translateY(-26px) scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.pet.struggle canvas,.desk-icon.rattle .di-bin .bin,.desk-icon.rattle-hard .di-bin .bin,.desktop-icons.shake,.desk-icon.bin-back .di-bin{animation:none}}
+
+/* Monster diary (extras.js; pet.js keeps the counts) */
+.diary-dlg .spec-text{font-size:14px}
+.diary-h{margin:.9rem 0 .4rem;font:700 14px/1.4 var(--font-ui)}
+.diary-h:first-of-type{margin-top:0}
+.diary-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.diary-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;text-align:center;background:#f4f4f4;box-shadow:inset 1px 1px #fff,inset -1px -1px #808080;font:13px/1.35 var(--font-ui)}
+.diary-card img{width:52px;height:44px;image-rendering:pixelated}
+.diary-card:not(.seen) img{filter:brightness(0);opacity:.22}
+.diary-name{font-weight:700}
+.diary-n{color:#000080}
+.diary-hint{color:#555;font-size:12px}
+.diary-rec{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.25rem;margin:0}
+.diary-rec dt{color:#444}
+.diary-rec dd{margin:0;font-weight:700}
+.diary-note{margin:1rem 0 0;color:#555;font-size:12px}
+.pet-new{position:fixed;z-index:101;padding:1px 4px;background:#ffd23f;color:#000;border:1px solid #000;font:700 11px/1.2 var(--font-ui);pointer-events:none;animation:pet-up 1.5s steps(8) forwards}
+.bin-thumb.bin-txt{background:#fff;background-image:repeating-linear-gradient(#fff 0 3px,#808080 3px 4px);background-size:70% 100%;background-position:center;background-repeat:no-repeat}
+.bin-doc{margin:0;width:100%;aspect-ratio:16/10;overflow:auto;padding:8px 10px;background:#fff;box-shadow:0 0 0 1px #808080;font:13px/1.55 Consolas,"Courier New","Microsoft JhengHei",monospace;white-space:pre-wrap}
+@media (prefers-reduced-motion:reduce){.pet-new{animation:none}}

@@ -6,10 +6,15 @@
     <title>何晨瑋｜產品經理・AI 自動化</title>
     <meta name="description" content="有前端背景的產品經理，用 AI 把營運工作自動化。" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://chenweihe.work/zh/" />
+    <link rel="alternate" hreflang="en" href="https://chenweihe.work/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://chenweihe.work/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://chenweihe.work/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="何晨瑋｜產品經理・AI 自動化" />
     <meta property="og:description" content="有前端背景的產品經理，用 AI 把營運工作自動化。" />
-    <meta property="og:image" content="../og-image-zh.png" />
+    <meta property="og:url" content="https://chenweihe.work/zh/" />
+    <meta property="og:image" content="https://chenweihe.work/og-image-zh.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="zh_TW" />
@@ -18,9 +23,9 @@
     <link rel="stylesheet" href="../css/win98.css?v=74613a17" />
     <link rel="stylesheet" href="../css/pixel-art.css?v=d4e832e0" />
     <link rel="stylesheet" href="../css/scene.css?v=5a7941b5" />
-    <link rel="stylesheet" href="../css/desk-icons.css?v=33816d65" />
+    <link rel="stylesheet" href="../css/desk-icons.css?v=ed6f0c67" />
     <link rel="stylesheet" href="../css/ref-scenes.css?v=2d66c2d4" />
-    <link rel="stylesheet" href="../css/site.css?v=9d826569" />
+    <link rel="stylesheet" href="../css/site.css?v=a6d57ebb" />
     <script>(function(d){d.classList.add("js-anim");try{if(!localStorage.getItem("robin98-booted")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("booting");setTimeout(function(){d.classList.remove("booting")},3000)}}catch(e){}})(document.documentElement)</script>
   </head>
   <body>
@@ -38,7 +43,8 @@
           <li><a href="https://www.linkedin.com/in/chen-wei-he-910806b7"><span class="di di-card" aria-hidden="true"><i class="card"></i><i class="hand"></i><i class="in"></i></span>LinkedIn</a></li>
           <li class="sm-nsfw"><button type="button" class="menu-item" data-egg="nsfw"><span class="di" aria-hidden="true"><i class="nsfw"></i></span>NSFW</button></li>
           <li><button type="button" class="menu-item" data-open="display"><span class="mi mi-hero" aria-hidden="true"></span>顯示設定</button></li>
-          <li><button type="button" class="menu-item" data-open="spec"><span class="di di-spec" aria-hidden="true"><i class="spec"></i><i class="spec-lines"></i><i class="spec-pen"></i></span>規格書.txt</button></li>
+          <li><button type="button" class="menu-item" data-open="spec"><span class="di di-spec" aria-hidden="true"><i class="spec"></i><i class="spec-lines"></i><i class="spec-pen"></i><i class="spec-star"></i></span>規格書.txt</button></li>
+          <li><button type="button" class="menu-item" data-open="diary"><span class="di" aria-hidden="true"><i class="diary"></i></span>小怪獸日記</button></li>
           <li><button type="button" class="menu-item" data-open="cmd"><span class="di di-cmd" aria-hidden="true"><i class="cmd"></i><i class="cmd-type"></i><i class="cmd-cur"></i></span>命令提示字元</button></li>
           <li><button type="button" class="menu-item" data-open="tm"><span class="di di-tm" aria-hidden="true"><i class="tm"></i><i class="tm-graph"></i></span>工作管理員</button></li>
           <li><button type="button" class="menu-item" data-open="bin"><span class="di di-bin" aria-hidden="true"><i class="bin"></i><i class="bin-paper"></i></span>資源回收筒</button></li>
@@ -66,7 +72,7 @@
       <a class="desk-icon" href="#work"><span aria-hidden="true" class="di di-work"><i class="f-back"></i><i class="paper"></i><i class="f-front"></i></span><span class="desk-label">我的作品</span></a>
       <a class="desk-icon" href="https://www.linkedin.com/in/chen-wei-he-910806b7"><span aria-hidden="true" class="di di-card"><i class="card"></i><i class="hand"></i><i class="in"></i></span><span class="desk-label">LinkedIn</span></a>
       <button type="button" class="desk-icon" data-egg="nsfw"><span aria-hidden="true" class="di di-nsfw"><i class="nsfw"></i></span><span class="desk-label">NSFW</span></button>
-      <button type="button" class="desk-icon" data-open="spec"><span aria-hidden="true" class="di di-spec"><i class="spec"></i><i class="spec-lines"></i><i class="spec-pen"></i></span><span class="desk-label">規格書.txt</span></button>
+      <button type="button" class="desk-icon" data-open="spec"><span aria-hidden="true" class="di di-spec"><i class="spec"></i><i class="spec-lines"></i><i class="spec-pen"></i><i class="spec-star"></i></span><span class="desk-label">規格書.txt</span></button>
       <button type="button" class="desk-icon" data-open="cmd"><span aria-hidden="true" class="di di-cmd"><i class="cmd"></i><i class="cmd-type"></i><i class="cmd-cur"></i></span><span class="desk-label">命令提示字元</span></button>
       <button type="button" class="desk-icon" data-open="tm"><span aria-hidden="true" class="di di-tm"><i class="tm"></i><i class="tm-graph"></i></span><span class="desk-label">工作管理員</span></button>
       <button type="button" class="desk-icon" data-open="bin"><span aria-hidden="true" class="di di-bin"><i class="bin"></i><i class="bin-paper"></i></span><span class="desk-label">資源回收筒</span></button>
@@ -234,13 +240,16 @@
             <div class="tags">
                 <span class="tag">Figma</span><span class="tag">Angular</span
                 ><span class="tag">Bootstrap</span
+                ><span class="tag">Sass</span
+                ><span class="tag">jQuery</span
                 >
               </div></header>
             <div class="case-body">
-            <p class="kpi"><b>8</b> 個個人作品已上線</p>
+            <p class="kpi"><b>9</b> 個個人作品已上線</p>
             <ul class="work-links">
+                <li><span class="wl-names"><a href="https://robinhetw.github.io/webpage2023/">舊作品集</a></span><span class="wl-desc">英文網站，收錄市府網站案例、個人作品與 3 則推薦。</span></li>
                 <li><span class="wl-names"><a href="https://robinhetw.github.io/psychologicalTest/index.html">成年子女心理測驗</a></span><span class="wl-desc">關於情緒不成熟的父母與成年子女的心理測驗，結果以圖表呈現。</span></li>
-                <li><span class="wl-names"><a href="https://robinhetw.github.io/iiiproject/">Town Tongue Design</a></span><span class="wl-desc">與團隊共同開發的官方網站。</span></li>
+                <li><span class="wl-names"><a href="https://robinhetw.github.io/iiiproject/">湯湯水水設計工作所</a></span><span class="wl-desc">與團隊共同開發的官方網站。</span></li>
                 <li><span class="wl-names"><a href="https://robinhetw.github.io/quickQuestion/index.html">Quick Quiz</a><a href="https://robinhetw.github.io/Tip-calculator/">Tip Calculator</a><a href="https://robinhetw.github.io/Pig-Game-Vision-2-/">Pig Game</a></span><span class="wl-desc">小遊戲與工具</span></li>
                 <li><span class="wl-names"><a href="https://robinhetw.github.io/hiker2/">Hiker</a><a href="https://robinhetw.github.io/Natours/">Natours</a><a href="https://robinhetw.github.io/Omnifood/">Omnifood</a></span><span class="wl-desc">虛構品牌網站</span></li>
               </ul>
@@ -539,13 +548,13 @@
     </main>
     <footer>© 2026 何晨瑋</footer>
     <script src="../js/demos.js?v=d08a840c" defer></script>
-    <script src="../js/desktop.js?v=aa7f6ee0" defer></script>
-    <script src="../js/effects.js?v=82bf92a9" defer></script>
+    <script src="../js/desktop.js?v=f19c3852" defer></script>
+    <script src="../js/effects.js?v=c9388c19" defer></script>
     <script src="../js/player.js?v=2ac5a040" defer></script>
     <script src="../js/paint.js?v=82be46c9" defer></script>
     <script src="../js/welcome.js?v=5fc83a00" defer></script>
-    <script src="../js/pet.js?v=ee09b0e7" defer></script>
-  <script src="../js/extras.js?v=0f419db0" defer></script>
+    <script src="../js/pet.js?v=67357745" defer></script>
+  <script src="../js/extras.js?v=1e43cc56" defer></script>
     <script src="../js/explorer.js?v=d2f08d81" defer></script>
   </body>
 </html>

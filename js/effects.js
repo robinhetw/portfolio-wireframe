@@ -120,8 +120,49 @@
     var max = height <= avail ? avail - height : avail - barH;
     return Math.min(Math.max(top, 0), Math.max(max, 0));
   }
+  /* custom size from the resize edges: --rw / --rh + .resized. --slot-h is the height the window took in the page
+     before; the CSS keeps that as its footprint (margin makes up the difference), so the windows below never move */
+  var MIN_W = 320, MIN_H = 160;
+  // demos.js / player.js lock some heights to the current width; this asks them to measure again (synchronously)
+  function relayout() { window.dispatchEvent(new Event("robin98-relayout")); }
+  function clearSize(w) {
+    if (!w.classList.contains("resized")) return;
+    w.classList.remove("resized");
+    ["--rw", "--rh", "--slot-h", "--mh"].forEach(function (p) { w.style.removeProperty(p); });
+    relayout();   // locks taken at the custom width would keep the window too tall
+  }
+  // a resized window rolls up in place: same left/top and width, and it keeps its slot (--mh = rolled-up height,
+  // so the margin can make up the rest). Without this it would snap to full width and its buttons would jump away.
+  function rollUp(w) {
+    if (!w.classList.contains("resized") || !w.classList.contains("minimized")) return;
+    w.style.removeProperty("--mh");
+    w.style.setProperty("--mh", w.getBoundingClientRect().height + "px");
+  }
+  // rect, not offsetHeight: offsetHeight rounds, and 0.4px off would nudge everything below
+  function slotH(w) { return w.getBoundingClientRect().height + (parseFloat(getComputedStyle(w).marginBottom) || 0); }
+  function px(n) { return Math.round(n * 100) / 100; }   // no 1e-14 style numbers: parseShift reads these back
   // after a resize, pull dragged windows back inside (left / right)
   function refit() {
+    var sized = windows.filter(function (w) { return w.classList.contains("resized"); });
+    sized.forEach(function (w) {
+      if (!wide.matches || /\b(closed|maximized)\b/.test(w.className)) clearSize(w);
+    });
+    sized = sized.filter(function (w) { return w.classList.contains("resized"); });
+    if (sized.length) {
+      // the page reflowed: measure each slot as the window would be now, un-resized, open, with its locks at that width
+      var rolled = sized.map(function (w) { return w.classList.contains("minimized"); });
+      sized.forEach(function (w) { w.classList.remove("resized", "minimized"); });
+      relayout();
+      var hs = sized.map(slotH), vw = document.documentElement.clientWidth;
+      sized.forEach(function (w, i) {
+        if (parseFloat(w.style.getPropertyValue("--rw")) > vw) w.style.setProperty("--rw", vw + "px");
+        w.style.setProperty("--slot-h", hs[i] + "px");
+        w.classList.add("resized");
+        if (rolled[i]) w.classList.add("minimized");
+      });
+      relayout();
+      sized.forEach(rollUp);
+    }
     windows.forEach(function (w) {
       if (!w.style.transform) return;
       if (!wide.matches) { w.style.transform = ""; w.style.zIndex = ""; return; }
@@ -145,11 +186,21 @@
     // layout changed: show any window still waiting for its open animation
     windows.forEach(function (w) { w.classList.remove("pre-open"); });
     restoreBtn.hidden = !windows.some(function (w) { return w.classList.contains("minimized") || w.classList.contains("closed"); });
+    relayout();   // a window may be showing again: height locks skipped while it was hidden are measured now
+  }
+  // maximize / un-maximize put the window back in its page slot, which may be out of view: bring its title bar in
+  function showBar(w) {
+    var bar = w.querySelector(".title-bar"), r = bar && bar.getBoundingClientRect();
+    if (!r || !r.height) return;
+    var bottom = window.innerHeight - (taskbarEl ? taskbarEl.offsetHeight : 0);
+    if (r.top >= 0 && r.bottom <= bottom) return;   // already in view: don't scroll
+    w.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });   // lands at section.window's scroll-margin-top
   }
   // every window back as it started: not minimized, maximized, closed or dragged
   function resetWindows() {
     windows.forEach(function (w) {
       w.classList.remove("minimized", "closed", "maximized");
+      clearSize(w);
       w.style.transform = "";
       w.style.zIndex = "";
     });
@@ -180,9 +231,15 @@
       var c = e.target.closest(".ctl");
       if (!c || !wide.matches) return;
       if (c.classList.contains("ctl-min")) w.classList.toggle("minimized");
-      else if (c.classList.contains("ctl-max")) { w.classList.toggle("maximized"); w.style.transform = ""; }
+      else if (c.classList.contains("ctl-max")) {
+        // maximize opens a rolled-up window too (a maximized title bar alone looked like the content had vanished)
+        if (w.classList.toggle("maximized")) w.classList.remove("minimized");
+        w.style.transform = ""; clearSize(w);
+      }
       else if (c.classList.contains("ctl-close")) w.classList.add(w.id === "hero" ? "minimized" : "closed");
+      rollUp(w);
       syncRestore();
+      if (c.classList.contains("ctl-max")) showBar(w);
       if (!tip.hidden) showTip(c);
       hideTip();
     });
@@ -204,7 +261,53 @@
       var top = clampY(drag.rect.top + my - drag.y, drag.rect.height, drag.barH);
       w.style.transform = "translate(" + (drag.bx + left - drag.rect.left) + "px, " + (drag.by + top - drag.rect.top) + "px)";
     });
+    /* resize: 4 edges + 4 corners. The opposite side stays put on screen; left / top moves go into the translate */
+    var rs = null;
+    "n s e w ne nw se sw".split(" ").forEach(function (d) {
+      var z = document.createElement("span");
+      z.className = "rz rz-" + d;
+      z.setAttribute("aria-hidden", "true");
+      z.addEventListener("mousedown", function (e) {
+        if (!wide.matches || e.button !== 0) return;
+        w.classList.remove("pre-open", "opened");
+        var r = w.getBoundingClientRect();
+        if (!w.classList.contains("resized")) { w.style.setProperty("--slot-h", slotH(w) + "px"); w.natW = r.width; w.natH = r.height; }
+        // never forces a jump: a window that starts under the minimum (Contact) can go back to its own size, not below
+        rs = { d: d, x: e.clientX, y: e.clientY, l: r.left, t: r.top, r: r.right, b: r.bottom,
+          minW: Math.min(MIN_W, w.natW || r.width), minH: Math.min(MIN_H, w.natH || r.height) };
+        place(r.left, r.top, r.width, r.height);
+        w.classList.add("dragging");
+        w.style.zIndex = ++zTop;
+        doc.classList.add("rz-busy");   // iframes / text can't take the mouse mid-gesture
+        doc.style.cursor = getComputedStyle(z).cursor;
+        e.preventDefault();
+        e.stopPropagation();
+      });
+      w.appendChild(z);
+    });
+    // size it, then shift it so its top-left lands on (L, T) whatever its slot does
+    function place(L, T, W, H) {
+      w.classList.add("resized");
+      w.style.setProperty("--rw", px(W) + "px");
+      w.style.setProperty("--rh", px(H) + "px");
+      var s = parseShift(w), r = w.getBoundingClientRect();
+      w.style.transform = "translate(" + px(s.x + L - r.left) + "px, " + px(s.y + T - r.top) + "px)";
+    }
+    window.addEventListener("mousemove", function (e) {
+      if (!rs) return;
+      if (!(e.buttons & 1)) { endDrag(); return; }   // released somewhere we never heard about: don't leave the page unclickable
+      var d = rs.d, dx = e.clientX - rs.x, dy = e.clientY - rs.y;
+      var vw = document.documentElement.clientWidth, avail = window.innerHeight - (taskbarEl ? taskbarEl.offsetHeight : 0);
+      var L = rs.l, T = rs.t, R = rs.r, B = rs.b;
+      // only the edges being moved are clamped: inside the browser, not under the taskbar
+      if (/e/.test(d)) R = Math.max(Math.min(R + dx, vw), L + rs.minW);
+      if (/w/.test(d)) L = Math.min(Math.max(L + dx, 0), R - rs.minW);
+      if (/s/.test(d)) B = Math.max(Math.min(B + dy, avail), T + rs.minH);
+      if (/n/.test(d)) T = Math.min(Math.max(T + dy, 0), B - rs.minH);
+      place(L, T, R - L, B - T);
+    });
     function endDrag() {
+      if (rs) { rs = null; doc.classList.remove("rz-busy"); doc.style.cursor = ""; w.classList.remove("dragging"); relayout(); }
       if (!drag) return;
       drag = null;
       w.classList.remove("dragging");
@@ -213,7 +316,8 @@
     window.addEventListener("blur", endDrag);   // mouse released outside the browser
     bar.addEventListener("dblclick", function (e) {
       if (!wide.matches || e.target.closest(".ctl")) return;
-      w.style.transform = "";   // double-click the title bar: back to where it was
+      w.style.transform = "";   // double-click the title bar: back to where it was, at its own size
+      clearSize(w);
     });
   });
   function syncDrag() { windows.forEach(function (w) { w.classList.toggle("can-drag", wide.matches); }); refit(); }

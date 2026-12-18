@@ -126,6 +126,7 @@
   }
   fit();
   window.addEventListener("resize", fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(cv.parentNode);   // the Welcome window can be resized on its own
   document.addEventListener("visibilitychange", setRun);
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; setRun(); }).observe(cv);
   setRun();

@@ -33,6 +33,7 @@
   // the subtitle box keeps the height of the longest quote, so the player never grows or shrinks between scenes
   var subEl = lineEl.parentNode;
   function lockSub() {
+    if (!subEl.getClientRects().length) return;   // window minimized / closed: measure when it shows again
     var probe = subEl.cloneNode(true);
     probe.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;min-height:0;width:" + subEl.getBoundingClientRect().width + "px";
     subEl.parentNode.appendChild(probe);
@@ -76,6 +77,7 @@
   // integer zoom that fits the width AND leaves the whole player window inside the browser height
   var SW = 384, SH = 144, bar = document.querySelector(".taskbar");
   function fit() {
+    if (!screen.getClientRects().length) return;   // hidden: a 0px width would pick the smallest zoom
     var w = screen.clientWidth - 4;
     var chrome = rp.closest(".window").offsetHeight - stage.offsetHeight * (parseFloat(getComputedStyle(stage).getPropertyValue("--k")) || 1);
     var h = window.innerHeight - (bar ? bar.offsetHeight : 0) - Math.max(chrome, 200) - 16;
@@ -86,6 +88,8 @@
   }
   window.addEventListener("resize", fit);
   fit();
+  // its window was resized or put back (effects.js): measure again now, not on the next ResizeObserver tick
+  window.addEventListener("robin98-relayout", function () { lockSub(); fit(); });
   if (window.ResizeObserver) new ResizeObserver(fit).observe(screen); else window.addEventListener("resize", fit);
 
   function setStatus() {

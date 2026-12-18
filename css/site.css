@@ -203,7 +203,7 @@ h1,h4,.stat b,.kpi b{font-weight:400;-webkit-font-smoothing:none}
 .window.dragging{position:relative;z-index:20;box-shadow:var(--bevel-raised),6px 6px 0 rgba(0,0,0,.35)}
 .window.minimized>.window-body,.window.minimized>.status-bar{display:none !important}
 .window.minimized{align-self:start}  /* refs sits next to contact in one grid row: do not stretch to its height */
-.window.closed{display:none}
+.window.closed{display:none !important}  /* also over the display:flex of a resized window */
 .window.maximized{width:calc(100vw - 2rem);max-width:none;align-self:start;justify-self:start;margin-left:calc((100% - 100vw) / 2 + 1rem);position:relative;z-index:10}  /* above the desktop icons; grows to both sides around the page centre */
 main>#refs.maximized,main>#contact.maximized{grid-column:1 / -1}
 .ctl-btn:active{box-shadow:var(--bevel-pressed)}
@@ -229,6 +229,32 @@ main>#refs.maximized,main>#contact.maximized{grid-column:1 / -1}
 
 /* dragging follows the mouse 1:1 (no leftover open-animation transition) */
 .window.dragging,.window.can-drag.opened{transition:none !important}
+
+/* resize from the 4 edges and 4 corners (wide screens; zones added by effects.js). The window keeps its old height
+   as its footprint (--slot-h, via margin-bottom), so resizing never moves the windows below: shrinking shows the
+   desktop, growing overlaps the neighbours. Minimized / maximized windows ignore the custom size. */
+.window.can-drag{position:relative}
+.window>.rz{display:none;position:absolute;z-index:2}
+.window.can-drag:not(.minimized):not(.maximized)>.rz{display:block}
+.rz-n{top:0;left:8px;right:8px;height:4px;cursor:ns-resize}   /* thin: the title bar starts 3px down */
+.rz-s{bottom:0;left:14px;right:14px;height:5px;cursor:ns-resize}
+.rz-e,.rz-w{top:8px;bottom:14px;width:5px;cursor:ew-resize}
+.rz-e{right:0}.rz-w{left:0}
+.rz-nw,.rz-ne{top:0;width:8px;height:8px}
+.rz-sw,.rz-se{bottom:0;width:14px;height:14px}
+.rz-nw{left:0;cursor:nwse-resize}.rz-se{right:0;cursor:nwse-resize}
+.rz-ne{right:0;cursor:nesw-resize}.rz-sw{left:0;cursor:nesw-resize}
+.window.resized:not(.minimized):not(.maximized){box-sizing:border-box;width:var(--rw);height:var(--rh);min-width:0;max-width:none;
+  margin-bottom:calc(var(--slot-h) - var(--rh));display:flex;flex-direction:column;overflow:clip}  /* clip, not hidden: nothing inside can make the page taller, and it never scrolls itself */
+.window.resized:not(.minimized):not(.maximized)>*{flex:none}
+.window.resized:not(.minimized):not(.maximized)>.window-body{flex:1 1 auto;min-height:0;overflow:auto;position:relative}  /* title bar and status bar stay, the content scrolls; positioned so absolutely placed bits inside (the hidden quotes in References) are clipped with it instead of hanging below the window */
+/* minimized after a resize: rolls up in place at its custom width and keeps its slot (--mh is set by effects.js) */
+.window.resized.minimized:not(.maximized){box-sizing:border-box;width:var(--rw);min-width:0;max-width:none;margin-bottom:calc(var(--slot-h) - var(--mh, 0px))}
+/* the buttons sit above the resize zones, so no zone can cover any part of one; a long title is cut, the buttons stay */
+.window.can-drag>.title-bar>.title-bar-controls{position:relative;z-index:3}
+.window.resized>.title-bar{min-width:0}
+.window.resized>.title-bar>.title-bar-text{min-width:0;overflow:hidden;white-space:nowrap}
+.rz-busy body{pointer-events:none;user-select:none}   /* mid-resize: iframes, canvases and text don't take the mouse */
 .icon .logo{display:block;width:32px;height:32px}
 
 /* restore icon (two stacked boxes) on the button that undoes minimize / maximize */
@@ -1226,3 +1252,102 @@ dialog.cmd-dlg{max-width:min(640px,calc(100vw - 1rem))}
 dialog.spec-dlg{max-width:min(620px,calc(100vw - 1rem))}
 .spec-text{margin:4px;padding:.6rem .75rem;background:#fff;color:#000;box-shadow:var(--bevel-field);font:14px/1.55 Consolas,"Courier New","Microsoft JhengHei",monospace;white-space:pre-wrap;max-height:min(420px,60vh);overflow:auto}
 .spec-text:focus-visible{outline:1px dotted #000;outline-offset:-3px}
+
+/* ---------- resized windows lay out by their own width (container queries), not the browser's ----------
+   Only a window that has been resized (.resized) is a container, so the first load is untouched. The @media rules
+   above stay for the page and for real narrow screens; these repeat the ones for content inside the windows.
+   Breakpoints are the window's content width at the matching viewport: 1000px -> 960, 900px -> 860, 760px -> 740,
+   600px -> 580. Explorer keeps its own scrolling pane (the phone page-scroll mode is not copied). */
+.window.resized:not(.minimized):not(.maximized){container:win / inline-size}
+.window.resized .term-sky{max-width:100%}   /* lets its box shrink; welcome.js then redraws it at the new width */
+@container win (max-width:960px){
+  .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cases .case:nth-child(3){grid-column:1/-1}
+  #process .window-body{grid-template-columns:minmax(0,1fr) 190px;column-gap:1rem}
+}
+@container win (max-width:860px){
+  #work .case-body{grid-template-columns:1fr;gap:.75rem}
+  #work .links{padding-left:0}
+  .tbox{grid-template-columns:1fr}
+  .tbox-r{border-left:0;border-top:1px dashed #d77757}
+  #hero .tbox-l h1{font-size:33px;white-space:normal}
+}
+@container win (max-width:740px){
+  .window-body,#hero .window-body{padding:1rem}
+  #hero .window-body{grid-template-columns:1fr}
+  #hero .photo{display:none}
+  .stats{gap:.4rem}
+  .stat{padding:.6rem .3rem;font-size:.8125rem}
+  .stat b{font-size:24px}
+  .cases,.about,.refs{grid-template-columns:1fr}
+  .cases .case:nth-child(3){grid-column:auto}
+  .msg{max-width:92%}
+  .demo-foot{flex-direction:column;align-items:stretch}
+  [role="tab"]{padding:.3rem .55rem}
+  /* AI demos: landscape goes under the demos */
+  #process .window-body{display:block}
+  .scene{height:240px;min-height:0;margin-top:1rem}
+  .demo-tabs{gap:0;min-height:53px;align-items:stretch}
+  .demo-tabs [role="tab"]{flex:1 1 0;justify-content:center;min-height:44px;min-width:56px;padding:.5rem .4rem;line-height:1.2;text-align:center}
+  .demo-tabs [role="tab"][aria-selected="true"]{padding:.6rem .6rem .7rem}
+  /* Selected work: "Jump to" list instead of the tree; the article pane still scrolls inside */
+  .ex-panes{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .ex-on .ex-tree{display:none}
+  .ex-jump{display:flex;align-items:center;gap:.4rem;position:static;z-index:5;background:var(--face);box-shadow:var(--bevel-raised);padding:4px 6px;font:var(--size-ui)/1.4 var(--font-ui)}
+  .ex-jump select{flex:1;min-width:0;font:inherit;padding:2px}
+  .ex-content .group-title,#work .case{scroll-margin-top:48px}
+  .ex-hero{padding:16px 14px 18px;gap:12px}
+  .ex-globe{width:48px;height:48px}
+  .ex-word{font-size:24px}
+  #work .kpi b{font-size:26px}
+  #work .case{margin:0 8px 20px}
+  .ex-content .group-title{margin:12px 8px 0}
+  #work .case ul.work-links{grid-template-columns:1fr}
+  #work .wl-desc{border-top:0;padding-top:2px}
+  /* Welcome terminal */
+  #hero .window-body.term{padding:20px 10px 12px;font-size:14px}
+  #hero .term h1{font-size:33px}
+  #hero .term .sub{font-size:14px}
+  .term-menu a{min-height:44px;align-items:center;flex-wrap:wrap;width:auto}
+  .term-menu .tm-d{flex-basis:100%;padding-left:calc(2ch + .2ch);margin-top:-2px;font-size:13px}
+  .term-stats{gap:10px 22px;margin:16px 0 20px}
+  .term-stats b{font-size:22px}
+  .term-stats .ts-l{font-size:12px}
+  .tbox-l{padding:24px 12px 20px}
+  .tbox-sec{padding:14px 12px 10px}
+  .tlist a{min-height:44px;align-items:center}
+  .tlist [data-demo]{flex-wrap:wrap;row-gap:0}
+  .tlist [data-demo] .tl-t{flex-basis:100%;font-size:13px}
+  .tlist [data-demo] .tl-n{min-width:0}
+  .tbox-feat{display:none}
+  .tlist-main a{min-height:52px}
+  .tlist-main .tl-t{font-size:13px}
+  .tcards{gap:10px}
+  .tcard{min-height:90px;padding:14px 14px;column-gap:12px;grid-template-columns:40px minmax(0,1fr) auto}
+  .tc-ic,.tbox .mi.tc-ic{width:40px;height:40px;background-size:40px 40px}
+  .tc-t{font-size:16px}
+  .tc-d{font-size:13px}
+  /* About (Robin Draw): tools in a row above the paper */
+  .pt-main{flex-direction:column}
+  .pt-on .pt-paper{padding:1rem}
+  .paint.pt-on{display:flex;flex-direction:column}
+  .paint.pt-on .pt-main{display:contents}
+  .paint.pt-on .pt-menu{order:0}
+  .paint.pt-on .pt-side{order:1}
+  .paint.pt-on .pt-bottom{order:2;margin:4px 0}
+  .paint.pt-on .pt-work{order:3}
+  .paint.pt-on .pt-status{order:4}
+  .pt-t-picker,.pt-s3,.pt-c-extra,.pt-current,.pt-sizes{display:none}
+  .pt-side{flex-direction:row;align-items:center;overflow:visible;flex-wrap:wrap;gap:4px}
+  .pt-tools{grid-template-columns:repeat(9,30px);grid-auto-flow:column}
+  .pt-tool{width:30px;height:30px}
+  .pt-palette{flex:1;min-width:0;max-width:none;overflow:visible;gap:1px;grid-template-columns:repeat(12,minmax(24px,1fr));grid-auto-rows:auto}
+  .pt-color{width:auto;height:auto;aspect-ratio:1;min-width:24px;min-height:24px}
+}
+@container win (max-width:580px){ [role="tab"] .mi{display:none} }
+/* Contact made wider than its column: the phone layout, two buttons a row */
+@container win (min-width:300px){
+  #contact .icon-links{display:grid;grid-template-columns:repeat(2,minmax(0,140px));justify-content:center;gap:.6rem}
+  #contact .icon-links>li{display:flex}
+  #contact .icon-links>li>a{flex:1;min-width:0;justify-content:center}
+}

@@ -447,7 +447,8 @@
     "   2026-12-12　灰階線框稿：確定內容與架構",
     "   2026-12-16　Win98 風格第一輪：視窗、工作列、開始選單",
     "   2026-12-17　Welcome 小怪獸、桌面寵物",
-    "   2026-12-18　彩蛋：資源回收筒、工作管理員、命令提示字元"
+    "   2026-12-18　彩蛋：資源回收筒、工作管理員、命令提示字元",
+    "   2026-12-18　視窗可從四邊四角縮放，下方視窗不會跟著移動"
   ] : [
     "Robin 98 spec  v1.0",
     "========================================",
@@ -484,7 +485,8 @@
     "   2026-12-12  Grey wireframe: content and structure",
     "   2026-12-16  First Win98 round: windows, taskbar, Start menu",
     "   2026-12-17  Welcome monster, desktop pet",
-    "   2026-12-18  Easter eggs: Recycle Bin, Task Manager, Command Prompt"
+    "   2026-12-18  Easter eggs: Recycle Bin, Task Manager, Command Prompt",
+    "   2026-12-18  Resize windows from any edge or corner; the windows below stay put"
   ];
   var spec = null;
   function openSpec() {

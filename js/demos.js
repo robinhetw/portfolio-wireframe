@@ -589,7 +589,7 @@ function t(en, zh) { return ZH ? zh : en; }
   // every tab gets the height of the tallest description and "in real use" box, so switching never moves the layout
   function lockTo(sel) {
     var vis = panels.filter(function (p) { return !p.hidden; })[0], ref = vis && vis.querySelector(sel);
-    if (!ref) return;
+    if (!ref || !ref.getClientRects().length) return;   // window minimized / closed: keep the old lock, measure when it shows again
     var probe = ref.cloneNode(false), max = 0;
     probe.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;min-height:0;width:" + ref.getBoundingClientRect().width + "px";
     ref.parentNode.appendChild(probe);
@@ -605,6 +605,7 @@ function t(en, zh) { return ZH ? zh : en; }
   function lock() { lockTo(".demo-desc"); lockTo(".demo-foot"); }
   lock();
   window.addEventListener("resize", lock);
+  window.addEventListener("robin98-relayout", lock);   // its window was resized or put back (effects.js)
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(lock);
 })();
 

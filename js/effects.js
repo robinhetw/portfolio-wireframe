@@ -102,8 +102,9 @@
   dateTip();
   setInterval(dateTip, 60000);
 
-  /* ---------- window controls: minimize, maximize, close, drag (mouse, wide screens) ---------- */
-  var wide = window.matchMedia("(min-width: 1000px) and (pointer: fine)");
+  /* ---------- window controls: minimize, maximize, close, drag and resize (tablets and computers, mouse or finger).
+     Phones (narrow, or short like a phone on its side) keep only close; the Welcome window has no buttons there. ---------- */
+  var wide = window.matchMedia("(min-width: 761px) and (min-height: 500px)");
   var taskbarEl = document.querySelector(".taskbar");
   function parseShift(w) {
     var m = /translate\((-?[\d.]+)px, (-?[\d.]+)px\)/.exec(w.style.transform || "");
@@ -229,14 +230,18 @@
     if (!bar) return;
     bar.addEventListener("click", function (e) {
       var c = e.target.closest(".ctl");
-      if (!c || !wide.matches) return;
+      if (!c) return;
+      if (!wide.matches) {   // phone: close only
+        if (!c.classList.contains("ctl-close")) return;
+        w.classList.add("closed"); syncRestore(); return;
+      }
       if (c.classList.contains("ctl-min")) w.classList.toggle("minimized");
       else if (c.classList.contains("ctl-max")) {
         // maximize opens a rolled-up window too (a maximized title bar alone looked like the content had vanished)
         if (w.classList.toggle("maximized")) w.classList.remove("minimized");
         w.style.transform = ""; clearSize(w);
       }
-      else if (c.classList.contains("ctl-close")) w.classList.add(w.id === "hero" ? "minimized" : "closed");
+      else if (c.classList.contains("ctl-close")) w.classList.add("closed");
       rollUp(w);
       syncRestore();
       if (c.classList.contains("ctl-max")) showBar(w);
@@ -244,8 +249,8 @@
       hideTip();
     });
     var drag = null;
-    bar.addEventListener("mousedown", function (e) {
-      if (!wide.matches || e.button !== 0 || e.target.closest(".ctl")) return;
+    bar.addEventListener("pointerdown", function (e) {
+      if (!wide.matches || e.button !== 0 || !e.isPrimary || e.target.closest(".ctl")) return;
       w.classList.remove("pre-open", "opened");   // measure the real size, not a mid-animation one
       var s = parseShift(w);
       drag = { x: e.clientX, y: e.clientY, bx: s.x, by: s.y, rect: w.getBoundingClientRect(), barH: bar.offsetHeight };
@@ -253,7 +258,7 @@
       w.style.zIndex = ++zTop;
       e.preventDefault();
     });
-    window.addEventListener("mousemove", function (e) {
+    window.addEventListener("pointermove", function (e) {
       if (!drag) return;
       var mx = e.clientX, my = e.clientY;
       // the window stays inside the browser on every side and stops at the taskbar
@@ -267,8 +272,8 @@
       var z = document.createElement("span");
       z.className = "rz rz-" + d;
       z.setAttribute("aria-hidden", "true");
-      z.addEventListener("mousedown", function (e) {
-        if (!wide.matches || e.button !== 0) return;
+      z.addEventListener("pointerdown", function (e) {
+        if (!wide.matches || e.button !== 0 || !e.isPrimary) return;
         w.classList.remove("pre-open", "opened");
         var r = w.getBoundingClientRect();
         if (!w.classList.contains("resized")) { w.style.setProperty("--slot-h", slotH(w) + "px"); w.natW = r.width; w.natH = r.height; }
@@ -293,7 +298,7 @@
       var s = parseShift(w), r = w.getBoundingClientRect();
       w.style.transform = "translate(" + px(s.x + L - r.left) + "px, " + px(s.y + T - r.top) + "px)";
     }
-    window.addEventListener("mousemove", function (e) {
+    window.addEventListener("pointermove", function (e) {
       if (!rs) return;
       if (!(e.buttons & 1)) { endDrag(); return; }   // released somewhere we never heard about: don't leave the page unclickable
       var d = rs.d, dx = e.clientX - rs.x, dy = e.clientY - rs.y;
@@ -312,7 +317,8 @@
       drag = null;
       w.classList.remove("dragging");
     }
-    window.addEventListener("mouseup", endDrag);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
     window.addEventListener("blur", endDrag);   // mouse released outside the browser
     bar.addEventListener("dblclick", function (e) {
       if (!wide.matches || e.target.closest(".ctl")) return;
@@ -380,6 +386,7 @@
     if (menu && !menu.hidden) {
       menu.hidden = true;
       if (startBtn) startBtn.setAttribute("aria-expanded", "false");
+      if (history.state && history.state.r98start) history.back();
     }
     dlg.showModal();
     dlg.querySelector('input[name="theme"]:checked').focus();
@@ -569,6 +576,63 @@
       setTimeout(reset, 600);
     });
   });
+  /* touch screens: tapping the NSFW folder swaps it with a nearby icon (at most two rows away, on screen), 2-4 times,
+     then it pants and lets itself be opened. Phones: any tile in the Start screen; tablets: the desktop icons.
+     Only the visual order changes (CSS order), so keyboard and screen-reader order stay the same. Keyboard never blocked.
+     The Recycle Bin and the Start headers never move. */
+  function nsfwHop(b, box, slot, items, active, onArm) {
+    var hops = 0, need = 0, last = null, guard = 0, orig = items.concat(slot).map(function (el) { return [el, el.style.getPropertyValue("--o")]; });
+    function reset() {
+      hops = 0; need = 2 + Math.floor(Math.random() * 3); last = null; b.classList.remove("tired");
+      orig.forEach(function (p) { p[0].style.setProperty("--o", p[1]); });
+    }
+    reset();
+    box.addEventListener("click", function (e) {         // a tile that just slid under the finger does not fire
+      if (Date.now() < guard && !b.contains(e.target)) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    b.addEventListener("click", function (e) {
+      if (e.detail === 0 || !active()) return;
+      if (hops >= need) { setTimeout(reset, 600); return; }
+      var r = slot.getBoundingClientRect(), view = box.getBoundingClientRect(), bar = document.querySelector(".taskbar");
+      var bottom = Math.min(view.bottom, bar ? bar.getBoundingClientRect().top : innerHeight, innerHeight), top = Math.max(view.top, 0);
+      var pool = items.filter(function (el) {
+        if (el === slot || el === last) return false;
+        var q = el.getBoundingClientRect();
+        return q.height && q.top >= top && q.bottom <= bottom && Math.abs(q.top - r.top) <= r.height * 2.2;
+      });
+      if (!pool.length) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      var other = pool[Math.floor(Math.random() * pool.length)], o = slot.style.getPropertyValue("--o");
+      slot.style.setProperty("--o", other.style.getPropertyValue("--o")); other.style.setProperty("--o", o);
+      last = other; guard = Date.now() + 300;
+      [slot, other].forEach(function (el) { el.classList.remove("hop-flash"); void el.offsetWidth; el.classList.add("hop-flash"); });
+      setTimeout(function () { slot.classList.remove("hop-flash"); other.classList.remove("hop-flash"); }, 500);
+      if (++hops >= need) b.classList.add("tired");
+      if (onArm) onArm(reset);
+    });
+    return reset;
+  }
+  if (!reduce) (function () {
+    var phone = window.matchMedia("(max-width: 760px), (max-height: 499px)");
+    var menu = document.getElementById("start-menu"), sb = menu && menu.querySelector('[data-egg="nsfw"]');
+    if (sb) {
+      var tiles = Array.prototype.filter.call(menu.querySelectorAll("li[style]"), function (li) {
+        return !li.classList.contains("sm-h") && !li.querySelector('[data-open="bin"]') && li !== sb.parentNode;
+      });
+      var resetMenu = nsfwHop(sb, menu, sb.parentNode, tiles, function () { return phone.matches; });
+      new MutationObserver(function () { if (menu.hidden) resetMenu(); }).observe(menu, { attributes: true, attributeFilter: ["hidden"] });
+    }
+    var desk = document.querySelector(".desktop-icons"), db = desk && desk.querySelector('[data-egg="nsfw"]');
+    var mouse = window.matchMedia("(hover: hover) and (pointer: fine)"), wideQ = window.matchMedia("(min-width: 761px) and (min-height: 500px)");
+    if (db) {
+      var icons = $all(".desktop-icons .desk-icon");
+      icons.forEach(function (el, i) { el.style.setProperty("--o", i); });
+      var idle;
+      nsfwHop(db, desk, db, icons.filter(function (el) { return el !== db && !el.matches('[data-open="bin"]'); }),
+        function () { return wideQ.matches && !mouse.matches; },
+        function (reset) { clearTimeout(idle); idle = setTimeout(reset, 20000); });
+    }
+  })();
   /* the other desktop icons do their little move now and then */
   (function () {
     var list = $all(".desktop-icons .desk-icon:not([data-egg])");

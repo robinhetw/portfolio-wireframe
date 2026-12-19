@@ -7,15 +7,27 @@
   var menu = document.getElementById("start-menu");
   if (btn && menu) {
     var links = function () { return Array.prototype.slice.call(menu.querySelectorAll("a, button")).filter(function (x) { return x.offsetParent !== null; }); };
-    var setOpen = function (open, focusFirst) {
+    // phones: Start is a full-screen Start screen, and the phone Back button closes it (one history entry while open)
+    var phone = window.matchMedia("(max-width: 760px), (max-height: 499px)");
+    var setOpen = function (open, focusFirst, keepHistory) {
+      if (open === !menu.hidden) return;
       menu.hidden = !open;
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open && focusFirst) links()[0].focus();
+      if (open && focusFirst && !phone.matches) links()[0].focus();   // phones: no item looks picked before a tap
+      if (open && phone.matches) { try { history.pushState({ r98start: 1 }, ""); } catch (e) {} }
+      else if (!open && !keepHistory && history.state && history.state.r98start) history.back();
     };
+    window.addEventListener("popstate", function () {
+      if (!menu.hidden) setOpen(false, false, true);
+      else if (history.state && history.state.r98start) history.back();   // left behind by a link in Start: skip it
+    });
     btn.addEventListener("click", function () { setOpen(menu.hidden, true); });
-    menu.addEventListener("click", function (e) { if (e.target.closest("a, [data-egg]")) setOpen(false); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setOpen(false, false, true);   // a link moves the page on: its own history entry follows
+      else if (e.target.closest("[data-egg]")) setOpen(false);
+    });
     document.addEventListener("click", function (e) {
-      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target) && !e.target.closest(".pet, .pet-menu, .pet-say, dialog")) setOpen(false);
     });
     document.addEventListener("keydown", function (e) {
       if (menu.hidden) return;

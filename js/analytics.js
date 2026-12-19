@@ -1,7 +1,7 @@
 /* Visitor counts with Google Analytics 4. Only on the live domain; the library loads after the page has,
    so it never slows the first screen. ?notrack in the address turns it off in this browser (for the
    site owner's own visits), ?track turns it back on. Events: résumé download, LinkedIn, language switch,
-   AI demo tried, case opened, monster diary, cheat codes, easter eggs found. */
+   AI demo tried, case opened, monster diary, cheat codes, easter eggs found, phone Start screen opened. */
 (function () {
   var ID = "G-9T5ZQ7ELEJ", KEY = "robin98-notrack";   // personal GA4 measurement ID; empty = off
   var q = location.search;
@@ -47,6 +47,9 @@
     if (d) { var id = d.closest(".demo").id; if (!tried[id]) { tried[id] = 1; send("demo_try", { demo: id }); } }   // once per demo per visit
     if (e.target.closest("#spec-tab1")) send("cheats_open");
   }, true);
+  // phones: the full-screen Start screen opened (Start on wider screens is the small menu and is not counted)
+  var startBtn = document.querySelector(".start-btn"), phone = window.matchMedia("(max-width: 760px), (max-height: 499px)");
+  if (startBtn) startBtn.addEventListener("click", function () { setTimeout(function () { if (phone.matches && startBtn.getAttribute("aria-expanded") === "true") send("start_open"); }, 0); });
   window.addEventListener("robin98-open-diary", function () { send("diary_open", { from: "pet_menu" }); });
   document.addEventListener("click", function (e) { if (e.target.closest('[data-open="diary"]')) send("diary_open", { from: "start_menu" }); }, true);
   window.addEventListener("robin98-found-new", function (e) { if (e.detail && e.detail.id) send("egg_found", { egg: e.detail.id, found: e.detail.n }); });   // first time in this browser only

@@ -1,7 +1,7 @@
 /* Desktop pet: when the Welcome window scrolls away, its monster jumps out of the night sky and wanders
    along the top of the taskbar; back at the top of the page it jumps home. Right click (or long press)
    opens its menu: a cookie, a bug to catch, a joke, a pat, or home. Its eyes follow the pointer.
-   Wide screens only, off with reduced motion, can be switched off in Display settings.
+   Every screen size (about 3/4 size on phones), off with reduced motion, can be switched off in Display settings.
    Decoration only: hidden from screen readers. */
 (function () {
   var M = window.R98Monster, bar = document.querySelector(".taskbar");
@@ -10,7 +10,9 @@
   function t(en, zh) { return ZH ? zh : en; }
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var KEY = "robin98-pet";
-  var P = 4, CW = 13, CH = 11, PW = CW * P, PH = CH * P; // 52 x 44 css px
+  // 52 x 44 css px; phones (narrow, or short like a phone on its side) get a smaller one: 39 x 33
+  var PHONE = window.matchMedia && matchMedia("(max-width: 760px), (max-height: 499px)").matches;
+  var P = PHONE ? 3 : 4, CW = 13, CH = 11, PW = CW * P, PH = CH * P;
   var DARK = "#23212c";
 
   var JOKES = [
@@ -34,6 +36,7 @@
   /* ---------- sprite ---------- */
   function make(tag, cls, parent) { var e = document.createElement(tag); e.className = cls; e.setAttribute("aria-hidden", "true"); (parent || document.body).appendChild(e); return e; }
   var el = make("div", "pet");
+  el.style.width = PW + "px"; el.style.height = PH + "px";
   var cv = make("canvas", "", el); cv.width = CW; cv.height = CH;
   var g = cv.getContext("2d");
   // a solid body (eyes and mouth are painted dark on top, so they show on any background)
@@ -122,7 +125,7 @@
   function enabled() {
     var off = false;
     try { off = localStorage.getItem(KEY) === "off"; } catch (e) {}
-    return !reduce && !off && window.innerWidth > 760 && window.innerHeight >= 500;
+    return !reduce && !off;
   }
   function ground() { return bar.getBoundingClientRect().top - PH; }
   var fat = 1, fatBase = 1, popEnd = 0, shrinkT0 = 0, shrinkFrom = 1, shrinkDone = null; // Bug Hunt: it grows as it eats
@@ -314,13 +317,16 @@
 
   /* ---------- playing with it: drag, throw, too many clicks ---------- */
   var justDragged = false, drag = null, vx = 0, vy = 0;
-  /* the Recycle Bin desktop icon (wide screens): held over it, the monster struggles; let go, and in it goes (extras.js takes over) */
+  /* the Recycle Bin (the desktop icon, or the one in the phone Start screen): held over it, the monster struggles; let go,
+     and in it goes (extras.js takes over) */
   var lastNo = 0;
   function binRect(any) {
-    var b = document.querySelector('.desktop-icons .desk-icon[data-open="bin"]');
-    if (!b || (!any && b.classList.contains("bin-off")) || getComputedStyle(b.parentNode).display === "none") return null;
-    var r = b.querySelector(".di").getBoundingClientRect();
-    return r.width ? r : null;
+    var list = document.querySelectorAll('.desktop-icons .desk-icon[data-open="bin"], .start-menu [data-open="bin"]');
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i], r = b.querySelector(".di").getBoundingClientRect();
+      if (r.width && (any || !b.classList.contains("bin-off"))) return r;
+    }
+    return null;
   }
   function overBin() {
     var r = binRect(); if (!r) return null;

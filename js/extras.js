@@ -5,7 +5,7 @@
   var IMG = (ZH ? "../" : "") + "img/bin/";
   var L = ZH ? "zh" : "en";
   // updated by tools/stamp.js from the git history before each commit
-  var BUILD = { commits: 187, days: 8 };
+  var BUILD = { commits: 189, days: 8 };
 
   // the Welcome monster as pixel art (same grid as welcome.js)
   var MON = [
@@ -21,7 +21,10 @@
 
   function closeMenu() {
     var menu = document.getElementById("start-menu"), btn = document.querySelector(".start-btn");
-    if (menu && !menu.hidden) { menu.hidden = true; if (btn) btn.setAttribute("aria-expanded", "false"); }
+    if (menu && !menu.hidden) {
+      menu.hidden = true; if (btn) btn.setAttribute("aria-expanded", "false");
+      if (history.state && history.state.r98start) history.back();   // phones: drop the Start screen's Back-button entry
+    }
   }
   function makeDialog(cls, id, icon, title, body, buttons) {
     var d = document.createElement("dialog");
@@ -96,7 +99,8 @@
   ];
   var bin = null;
   function openBin() {
-    closeMenu();
+    // phone Start screen: it stays open while the bin yells or is out of order, so the bin being talked about stays on screen
+    if (!(binEls.length && binShown().closest(".start-menu"))) closeMenu();
     // the monster is inside: the bin will not open, it just yells again
     if (binBusy && binIcon && !binIcon.classList.contains("bin-off")) { binYell(); return; }
     if (binIcon && binIcon.classList.contains("bin-off")) {
@@ -104,6 +108,7 @@
       if (window.dispatchEvent(new CustomEvent("robin98-pet-say", { detail: "bin-off", cancelable: true }))) toast(t("The Recycle Bin is out of order for now.", "資源回收筒暫時無法使用。"));
       return;
     }
+    closeMenu();
     if (!bin) {
       var items = BIN.map(function (b, i) {
         return '<li><button type="button" class="bin-item" data-i="' + i + '" aria-pressed="false"><span class="bin-thumb' + (b.txt ? ' bin-txt" aria-hidden="true">' : '" aria-hidden="true" style="background-image:url(' + IMG + b.file + "-" + L + '.png)">') + '</span><span class="bin-name">' + b.name + "</span></button></li>";
@@ -203,8 +208,8 @@
       [t("Times in the Recycle Bin", "被關進資源回收筒"), t((d.bins || 0) + "", (d.bins || 0) + " 次")]
     ].map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
     diaryDlg.querySelector("#diary-p1 .spec-text").innerHTML = '<dl class="diary-rec">' + rows + "</dl>" +
-      '<p class="diary-note">' + t("Kept in this browser only: clearing your browser data resets it. The monster comes out on screens wider than 760px.",
-                                   "紀錄只存在這個瀏覽器裡，清除瀏覽器資料就會歸零。小怪獸只在寬度超過 760px 的螢幕出來散步。") + "</p>";
+      '<p class="diary-note">' + t("Kept in this browser only: clearing your browser data resets it.",
+                                   "紀錄只存在這個瀏覽器裡，清除瀏覽器資料就會歸零。") + "</p>";
   }
   function diaryTab(i, focus) {
     diaryDlg.querySelectorAll("[role=tab]").forEach(function (b, j) { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
@@ -427,14 +432,29 @@
   }
   /* ---------- the monster in the Recycle Bin (pet.js drops it in): it yells, you choose; say no and the bin blows up
      and is out of order for 15 s ---------- */
-  var binIcon = document.querySelector('.desktop-icons .desk-icon[data-open="bin"]'), binBusy = false;
+  // the bin on the desktop and the one in Start (the phone Start screen) share one state; the one on screen is used
+  var binEls = Array.prototype.slice.call(document.querySelectorAll('.desktop-icons .desk-icon[data-open="bin"], .start-menu [data-open="bin"]')), binBusy = false;
+  function binShown() { return binEls.filter(function (e) { return e.querySelector(".di").getBoundingClientRect().width; })[0] || binEls[0]; }
+  var binIcon = binEls.length ? {
+    classList: {
+      add: function () { var a = arguments; binEls.forEach(function (e) { e.classList.add.apply(e.classList, a); }); },
+      remove: function () { var a = arguments; binEls.forEach(function (e) { e.classList.remove.apply(e.classList, a); }); },
+      contains: function (k) { return binEls[0].classList.contains(k); }
+    },
+    setAttribute: function (k, v) { binEls.forEach(function (e) { e.setAttribute(k, v); }); },
+    removeAttribute: function (k) { binEls.forEach(function (e) { e.removeAttribute(k); }); },
+    querySelector: function (s) { return binShown().querySelector(s); }
+  } : null;
   function binYell() {
     if (!binIcon) return;
     var r = binIcon.querySelector(".di").getBoundingClientRect(), b = document.createElement("div");
     b.className = "pet-say bin-yell on"; b.setAttribute("aria-hidden", "true");
     b.textContent = t("Let me out!", "放我出去！");
-    b.style.left = Math.round(r.right + 6) + "px"; b.style.top = Math.round(r.top - 6) + "px";
-    document.body.appendChild(b); setTimeout(function () { b.remove(); }, 1300);
+    b.style.whiteSpace = "nowrap"; b.style.top = Math.max(4, Math.round(r.top - 6)) + "px";
+    document.body.appendChild(b);
+    var w = b.offsetWidth, x = r.right + 6;
+    if (x + w > innerWidth - 4) x = Math.max(4, r.left - 6 - w);
+    b.style.left = Math.round(x) + "px"; setTimeout(function () { b.remove(); }, 1300);
   }
   window.addEventListener("robin98-pet-binned", function () {
     if (!binIcon) return;
@@ -463,7 +483,7 @@
         boom.className = "boom"; boom.setAttribute("aria-hidden", "true"); boom.innerHTML = html;
         boom.style.left = Math.round(cx) + "px"; boom.style.top = Math.round(cy) + "px";
         document.body.appendChild(boom); setTimeout(function () { boom.remove(); }, 1800);
-        var di = document.querySelector(".desktop-icons"); di.classList.add("shake"); setTimeout(function () { di.classList.remove("shake"); }, 320);
+        var di = binShown().closest(".desktop-icons, .start-menu"); di.classList.add("shake"); setTimeout(function () { di.classList.remove("shake"); }, 320);
       }
       binIcon.classList.add("bin-off"); binIcon.setAttribute("aria-disabled", "true");
       petDo("boom");
@@ -672,7 +692,10 @@
     "   2026-12-18　彩蛋：把小怪獸丟進資源回收筒，放不放牠出來由你決定",
     "   2026-12-18　小怪獸日記：收集牠的動作、次數和紀錄",
     "   2026-12-18　桌面圖示改成寬度超過 760px 就顯示，和小怪獸一致",
-    "   2026-12-19　網址改為 chenweihe.work；用 Google Analytics 統計瀏覽人數"
+    "   2026-12-19　網址改為 chenweihe.work；用 Google Analytics 統計瀏覽人數",
+    "   2026-12-19　手機：工作列只留「開始」，開始變成大圖示的全螢幕畫面；視窗只留關閉鈕",
+    "   2026-12-19　小怪獸也來到手機（尺寸小一點），手機版也能把牠丟進資源回收筒",
+    "   2026-12-19　平板：視窗的按鈕、拖曳和縮放都能用手指操作"
   ] : [
     "Robin 98 spec  v1.0",
     "========================================",
@@ -715,12 +738,15 @@
     "   2026-12-18  Easter egg: drop the monster in the Recycle Bin, then decide whether to let it out",
     "   2026-12-18  Monster diary: its moves, how often, and a few records",
     "   2026-12-18  Desktop icons now show above 760px wide, the same as the monster",
-    "   2026-12-19  Moved to chenweihe.work; Google Analytics counts visits"
+    "   2026-12-19  Moved to chenweihe.work; Google Analytics counts visits",
+    "   2026-12-19  Phones: only Start on the taskbar, and Start is a full-screen page of big icons; windows keep only Close",
+    "   2026-12-19  The monster comes to phones too (a bit smaller), Recycle Bin egg included",
+    "   2026-12-19  Tablets: window buttons, dragging and resizing work with a finger"
   ];
   /* cheat codes: a hint first, the answer on request; a box is ticked once this visitor has done it */
   var CHEATS = [
     ["pet-out", t("The monster wants to go out too", "小怪獸也想出門"),
-      t("Scroll down: the Welcome monster jumps onto the taskbar for a walk. Back at the top, it goes home. (Wide screens)", "往下捲，Welcome 的小怪獸會跳到工作列上散步；回到頁面頂端牠就回家。（寬螢幕）")],
+      t("Scroll down: the Welcome monster jumps onto the taskbar for a walk. Back at the top, it goes home.", "往下捲，Welcome 的小怪獸會跳到工作列上散步；回到頁面頂端牠就回家。")],
     ["pet-menu", t("It has a menu", "牠有選單"),
       t("Right-click the monster (long-press on touch screens): feed a cookie, catch a bug, hear a joke, pat its head, send it home.", "在小怪獸身上按右鍵（觸控螢幕長按）：餵餅乾、抓蟲、說笑話、摸摸頭、回家。")],
     ["pet-throw", t("You can throw it", "可以把牠丟出去"),
@@ -748,7 +774,7 @@
     ["console", t("For engineers", "給工程師"),
       t("Open your browser\u2019s developer tools, read the console and do what it says.", "打開瀏覽器的開發者工具，看主控台，照著做。")],
     ["pet-bin", t("The monster doesn\u2019t want to be recycled", "小怪獸不想被回收"),
-      t("Drag the monster onto the Recycle Bin and let go. Whether it comes back out is up to you. (Wide screens)", "把小怪獸拖到資源回收筒丟進去，要不要放牠出來，由你決定。（寬螢幕）")]
+      t("Drag the monster onto the Recycle Bin and let go. Whether it comes back out is up to you. (On a phone, open Start first.)", "把小怪獸拖到資源回收筒丟進去，要不要放牠出來，由你決定。（手機請先打開「開始」）")]
   ];
   var spec = null, cheatOpen = {};
   function drawCheats() {
